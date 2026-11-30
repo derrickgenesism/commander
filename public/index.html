@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Commander">
 <title>Daily Command Deck — Executive Commander</title>
 <link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -104,12 +105,23 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .pulse-dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
 .icon-btn{
-  height:36px;min-width:36px;border-radius:var(--r-sm);border:1px solid var(--line);
+  height:36px;min-width:36px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line);
   background:var(--surf);color:var(--ink);cursor:pointer;display:inline-flex;
-  align-items:center;justify-content:center;font-size:0.95rem;transition:all 0.15s;
+  align-items:center;justify-content:center;font-size:0.88rem;font-weight:600;gap:6px;transition:all 0.15s;
 }
 .icon-btn:hover{background:var(--surf-elevated);border-color:var(--acc)}
-.clock{font:700 1.5rem 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock{font:700 1.4rem 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* ── VIEW SWITCHER TABS ── */
+.view-tabs{
+  display:flex;gap:8px;margin-bottom:16px;background:var(--surf);border:1px solid var(--line);
+  padding:4px;border-radius:14px;width:fit-content;
+}
+.v-tab{
+  padding:8px 16px;border-radius:10px;border:none;background:transparent;color:var(--mut);
+  font-weight:700;font-size:0.86rem;cursor:pointer;transition:all 0.15s;
+}
+.v-tab.active{background:var(--acc);color:#fff;box-shadow:0 0 10px var(--acc-glow)}
 
 /* ── CARDS & HERO COCKPIT ── */
 .card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
@@ -220,11 +232,17 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 .t-header{display:flex;align-items:center;justify-content:space-between}
 .t-title{font-size:1.05rem;font-weight:700;margin:0;color:var(--ink)}
-.t-desc{font-size:0.86rem;color:var(--mut);margin:0;line-height:1.4;padding-right:44px}
+.t-desc{font-size:0.86rem;color:var(--mut);margin:0;line-height:1.4;padding-right:70px}
+
+.t-actions{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px}
+.btn-edit-block{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surf-elevated);
+  color:var(--mut);cursor:pointer;display:grid;place-content:center;font-size:0.82rem;
+}
+.btn-edit-block:hover{color:var(--acc);border-color:var(--acc)}
 
 .chk-btn{
-  position:absolute;top:14px;right:14px;width:44px;height:44px;
-  display:flex;align-items:center;justify-content:center;background:transparent;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;
   border:none;cursor:pointer;
 }
 .chk-box{
@@ -279,8 +297,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .top3-input:focus{outline:none;border-color:var(--acc)}
 
 /* ── WEEKLY TARGETS STEPPERS ── */
-.targets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
-.target-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.targets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.target-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
 .target-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .target-title{font-size:0.88rem;font-weight:700}
 .target-count{font:700 1.25rem 'JetBrains Mono',monospace;color:var(--acc)}
@@ -292,6 +310,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
   color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.15s;
 }
 .step-btn:hover{background:var(--surf-elevated);border-color:var(--acc)}
+.btn-target-edit{
+  border:none;background:transparent;color:var(--mut);cursor:pointer;font-size:0.8rem;padding:2px 4px;
+}
+.btn-target-edit:hover{color:var(--acc)}
 
 /* ── REVENUE / MONEY LOG ── */
 .money-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
@@ -332,6 +354,68 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .habit-left{display:flex;align-items:center;gap:10px}
 .habit-icon{font-size:1.2rem}
 .habit-name{font-weight:600;font-size:0.88rem}
+
+/* ── HISTORICAL ANALYTICS & DAILY SCORECARD ── */
+.history-controls{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;
+}
+.date-picker-wrap{display:flex;align-items:center;gap:8px}
+.score-badge{
+  padding:4px 12px;border-radius:var(--r-full);font-weight:800;font-size:0.85rem;
+}
+.score-elite{background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4)}
+.score-solid{background:rgba(99,102,241,0.2);color:#818cf8;border:1px solid rgba(99,102,241,0.4)}
+.score-mod{background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4)}
+.score-low{background:rgba(244,63,94,0.2);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)}
+
+.scorecard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.sc-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.sc-lbl{font-size:0.72rem;color:var(--mut);font-weight:700}
+.sc-val{font:800 1.35rem 'Bricolage Grotesque',sans-serif;color:var(--ink);margin-top:2px}
+
+.trend-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:10px;margin-bottom:12px}
+.t-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.t-bar-bg{flex:1;width:100%;max-width:38px;background:var(--bg);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.t-bar-fill{width:100%;background:var(--acc);border-radius:6px;transition:height 0.4s ease}
+.t-lbl{font-size:0.75rem;font-weight:700;color:var(--mut)}
+
+.journal-textarea{
+  width:100%;min-height:90px;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:12px;color:var(--ink);font:inherit;font-size:0.9rem;resize:vertical;margin-top:8px;
+}
+.journal-textarea:focus{outline:none;border-color:var(--acc)}
+
+/* ── MODALS (SETTINGS & TIMEBLOCK EDITOR) ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:9998;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-box{
+  background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px;
+  width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,0.6);max-height:90vh;overflow-y:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-title{margin:0;font-size:1.25rem;font-weight:800}
+.btn-close-modal{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);
+  color:var(--mut);cursor:pointer;font-weight:800;
+}
+.form-group{margin-bottom:12px}
+.form-label{display:block;font-size:0.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+.form-input,.form-select{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;color:var(--ink);font:inherit;font-size:0.9rem;
+}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--acc)}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.btn-save-modal{
+  flex:1;height:42px;border-radius:10px;border:none;background:var(--acc);color:#fff;
+  font-weight:700;cursor:pointer;
+}
+.btn-delete-modal{
+  height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--danger);background:transparent;
+  color:var(--danger);font-weight:700;cursor:pointer;
+}
 
 /* ── MOBILE BOTTOM ACTION DOCK ── */
 .bottom-dock{
@@ -391,7 +475,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
     </div>
 
     <div class="pin-status" id="pinError"></div>
-    <div class="pin-hint">Default PIN: 123456 • Synced Online</div>
+    <div class="pin-hint">Secure Server-Hashed PIN • Persistent</div>
   </div>
 </div>
 
@@ -416,10 +500,17 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
         </div>
         <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Sound Effects">🔊</button>
         <button class="icon-btn" id="beamToggleBtn" onclick="toggleBeamBox()" title="Quick Beam (PC ↔ Phone)">⚡ Beam</button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Change PIN">⚙️ Settings</button>
         <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
         <button class="icon-btn" onclick="lockDeck()" title="Lock Screen">🔒</button>
       </div>
     </header>
+
+    <!-- Top View Switcher Tabs -->
+    <div class="view-tabs">
+      <button class="v-tab active" id="vTabLive" onclick="switchView('live')">⚡ Live Cockpit</button>
+      <button class="v-tab" id="vTabHistory" onclick="switchView('history')">📊 Performance & History</button>
+    </div>
 
     <!-- ── ⚡ QUICK BEAM (PC ↔ PHONE INSTANT CLIPBOARD) ── -->
     <section class="beam-box" id="beamSection">
@@ -436,202 +527,432 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
       </div>
     </section>
 
-    <!-- ── NOW & NEXT MISSION CONTROL HERO ── -->
-    <section class="hero-cockpit" id="heroCockpit">
-      <div class="hero-meta">
-        <div class="meta-left">
-          <span class="badge-active">ACTIVE NOW</span>
-          <span class="cat-tag" id="heroCatTag" style="background:var(--cat-content-subtle);color:var(--cat-content)">Content</span>
-          <span style="font-size:0.8rem;color:var(--mut)" id="heroTimeRange">06:30 – 09:30</span>
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 1: LIVE COCKPIT                                                  -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div id="viewLive">
+      <!-- ── NOW & NEXT MISSION CONTROL HERO ── -->
+      <section class="hero-cockpit" id="heroCockpit">
+        <div class="hero-meta">
+          <div class="meta-left">
+            <span class="badge-active">ACTIVE NOW</span>
+            <span class="cat-tag" id="heroCatTag" style="background:var(--cat-content-subtle);color:var(--cat-content)">Content</span>
+            <span style="font-size:0.8rem;color:var(--mut)" id="heroTimeRange">06:30 – 09:30</span>
+          </div>
+          <span style="font-size:0.8rem;color:var(--acc);font-weight:700" id="heroDayLabel">Today's Mission</span>
         </div>
-        <span style="font-size:0.8rem;color:var(--acc);font-weight:700" id="heroDayLabel">Today's Mission</span>
-      </div>
 
-      <h1 class="hero-title" id="heroTitle">YouTube: Script, Film, Edit & Post</h1>
-      <p class="hero-sub" id="heroSub">Primary revenue sprint. One complete video uploaded and thumbnail optimized.</p>
+        <h1 class="hero-title" id="heroTitle">YouTube: Script, Film, Edit & Post</h1>
+        <p class="hero-sub" id="heroSub">Primary revenue sprint. One complete video uploaded and thumbnail optimized.</p>
 
-      <div class="countdown-box">
-        <div class="digits-row">
-          <span class="digits-val" id="countdownVal">00:00</span>
-          <span class="digits-unit">remaining</span>
+        <div class="countdown-box">
+          <div class="digits-row">
+            <span class="digits-val" id="countdownVal">00:00</span>
+            <span class="digits-unit">remaining</span>
+          </div>
+          <button class="btn-complete" id="heroCompleteBtn" onclick="completeCurrentBlock()">
+            <span>✓</span> Complete Block
+          </button>
         </div>
-        <button class="btn-complete" id="heroCompleteBtn" onclick="completeCurrentBlock()">
-          <span>✓</span> Complete Block
-        </button>
-      </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="heroProgressFill"></div>
-      </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="heroProgressFill"></div>
+        </div>
 
-      <div class="next-ribbon">
-        <div class="next-info">
-          <span>UP NEXT</span>
-          <strong id="nextTitle">Breakfast & Screen Break (09:30 AM)</strong>
-        </div>
-        <span style="font-size:0.8rem;color:var(--mut)" id="nextDuration">30 mins</span>
-      </div>
-    </section>
-
-    <!-- ── 7-DAY CAPSULE SELECTOR ── -->
-    <nav class="day-selector" id="daySelector" aria-label="Days of week">
-      <!-- Generated via JS: Mon, Tue, Wed, Thu, Fri, Sat, Sun -->
-    </nav>
-
-    <!-- ── TOP 3 PRIORITIES & KEYSTONE HABITS ── -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px">
-      <!-- Top 3 -->
-      <section class="card" style="margin:0">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0;font-size:1.15rem">🎯 Top 3 Priorities</h2>
-          <span style="font-size:0.75rem;color:var(--mut)">Must win today</span>
-        </div>
-        <div class="top3-row">
-          <div class="top3-num">1</div>
-          <input type="text" class="top3-input" id="top3_1" placeholder="Critical priority #1" onchange="saveTop3()">
-        </div>
-        <div class="top3-row">
-          <div class="top3-num">2</div>
-          <input type="text" class="top3-input" id="top3_2" placeholder="Critical priority #2" onchange="saveTop3()">
-        </div>
-        <div class="top3-row">
-          <div class="top3-num">3</div>
-          <input type="text" class="top3-input" id="top3_3" placeholder="Critical priority #3" onchange="saveTop3()">
+        <div class="next-ribbon">
+          <div class="next-info">
+            <span>UP NEXT</span>
+            <strong id="nextTitle">Breakfast & Screen Break (09:30 AM)</strong>
+          </div>
+          <span style="font-size:0.8rem;color:var(--mut)" id="nextDuration">30 mins</span>
         </div>
       </section>
 
-      <!-- Keystone Habits & Streaks -->
-      <section class="card" style="margin:0">
-        <div class="streak-bar">
-          <h2 style="margin:0;font-size:1.15rem">🔥 Discipline & Habits</h2>
-          <span class="streak-pill" id="streakPill">🔥 0 Days</span>
+      <!-- ── 7-DAY CAPSULE SELECTOR ── -->
+      <nav class="day-selector" id="daySelector" aria-label="Days of week">
+        <!-- Generated via JS: Mon, Tue, Wed, Thu, Fri, Sat, Sun -->
+      </nav>
+
+      <!-- ── TOP 3 PRIORITIES & KEYSTONE HABITS ── -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px">
+        <!-- Top 3 -->
+        <section class="card" style="margin:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="margin:0;font-size:1.15rem">🎯 Top 3 Priorities</h2>
+            <span style="font-size:0.75rem;color:var(--mut)">Must win today</span>
+          </div>
+          <div class="top3-row">
+            <div class="top3-num">1</div>
+            <input type="text" class="top3-input" id="top3_1" placeholder="Critical priority #1" onchange="saveTop3()">
+          </div>
+          <div class="top3-row">
+            <div class="top3-num">2</div>
+            <input type="text" class="top3-input" id="top3_2" placeholder="Critical priority #2" onchange="saveTop3()">
+          </div>
+          <div class="top3-row">
+            <div class="top3-num">3</div>
+            <input type="text" class="top3-input" id="top3_3" placeholder="Critical priority #3" onchange="saveTop3()">
+          </div>
+        </section>
+
+        <!-- Keystone Habits & Streaks -->
+        <section class="card" style="margin:0">
+          <div class="streak-bar">
+            <div style="display:flex;align-items:center;gap:8px">
+              <h2 style="margin:0;font-size:1.15rem">🔥 Discipline & Habits</h2>
+              <button class="btn-target-edit" onclick="openHabitConfigModal()" title="Edit Habits">⚙️</button>
+            </div>
+            <span class="streak-pill" id="streakPill">🔥 0 Days</span>
+          </div>
+          <div class="habits-grid" id="habitsListContainer">
+            <!-- Dynamic habits list -->
+          </div>
+        </section>
+      </div>
+
+      <!-- ── SCHEDULE TIMELINE (WITH ADD & EDIT BUTTONS) ── -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem" id="timelineDayTitle">Today's Schedule</h2>
+            <p style="margin:2px 0 0;font-size:0.8rem;color:var(--mut)" id="timelineSub">100% Dynamic • Click ✏️ to customize any block</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="icon-btn" onclick="openAddBlockModal()">➕ Add Timeblock</button>
+            <button class="icon-btn" onclick="resetScheduleDefaults()" title="Reset to standard defaults">↺ Reset</button>
+            <span style="font-size:0.82rem;font-weight:700;color:var(--acc)" id="timelineProgress">0 / 0 Done</span>
+          </div>
         </div>
-        <div class="habits-grid">
-          <div class="habit-card" onclick="toggleHabit('workout')">
-            <div class="habit-left">
-              <span class="habit-icon">🏃‍♂️</span>
-              <span class="habit-name">5:30 AM Workout</span>
-            </div>
-            <input type="checkbox" id="h_workout" style="pointer-events:none">
+        <ul class="timeline" id="timelineList">
+          <!-- Generated timeline items -->
+        </ul>
+      </section>
+
+      <!-- ── WEEKLY TARGETS STEPPERS (WITH CUSTOM TARGETS) ── -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem">🎯 Weekly Targets</h2>
+            <p style="margin:2px 0 0;font-size:0.78rem;color:var(--mut)">Tap + / - to log output • Click ✏️ to edit goal or add new targets</p>
           </div>
-          <div class="habit-card" onclick="toggleHabit('top3')">
-            <div class="habit-left">
-              <span class="habit-icon">🎯</span>
-              <span class="habit-name">Top 3 Locked</span>
-            </div>
-            <input type="checkbox" id="h_top3" style="pointer-events:none">
+          <button class="icon-btn" onclick="openAddTargetModal()">➕ Add Target</button>
+        </div>
+        <div class="targets-grid" id="targetsGrid">
+          <!-- Dynamic Targets -->
+        </div>
+      </section>
+
+      <!-- ── REVENUE & MONEY LOG (UGX / USD) ── -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 style="margin:0;font-size:1.2rem">💰 Revenue Command</h2>
+          <span style="font-size:0.75rem;color:var(--ok);font-weight:700">Multi-stream Tracker</span>
+        </div>
+
+        <div class="money-summary">
+          <div class="money-stat">
+            <div class="money-stat-lbl">TODAY</div>
+            <div class="money-stat-val" id="mToday">UGX 0</div>
           </div>
-          <div class="habit-card" onclick="toggleHabit('content')">
-            <div class="habit-left">
-              <span class="habit-icon">🎬</span>
-              <span class="habit-name">Content Quota Met</span>
-            </div>
-            <input type="checkbox" id="h_content" style="pointer-events:none">
+          <div class="money-stat">
+            <div class="money-stat-lbl">THIS WEEK</div>
+            <div class="money-stat-val" id="mWeek">UGX 0</div>
           </div>
-          <div class="habit-card" onclick="toggleHabit('shutdown')">
-            <div class="habit-left">
-              <span class="habit-icon">🌙</span>
-              <span class="habit-name">Nightly Shutdown</span>
-            </div>
-            <input type="checkbox" id="h_shutdown" style="pointer-events:none">
+          <div class="money-stat">
+            <div class="money-stat-lbl">ALL-TIME</div>
+            <div class="money-stat-val" id="mTotal">UGX 0</div>
           </div>
         </div>
+
+        <div class="money-form">
+          <select id="mSource" class="m-select">
+            <option value="YouTube">YouTube</option>
+            <option value="Flixon">Flixon</option>
+            <option value="Rest TV Salary">Rest TV Salary</option>
+            <option value="AI Lessons">AI Lessons</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Destiny Matters">Destiny Matters</option>
+            <option value="Other">Other Client</option>
+          </select>
+          <div style="display:flex;gap:6px">
+            <select id="mCurr" class="m-select" style="max-width:85px">
+              <option value="UGX">UGX</option>
+              <option value="USD">USD</option>
+            </select>
+            <input type="number" id="mAmt" class="m-input" placeholder="Amount" step="1000">
+          </div>
+          <button class="btn-add-money" onclick="addMoneyEntry()">Add +</button>
+        </div>
+
+        <ul class="money-list" id="moneyList">
+          <!-- Log entries -->
+        </ul>
       </section>
     </div>
 
-    <!-- ── SCHEDULE TIMELINE ── -->
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div>
-          <h2 style="margin:0;font-size:1.25rem" id="timelineDayTitle">Today's Schedule</h2>
-          <p style="margin:2px 0 0;font-size:0.8rem;color:var(--mut)" id="timelineSub">Uganda Time (EAT)</p>
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 2: HISTORICAL PERFORMANCE & DAILY AUDIT HUB                       -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div id="viewHistory" style="display:none">
+      
+      <!-- Date Picker & History Navigator -->
+      <section class="card">
+        <div class="history-controls">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem">📊 Daily Performance History</h2>
+            <p style="margin:2px 0 0;font-size:0.8rem;color:var(--mut)">Review your output, discipline score, and reflection for any day</p>
+          </div>
+          <div class="date-picker-wrap">
+            <button class="icon-btn" onclick="stepHistoryDate(-1)">◀ Prev Day</button>
+            <input type="date" id="historyDatePicker" class="m-input" style="padding:6px 10px;font-weight:700" onchange="selectHistoryDate(this.value)">
+            <button class="icon-btn" onclick="stepHistoryDate(1)">Next Day ▶</button>
+            <button class="icon-btn" onclick="selectHistoryDate(ymd())">Today</button>
+          </div>
         </div>
-        <span style="font-size:0.82rem;font-weight:700;color:var(--acc)" id="timelineProgress">0 / 0 Done</span>
-      </div>
-      <ul class="timeline" id="timelineList">
-        <!-- Generated timeline items -->
-      </ul>
-    </section>
 
-    <!-- ── WEEKLY TARGETS STEPPERS ── -->
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h2 style="margin:0;font-size:1.2rem">🎯 Weekly Targets</h2>
-        <span style="font-size:0.75rem;color:var(--mut)">Tap + / - to log output</span>
-      </div>
-      <div class="targets-grid" id="targetsGrid">
-        <!-- Flixon, YouTube, TikTok, Rest TV, Destiny Matters -->
-      </div>
-    </section>
-
-    <!-- ── REVENUE & MONEY LOG (UGX / USD) ── -->
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h2 style="margin:0;font-size:1.2rem">💰 Revenue Command</h2>
-        <span style="font-size:0.75rem;color:var(--ok);font-weight:700">Multi-stream Tracker</span>
-      </div>
-
-      <div class="money-summary">
-        <div class="money-stat">
-          <div class="money-stat-lbl">TODAY</div>
-          <div class="money-stat-val" id="mToday">UGX 0</div>
+        <!-- Daily Scorecard -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <h3 style="margin:0;font-size:1.1rem" id="histDateTitle">Loading...</h3>
+          <span class="score-badge score-elite" id="histScoreBadge">Calculating...</span>
         </div>
-        <div class="money-stat">
-          <div class="money-stat-lbl">THIS WEEK</div>
-          <div class="money-stat-val" id="mWeek">UGX 0</div>
+
+        <div class="scorecard-grid">
+          <div class="sc-box">
+            <div class="sc-lbl">SCHEDULE EXECUTION</div>
+            <div class="sc-val" id="histBlockRate">0%</div>
+            <small style="color:var(--mut);font-size:0.75rem" id="histBlockSub">0/0 blocks</small>
+          </div>
+          <div class="sc-box">
+            <div class="sc-lbl">DISCIPLINE HABITS</div>
+            <div class="sc-val" id="histHabitsRate">0%</div>
+            <small style="color:var(--mut);font-size:0.75rem" id="histHabitsSub">0/4 habits</small>
+          </div>
+          <div class="sc-box">
+            <div class="sc-lbl">TOP 3 ACHIEVED</div>
+            <div class="sc-val" id="histTop3Done">0 / 3</div>
+            <small style="color:var(--mut);font-size:0.75rem">Priorities won</small>
+          </div>
+          <div class="sc-box">
+            <div class="sc-lbl">DAY'S REVENUE</div>
+            <div class="sc-val" style="color:var(--ok)" id="histRevenue">UGX 0</div>
+            <small style="color:var(--mut);font-size:0.75rem">Logged earnings</small>
+          </div>
         </div>
-        <div class="money-stat">
-          <div class="money-stat-lbl">ALL-TIME</div>
-          <div class="money-stat-val" id="mTotal">UGX 0</div>
+
+        <!-- Weekly Consistency Trend -->
+        <div style="margin-top:20px">
+          <h4 style="margin:0 0 4px;font-size:0.95rem">Weekly Execution Consistency</h4>
+          <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Percentage of schedule completed per day of the active week</p>
+          <div class="trend-bars" id="weeklyTrendBars">
+            <!-- 7 bars for Mon-Sun -->
+          </div>
         </div>
+      </section>
+
+      <!-- Daily Journal & Reflection -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem">📝 Daily Reflection Journal</h2>
+            <p style="margin:2px 0 0;font-size:0.78rem;color:var(--mut)">What went well? What slowed you down? What is your commitment for tomorrow?</p>
+          </div>
+          <span style="font-size:0.75rem;color:var(--acc);font-weight:700" id="journalSaveStatus">Saved</span>
+        </div>
+        <textarea id="journalText" class="journal-textarea" placeholder="Write your daily evening review and takeaways here... (auto-saved)"></textarea>
+      </section>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: SETTINGS & PERSISTENT PIN SECURITY                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">⚙️ Security & Settings</h3>
+      <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
+    </div>
+
+    <!-- Persistent PIN Change -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">🔐 Change Access PIN</h4>
+      <p style="margin:0 0 12px;font-size:0.78rem;color:var(--mut)">
+        Sets a permanent custom PIN stored securely on the VPS. It will <b>never</b> reset on updates.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Current 6-Digit PIN (Default is 123456)</label>
+        <input type="password" id="currentPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Current PIN">
       </div>
-
-      <div class="money-form">
-        <select id="mSource" class="m-select">
-          <option value="YouTube">YouTube</option>
-          <option value="Flixon">Flixon</option>
-          <option value="Rest TV Salary">Rest TV Salary</option>
-          <option value="AI Lessons">AI Lessons</option>
-          <option value="TikTok">TikTok</option>
-          <option value="Destiny Matters">Destiny Matters</option>
-          <option value="Other">Other Client</option>
-        </select>
-        <div style="display:flex;gap:6px">
-          <select id="mCurr" class="m-select" style="max-width:85px">
-            <option value="UGX">UGX</option>
-            <option value="USD">USD</option>
-          </select>
-          <input type="number" id="mAmt" class="m-input" placeholder="Amount" step="1000">
-        </div>
-        <button class="btn-add-money" onclick="addMoneyEntry()">Add +</button>
+      <div class="form-group">
+        <label class="form-label">New 6-Digit PIN</label>
+        <input type="password" id="newPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="6-digit new PIN">
       </div>
+      <div class="form-group">
+        <label class="form-label">Confirm New PIN</label>
+        <input type="password" id="confirmPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Re-type 6-digit new PIN">
+      </div>
+      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN 🔐</button>
+      <div id="pinChangeStatus" style="font-size:0.8rem;text-align:center;margin-top:8px"></div>
+    </div>
 
-      <ul class="money-list" id="moneyList">
-        <!-- Log entries -->
-      </ul>
-    </section>
+    <!-- Windows Desktop App & Auto-Start -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">💻 Windows Desktop App & Auto-Start</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">
+        Install on this PC or any other Windows laptop. Launches automatically upon Windows boot and presents your PIN lock screen.
+      </p>
+      <a href="/Install-Commander-Windows.bat" download="Install-Commander-Windows.bat" class="icon-btn" style="display:block;text-align:center;text-decoration:none;padding:10px;font-weight:700">
+        📥 Download 1-Click Windows Installer (.bat)
+      </a>
+    </div>
 
+    <!-- Data Backup & Reset -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem">📁 Data Backup</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Export your complete data store (tasks, revenue, targets, journals) as JSON.</p>
+      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">📥 Export Data JSON</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: TIMEBLOCK EDITOR & CREATOR (100% DYNAMIC)                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="blockEditorModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="blockModalTitle">Edit Timeblock</h3>
+      <button class="btn-close-modal" onclick="closeBlockModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="editBlockId">
+    
+    <div class="form-group">
+      <label class="form-label">Task Title</label>
+      <input type="text" id="editBlockTitle" class="form-input" placeholder="e.g. YouTube: Script & Film">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Start Time (24h)</label>
+        <input type="time" id="editBlockStart" class="form-input" value="06:30">
+      </div>
+      <div class="form-group">
+        <label class="form-label">End Time (24h)</label>
+        <input type="time" id="editBlockEnd" class="form-input" value="09:30">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select id="editBlockCat" class="form-select">
+        <option value="content">Content Creation (Violet)</option>
+        <option value="ops">Platform Operations (Amber)</option>
+        <option value="health">Health & Movement (Emerald)</option>
+        <option value="admin">Admin & Planning (Cobalt)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description / Checklist details</label>
+      <textarea id="editBlockDesc" class="form-input" rows="3" placeholder="Actionable checklist or guidelines..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Apply to Day(s)</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay1" checked> Mon</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay2" checked> Tue</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay3" checked> Wed</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay4" checked> Thu</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay5" checked> Fri</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay6"> Sat</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay0"> Sun</label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-save-modal" onclick="saveBlockForm()">Save Block ✓</button>
+      <button class="btn-delete-modal" id="btnDeleteBlock" onclick="deleteActiveBlock()">Delete 🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: TARGET EDITOR & ADDER                                           -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="targetModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="targetModalTitle">Custom Target</h3>
+      <button class="btn-close-modal" onclick="closeTargetModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="editTargetId">
+
+    <div class="form-group">
+      <label class="form-label">Target Name</label>
+      <input type="text" id="targetNameInput" class="form-input" placeholder="e.g. Client Deliverables">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Weekly Goal (Number)</label>
+      <input type="number" id="targetGoalInput" class="form-input" placeholder="e.g. 20" min="1" value="5">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-save-modal" onclick="saveTargetForm()">Save Target ✓</button>
+      <button class="btn-delete-modal" id="btnDeleteTarget" onclick="deleteActiveTarget()">Delete 🗑️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: HABITS EDITOR                                                   -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="habitConfigModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">Edit Keystone Habits</h3>
+      <button class="btn-close-modal" onclick="closeHabitConfigModal()">✕</button>
+    </div>
+
+    <div id="habitEditList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+      <!-- Generated habit list -->
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="newHabitIcon" class="form-input" style="max-width:55px;text-align:center" placeholder="✨" value="⚡">
+      <input type="text" id="newHabitName" class="form-input" placeholder="New habit name...">
+      <button class="icon-btn" onclick="addNewHabit()">Add +</button>
+    </div>
+
+    <button class="btn-save-modal" style="width:100%" onclick="closeHabitConfigModal()">Done ✓</button>
   </div>
 </div>
 
 <!-- ── MOBILE BOTTOM THUMB DOCK ── -->
 <nav class="bottom-dock">
-  <button class="dock-btn" onclick="scrollToElement('heroCockpit')">
+  <button class="dock-btn" onclick="scrollToElement('heroCockpit');switchView('live')">
     <span class="dock-btn-icon">⚡</span>
     <span>Now</span>
   </button>
-  <button class="dock-btn" onclick="scrollToElement('daySelector')">
+  <button class="dock-btn" onclick="scrollToElement('daySelector');switchView('live')">
     <span class="dock-btn-icon">📅</span>
     <span>Days</span>
   </button>
   <button class="dock-fab" onclick="completeCurrentBlock()" title="Complete Active Block">✓</button>
-  <button class="dock-btn" onclick="toggleBeamBox()">
-    <span class="dock-btn-icon">⚡</span>
-    <span>Beam</span>
+  <button class="dock-btn" onclick="switchView('history')">
+    <span class="dock-btn-icon">📊</span>
+    <span>History</span>
   </button>
-  <button class="dock-btn" onclick="scrollToElement('mToday')">
-    <span class="dock-btn-icon">💰</span>
-    <span>Money</span>
+  <button class="dock-btn" onclick="openSettingsModal()">
+    <span class="dock-btn-icon">⚙️</span>
+    <span>Settings</span>
   </button>
 </nav>
 
@@ -640,7 +961,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 
 <script>
 // ══════════════════════════════════════════════════════════════════════════
-//  1. PURE WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL ASSETS)
+//  1. PURE WEB AUDIO API SYNTHESIZER
 // ══════════════════════════════════════════════════════════════════════════
 const Sound = (function() {
   let ctx = null;
@@ -655,7 +976,6 @@ const Sound = (function() {
     return ctx;
   }
 
-  // unlock on first touch
   ['click','touchstart'].forEach(e => document.addEventListener(e, getCtx, {once:true, passive:true}));
 
   return {
@@ -677,7 +997,6 @@ const Sound = (function() {
       if (muted) return;
       const ac = getCtx(); if (!ac) return;
       const t = ac.currentTime;
-      // G5 -> C6 -> E6
       [{f:783.99,d:0,len:0.4},{f:1046.5,d:0.07,len:0.5},{f:1318.5,d:0.14,len:0.65}].forEach(n => {
         const o = ac.createOscillator();
         const g = ac.createGain();
@@ -756,10 +1075,9 @@ const Confetti = (function() {
 })();
 
 // ══════════════════════════════════════════════════════════════════════════
-//  3. PIN & SECURITY (CLIENT + SYNC)
+//  3. PERSISTENT PIN & AUTHENTICATION (SERVER-HASHED)
 // ══════════════════════════════════════════════════════════════════════════
 let pinBuffer = '';
-const DEFAULT_PIN = '123456';
 
 function pressPin(k) {
   Sound.click();
@@ -768,7 +1086,7 @@ function pressPin(k) {
   if (pinBuffer.length >= 6) return;
   pinBuffer += k;
   updateDots();
-  if (pinBuffer.length === 6) setTimeout(verifyPin, 100);
+  if (pinBuffer.length === 6) setTimeout(verifyPinWithServer, 100);
 }
 
 function updateDots() {
@@ -778,26 +1096,53 @@ function updateDots() {
   }
 }
 
-function verifyPin() {
-  const saved = localStorage.getItem('commander_pin') || DEFAULT_PIN;
-  if (pinBuffer === saved) {
-    Sound.chime();
-    document.getElementById('lockScreen').style.display = 'none';
-    document.getElementById('mainApp').style.visibility = 'visible';
-    sessionStorage.setItem('commander_unlocked', '1');
-    pinBuffer = ''; updateDots();
-    initApp();
-  } else {
-    for (let i = 0; i < 6; i++) {
-      const d = document.getElementById('dot' + i);
-      if (d) d.className = 'pin-dot error';
-    }
-    document.getElementById('pinError').textContent = 'Incorrect PIN. Try again.';
-    setTimeout(() => {
-      pinBuffer = ''; updateDots();
-      document.getElementById('pinError').textContent = '';
-    }, 600);
+function verifyPinWithServer() {
+  const entered = pinBuffer;
+  
+  // Try server verification first
+  fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pin: entered })
+  })
+    .then(r => r.json().then(data => ({ status: r.status, data })))
+    .then(({ status, data }) => {
+      if (status === 200 && data.ok) {
+        unlockDeckSuccess();
+      } else {
+        unlockDeckFailure(data.error || 'Incorrect PIN.');
+      }
+    })
+    .catch(() => {
+      // Offline fallback: if server is unreachable, check against local cached PIN
+      const localPin = localStorage.getItem('commander_custom_pin') || '123456';
+      if (entered === localPin) {
+        unlockDeckSuccess();
+      } else {
+        unlockDeckFailure('Incorrect PIN.');
+      }
+    });
+}
+
+function unlockDeckSuccess() {
+  Sound.chime();
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('mainApp').style.visibility = 'visible';
+  sessionStorage.setItem('commander_unlocked', '1');
+  pinBuffer = ''; updateDots();
+  initApp();
+}
+
+function unlockDeckFailure(msg) {
+  for (let i = 0; i < 6; i++) {
+    const d = document.getElementById('dot' + i);
+    if (d) d.className = 'pin-dot error';
   }
+  document.getElementById('pinError').textContent = msg;
+  setTimeout(() => {
+    pinBuffer = ''; updateDots();
+    document.getElementById('pinError').textContent = '';
+  }, 600);
 }
 
 function lockDeck() {
@@ -824,13 +1169,60 @@ if (sessionStorage.getItem('commander_unlocked') === '1') {
   document.getElementById('mainApp').style.visibility = 'visible';
 }
 
+function saveCustomPin() {
+  const cur = document.getElementById('currentPinInput').value.trim();
+  const n1 = document.getElementById('newPinInput').value.trim();
+  const n2 = document.getElementById('confirmPinInput').value.trim();
+  const st = document.getElementById('pinChangeStatus');
+
+  if (!/^\d{6}$/.test(n1)) {
+    st.textContent = '❌ New PIN must be exactly 6 digits.';
+    st.style.color = 'var(--danger)';
+    return;
+  }
+  if (n1 !== n2) {
+    st.textContent = '❌ New PIN and confirmation do not match.';
+    st.style.color = 'var(--danger)';
+    return;
+  }
+
+  st.textContent = 'Updating PIN on server...';
+  st.style.color = 'var(--acc)';
+
+  fetch('/api/auth/change-pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ currentPin: cur, newPin: n1 })
+  })
+    .then(r => r.json().then(data => ({ status: r.status, data })))
+    .then(({ status, data }) => {
+      if (status === 200 && data.ok) {
+        localStorage.setItem('commander_custom_pin', n1);
+        st.textContent = '✅ PIN updated permanently on VPS! It will never reset.';
+        st.style.color = 'var(--ok)';
+        Sound.chime();
+        Confetti.burst();
+        document.getElementById('currentPinInput').value = '';
+        document.getElementById('newPinInput').value = '';
+        document.getElementById('confirmPinInput').value = '';
+        setTimeout(() => closeSettingsModal(), 2000);
+      } else {
+        st.textContent = '❌ ' + (data.error || 'Failed to update PIN.');
+        st.style.color = 'var(--danger)';
+      }
+    })
+    .catch(() => {
+      st.textContent = '❌ Network error connecting to VPS.';
+      st.style.color = 'var(--danger)';
+    });
+}
+
 // ══════════════════════════════════════════════════════════════════════════
-//  4. TIMETABLE SCHEDULE DEFINITIONS (ALL 7 DAYS)
+//  4. DEFAULT SCHEDULE DEFINITIONS (BASE BLUEPRINT)
 // ══════════════════════════════════════════════════════════════════════════
-const SCHEDULES = {
-  // Monday: Includes Destiny Matters
+const DEFAULT_SCHEDULES = {
   1: [
-    { id:'m_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
+    { id:'m_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, workout, fresh air' },
     { id:'m_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
     { id:'m_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
     { id:'m_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
@@ -844,7 +1236,6 @@ const SCHEDULES = {
     { id:'m_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
     { id:'m_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
   ],
-  // Tuesday: Includes AI Lessons Creation
   2: [
     { id:'t_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
     { id:'t_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
@@ -860,7 +1251,6 @@ const SCHEDULES = {
     { id:'t_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
     { id:'t_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
   ],
-  // Wednesday: Core Sprint
   3: [
     { id:'w_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
     { id:'w_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
@@ -876,7 +1266,6 @@ const SCHEDULES = {
     { id:'w_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
     { id:'w_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
   ],
-  // Thursday: Includes AI Lessons Creation
   4: [
     { id:'th_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
     { id:'th_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
@@ -892,7 +1281,6 @@ const SCHEDULES = {
     { id:'th_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
     { id:'th_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
   ],
-  // Friday: Includes Money Check
   5: [
     { id:'f_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
     { id:'f_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
@@ -907,36 +1295,67 @@ const SCHEDULES = {
     { id:'f_shut', s:'17:00', e:'18:00', title:'Weekly Wrap & Shutdown', cat:'admin', desc:'Full weekly summary, bank numbers, victory check' },
     { id:'f_free', s:'18:00', e:'22:00', title:'Friday Night Celebration & Rest', cat:'health', desc:'Movie night, unwind with family' }
   ],
-  // Saturday: Catch-up & Next Week Plan
   6: [
     { id:'s_stretch', s:'07:30', e:'08:30', title:'Morning Walk & Recharge', cat:'health', desc:'Relaxed start, coffee, hydration' },
     { id:'s_buffer', s:'08:30', e:'11:30', title:'Weekly Catch-up Buffer', cat:'ops', desc:'Finish any remaining video, clip, or movie targets' },
     { id:'s_plan', s:'11:30', e:'13:00', title:'Weekly Review & Next Week Plan', cat:'admin', desc:'Review total earnings, plan 5 YouTube topics' },
     { id:'s_free', s:'13:00', e:'22:00', title:'Weekend Leisure & Social Time', cat:'health', desc:'Full free time, disconnect from work' }
   ],
-  // Sunday: Full Rest Day
   0: [
     { id:'su_rest', s:'08:00', e:'22:00', title:'Full Rest & Recharge Day 🛌', cat:'health', desc:'Church, family, recovery. Zero work pressure.' }
   ]
 };
 
+const DEFAULT_TARGETS = [
+  { id: 'flixon', title: 'Flixon Movies', goal: 20 },
+  { id: 'youtube', title: 'YouTube Videos', goal: 5 },
+  { id: 'tiktok', title: 'TikTok Videos', goal: 5 },
+  { id: 'resttv', title: 'Rest TV Clips', goal: 50 },
+  { id: 'destiny', title: 'Destiny Matters', goal: 4 },
+];
+
+const DEFAULT_HABITS = [
+  { id: 'workout', name: '5:30 AM Workout', icon: '🏃‍♂️' },
+  { id: 'top3', name: 'Top 3 Locked', icon: '🎯' },
+  { id: 'content', name: 'Content Quota Met', icon: '🎬' },
+  { id: 'shutdown', name: 'Nightly Shutdown', icon: '🌙' },
+];
+
 // ══════════════════════════════════════════════════════════════════════════
-//  5. APP CORE ENGINE & STATE MANAGEMENT
+//  5. APP CORE ENGINE & DYNAMIC EDITORS
 // ══════════════════════════════════════════════════════════════════════════
 let activeDay = new Date().getDay(); // 0-6 (Sun-Sat)
+let historyDate = ymd();
+let currentView = 'live';
+
 let mem = {
-  tasks: {},      // 'YYYY-MM-DD:block_id' -> 1
-  targets: {},    // 'target_id' -> number
-  money: [],      // [{ id, source, amount, curr, date }]
-  top3: {},       // 'YYYY-MM-DD' -> [t1, t2, t3]
-  habits: {},     // 'YYYY-MM-DD' -> { workout:1, ... }
-  streak: 0,
+  tasks: {},        // 'YYYY-MM-DD:block_id' -> 1
+  targets: {},      // 'target_id' -> number
+  money: [],        // [{ id, day_key, source, amount, curr, date }]
+  top3: {},         // 'YYYY-MM-DD' -> [t1, t2, t3]
+  habits: {},       // 'YYYY-MM-DD' -> { workout:1, ... }
+  customSchedules: null,
+  customTargets: null,
+  customHabits: null,
+  journals: {}      // 'YYYY-MM-DD' -> text
 };
 
 function ymd(d) {
   d = d || new Date();
   const pad = n => (n<10?'0':'')+n;
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function getSchedules() {
+  return mem.customSchedules || DEFAULT_SCHEDULES;
+}
+
+function getTargets() {
+  return mem.customTargets || DEFAULT_TARGETS;
+}
+
+function getHabits() {
+  return mem.customHabits || DEFAULT_HABITS;
 }
 
 function initApp() {
@@ -949,15 +1368,15 @@ function initApp() {
   renderHabits();
   startClockAndNowNext();
   initBeam();
+  initHistoryView();
 }
 
 function loadData() {
   try {
-    const raw = localStorage.getItem('commander_deck_v3');
+    const raw = localStorage.getItem('commander_deck_v4');
     if (raw) mem = Object.assign(mem, JSON.parse(raw));
   } catch(e){}
 
-  // silent sync from server
   fetch('/api/sync').then(r => r.json()).then(d => {
     if (d && d.mem) {
       mem = Object.assign(mem, d.mem);
@@ -965,10 +1384,18 @@ function loadData() {
       renderAll();
     }
   }).catch(()=>{});
+
+  // Also load journals
+  fetch('/api/journal').then(r => r.json()).then(d => {
+    if (d && d.all) {
+      mem.journals = Object.assign(mem.journals || {}, d.all);
+      renderHistoryDetails();
+    }
+  }).catch(()=>{});
 }
 
 function saveData(sync = true) {
-  try { localStorage.setItem('commander_deck_v3', JSON.stringify(mem)); } catch(e){}
+  try { localStorage.setItem('commander_deck_v4', JSON.stringify(mem)); } catch(e){}
   if (sync) {
     fetch('/api/sync', {
       method: 'POST',
@@ -979,12 +1406,26 @@ function saveData(sync = true) {
 }
 
 function renderAll() {
+  renderDaySelector();
   renderTimeline();
   renderTargets();
   renderMoney();
   renderTop3();
   renderHabits();
   updateNowNext();
+  renderHistoryDetails();
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById('viewLive').style.display = v === 'live' ? 'block' : 'none';
+  document.getElementById('viewHistory').style.display = v === 'history' ? 'block' : 'none';
+  document.getElementById('vTabLive').className = 'v-tab' + (v === 'live' ? ' active' : '');
+  document.getElementById('vTabHistory').className = 'v-tab' + (v === 'history' ? ' active' : '');
+  Sound.click();
+  if (v === 'history') {
+    renderHistoryDetails();
+  }
 }
 
 // ── 7-DAY SELECTOR ──
@@ -995,7 +1436,7 @@ function renderDaySelector() {
   let html = '';
 
   for (let d = 1; d <= 7; d++) {
-    const dow = d === 7 ? 0 : d; // Mon first, Sun last
+    const dow = d === 7 ? 0 : d;
     const isToday = dow === todayDow;
     const isActive = dow === activeDay;
     
@@ -1017,10 +1458,11 @@ function selectDay(dow) {
   renderTimeline();
 }
 
-// ── TIMELINE RENDER ──
+// ── TIMELINE RENDER WITH EDIT CONTROLS ──
 function renderTimeline() {
   const list = document.getElementById('timelineList');
-  const blocks = SCHEDULES[activeDay] || SCHEDULES[1];
+  const scheds = getSchedules();
+  const blocks = scheds[activeDay] || scheds[1] || [];
   const todayKey = ymd();
   const now = new Date();
   const currentMin = now.getHours() * 60 + now.getMinutes();
@@ -1066,16 +1508,20 @@ function renderTimeline() {
             ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
           </div>
           <h3 class="t-title">${b.title}</h3>
-          <p class="t-desc">${b.desc}</p>
-          <button class="chk-btn" onclick="toggleTask('${b.id}', event)" aria-label="Toggle completed">
-            <div class="chk-box"></div>
-          </button>
+          <p class="t-desc">${b.desc || ''}</p>
+          
+          <div class="t-actions">
+            <button class="btn-edit-block" onclick="openEditBlockModal('${b.id}')" title="Edit this block">✏️</button>
+            <button class="chk-btn" onclick="toggleTask('${b.id}', event)" aria-label="Toggle completed">
+              <div class="chk-box"></div>
+            </button>
+          </div>
         </div>
       </li>
     `;
   });
 
-  list.innerHTML = html;
+  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:20px">No blocks for this day. Click "➕ Add Timeblock" to create one.</div>';
   document.getElementById('timelineProgress').textContent = `${doneCount} / ${blocks.length} Done`;
 }
 
@@ -1096,13 +1542,150 @@ function toggleTask(blockId, evt) {
   saveData();
   renderTimeline();
   updateNowNext();
+  renderHistoryDetails();
+}
+
+// ── TIMEBLOCK DYNAMIC EDITOR ──
+function openAddBlockModal() {
+  document.getElementById('blockModalTitle').textContent = '➕ Add New Timeblock';
+  document.getElementById('editBlockId').value = '';
+  document.getElementById('editBlockTitle').value = '';
+  document.getElementById('editBlockStart').value = '10:00';
+  document.getElementById('editBlockEnd').value = '11:00';
+  document.getElementById('editBlockCat').value = 'content';
+  document.getElementById('editBlockDesc').value = '';
+  document.getElementById('btnDeleteBlock').style.display = 'none';
+
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = (d === activeDay);
+  }
+
+  document.getElementById('blockEditorModal').style.display = 'flex';
+  Sound.click();
+}
+
+function openEditBlockModal(blockId) {
+  const scheds = getSchedules();
+  let found = null;
+  let inDays = [];
+
+  for (let d = 0; d < 7; d++) {
+    const arr = scheds[d] || [];
+    const b = arr.find(x => x.id === blockId);
+    if (b) {
+      found = b;
+      inDays.push(d);
+    }
+  }
+
+  if (!found) return;
+
+  document.getElementById('blockModalTitle').textContent = '✏️ Edit Timeblock';
+  document.getElementById('editBlockId').value = found.id;
+  document.getElementById('editBlockTitle').value = found.title;
+  document.getElementById('editBlockStart').value = found.s;
+  document.getElementById('editBlockEnd').value = found.e;
+  document.getElementById('editBlockCat').value = found.cat;
+  document.getElementById('editBlockDesc').value = found.desc || '';
+  document.getElementById('btnDeleteBlock').style.display = 'inline-block';
+
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = inDays.includes(d);
+  }
+
+  document.getElementById('blockEditorModal').style.display = 'flex';
+  Sound.click();
+}
+
+function closeBlockModal() {
+  document.getElementById('blockEditorModal').style.display = 'none';
+}
+
+function saveBlockForm() {
+  const id = document.getElementById('editBlockId').value || ('block_' + Date.now());
+  const title = document.getElementById('editBlockTitle').value.trim();
+  const s = document.getElementById('editBlockStart').value;
+  const e = document.getElementById('editBlockEnd').value;
+  const cat = document.getElementById('editBlockCat').value;
+  const desc = document.getElementById('editBlockDesc').value.trim();
+
+  if (!title) { alert('Please enter a block title'); return; }
+
+  // Deep clone schedules
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+
+  // Remove existing occurrence
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+
+  // Add to selected days
+  for (let d = 0; d < 7; d++) {
+    const chk = document.getElementById('chkDay' + d);
+    if (chk && chk.checked) {
+      if (!scheds[d]) scheds[d] = [];
+      scheds[d].push({ id, s, e, title, cat, desc });
+      // Sort by start time
+      scheds[d].sort((a,b) => a.s.localeCompare(b.s));
+    }
+  }
+
+  mem.customSchedules = scheds;
+  saveData();
+  fetch('/api/schedule', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ schedules: scheds })
+  }).catch(()=>{});
+
+  Sound.chime();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+}
+
+function deleteActiveBlock() {
+  const id = document.getElementById('editBlockId').value;
+  if (!id) return;
+  if (!confirm('Are you sure you want to delete this timeblock?')) return;
+
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+
+  mem.customSchedules = scheds;
+  saveData();
+  fetch('/api/schedule', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ schedules: scheds })
+  }).catch(()=>{});
+
+  Sound.click();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+}
+
+function resetScheduleDefaults() {
+  if (!confirm('Reset schedule to recommended defaults? Your customized blocks for all 7 days will be reset.')) return;
+  mem.customSchedules = null;
+  saveData();
+  fetch('/api/schedule', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ schedules: null })
+  }).catch(()=>{});
+  Sound.chime();
+  renderTimeline();
+  updateNowNext();
 }
 
 // ── NOW & NEXT ENGINE ──
 function startClockAndNowNext() {
   function tick() {
     const now = new Date();
-    // Clock in EAT
     document.getElementById('clockEl').textContent = now.toLocaleTimeString('en-US', {hour12:false});
     document.getElementById('dateStr').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric', year:'numeric'});
     updateNowNext();
@@ -1111,11 +1694,11 @@ function startClockAndNowNext() {
   setInterval(tick, 1000);
 }
 
-let lastActiveBlockId = null;
 function updateNowNext() {
   const now = new Date();
   const dow = now.getDay();
-  const blocks = SCHEDULES[dow] || SCHEDULES[1];
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
   const currentMin = now.getHours() * 60 + now.getMinutes();
   const currentSec = now.getSeconds();
 
@@ -1140,17 +1723,13 @@ function updateNowNext() {
   }
 
   if (activeBlock) {
-    if (activeBlock.id !== lastActiveBlockId) {
-      lastActiveBlockId = activeBlock.id;
-    }
     document.getElementById('heroTitle').textContent = activeBlock.title;
-    document.getElementById('heroSub').textContent = activeBlock.desc;
+    document.getElementById('heroSub').textContent = activeBlock.desc || 'Active timeblock focus.';
     document.getElementById('heroTimeRange').textContent = `${activeBlock.s} – ${activeBlock.e}`;
     document.getElementById('heroCatTag').textContent = activeBlock.cat.toUpperCase();
     document.getElementById('heroCatTag').style.background = `var(--cat-${activeBlock.cat}-subtle)`;
     document.getElementById('heroCatTag').style.color = `var(--cat-${activeBlock.cat})`;
 
-    // Remaining seconds
     const totalSec = (activeBlock.eMin - activeBlock.sMin) * 60;
     const elapsedSec = (currentMin - activeBlock.sMin) * 60 + currentSec;
     const remainSec = Math.max(0, totalSec - elapsedSec);
@@ -1162,7 +1741,6 @@ function updateNowNext() {
     const pct = Math.min(100, Math.max(0, (elapsedSec / totalSec) * 100));
     document.getElementById('heroProgressFill').style.width = `${pct}%`;
 
-    // Completion button state
     const todayKey = ymd();
     const isDone = !!mem.tasks[`${todayKey}:${activeBlock.id}`];
     const btn = document.getElementById('heroCompleteBtn');
@@ -1180,7 +1758,6 @@ function updateNowNext() {
       document.getElementById('nextTitle').textContent = 'Nightly Shutdown & Rest';
     }
   } else {
-    // Outside scheduled hours (late evening or early morning)
     document.getElementById('heroTitle').textContent = 'Rest, Recovery & Recharge';
     document.getElementById('heroSub').textContent = 'No active sprint right now. Rest well to launch with maximum power tomorrow at 5:30 AM.';
     document.getElementById('heroTimeRange').textContent = 'Off-Hours';
@@ -1194,7 +1771,8 @@ function updateNowNext() {
 function completeCurrentBlock() {
   const now = new Date();
   const dow = now.getDay();
-  const blocks = SCHEDULES[dow] || SCHEDULES[1];
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
   const currentMin = now.getHours() * 60 + now.getMinutes();
 
   for (const b of blocks) {
@@ -1228,18 +1806,28 @@ function saveTop3() {
   Sound.click();
 }
 
-// ── KEYSTONE HABITS & STREAK ──
-const HABIT_KEYS = ['workout', 'top3', 'content', 'shutdown'];
+// ── KEYSTONE HABITS & STREAK (DYNAMIC) ──
 function renderHabits() {
   const todayKey = ymd();
   const todayHabits = mem.habits[todayKey] || {};
+  const habits = getHabits();
+  const container = document.getElementById('habitsListContainer');
 
-  HABIT_KEYS.forEach(k => {
-    const chk = document.getElementById('h_' + k);
-    if (chk) chk.checked = !!todayHabits[k];
+  let html = '';
+  habits.forEach(h => {
+    const isDone = !!todayHabits[h.id];
+    html += `
+      <div class="habit-card" onclick="toggleHabit('${h.id}')">
+        <div class="habit-left">
+          <span class="habit-icon">${h.icon || '⚡'}</span>
+          <span class="habit-name">${h.name}</span>
+        </div>
+        <input type="checkbox" ${isDone ? 'checked' : ''} style="pointer-events:none">
+      </div>
+    `;
   });
+  container.innerHTML = html;
 
-  // Calculate streak
   calculateStreak();
 }
 
@@ -1258,29 +1846,29 @@ function toggleHabit(k) {
 
   saveData();
   renderHabits();
+  renderHistoryDetails();
 }
 
 function calculateStreak() {
   let streak = 0;
   let d = new Date();
+  const habits = getHabits();
+  const reqCount = Math.max(1, Math.floor(habits.length / 2));
   
-  // Check yesterday and backwards
   while (true) {
     const k = ymd(d);
     const dayHabits = mem.habits[k] || {};
-    const count = HABIT_KEYS.filter(h => dayHabits[h]).length;
+    const count = habits.filter(h => dayHabits[h.id]).length;
     
-    // At least 2 habits done counts towards maintaining streak
-    if (count >= 2) {
+    if (count >= reqCount) {
       streak++;
       d.setDate(d.getDate() - 1);
     } else {
-      // If today is not done yet, don't break streak if yesterday was good
       if (k === ymd(new Date()) && streak === 0) {
         d.setDate(d.getDate() - 1);
         const yk = ymd(d);
         const yHabits = mem.habits[yk] || {};
-        if (HABIT_KEYS.filter(h => yHabits[h]).length >= 2) {
+        if (habits.filter(h => yHabits[h.id]).length >= reqCount) {
           streak = 1;
           d.setDate(d.getDate() - 1);
           continue;
@@ -1293,27 +1881,78 @@ function calculateStreak() {
   document.getElementById('streakPill').textContent = `🔥 ${streak} Days`;
 }
 
-// ── WEEKLY TARGETS STEPPERS ──
-const TARGET_DEFS = [
-  { id: 'flixon', title: 'Flixon Movies', goal: 20 },
-  { id: 'youtube', title: 'YouTube Videos', goal: 5 },
-  { id: 'tiktok', title: 'TikTok Videos', goal: 5 },
-  { id: 'resttv', title: 'Rest TV Clips', goal: 50 },
-  { id: 'destiny', title: 'Destiny Matters', goal: 4 },
-];
+function openHabitConfigModal() {
+  const container = document.getElementById('habitEditList');
+  const habits = getHabits();
 
+  container.innerHTML = habits.map((h, i) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;background:var(--bg);border-radius:8px">
+      <span>${h.icon} <b>${h.name}</b></span>
+      <button class="btn-copy" style="color:var(--danger)" onclick="deleteHabit(${i})">✕</button>
+    </div>
+  `).join('');
+
+  document.getElementById('habitConfigModal').style.display = 'flex';
+  Sound.click();
+}
+
+function closeHabitConfigModal() {
+  document.getElementById('habitConfigModal').style.display = 'none';
+}
+
+function addNewHabit() {
+  const name = document.getElementById('newHabitName').value.trim();
+  const icon = document.getElementById('newHabitIcon').value.trim() || '⚡';
+  if (!name) return;
+
+  const habits = JSON.parse(JSON.stringify(getHabits()));
+  const id = 'h_' + Date.now();
+  habits.push({ id, name, icon });
+
+  mem.customHabits = habits;
+  saveData();
+  fetch('/api/habits/config', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ habits })
+  }).catch(()=>{});
+
+  document.getElementById('newHabitName').value = '';
+  openHabitConfigModal();
+  renderHabits();
+}
+
+function deleteHabit(idx) {
+  const habits = JSON.parse(JSON.stringify(getHabits()));
+  habits.splice(idx, 1);
+  mem.customHabits = habits;
+  saveData();
+  fetch('/api/habits/config', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ habits })
+  }).catch(()=>{});
+  openHabitConfigModal();
+  renderHabits();
+}
+
+// ── WEEKLY TARGETS STEPPERS & CUSTOM TARGETS ──
 function renderTargets() {
   const grid = document.getElementById('targetsGrid');
+  const targets = getTargets();
   let html = '';
 
-  TARGET_DEFS.forEach(t => {
+  targets.forEach(t => {
     const count = mem.targets[t.id] || 0;
     const pct = Math.min(100, Math.round((count / t.goal) * 100));
 
     html += `
       <div class="target-card">
         <div class="target-top">
-          <span class="target-title">${t.title}</span>
+          <div style="display:flex;align-items:center;gap:4px">
+            <span class="target-title">${t.title}</span>
+            <button class="btn-target-edit" onclick="openEditTargetModal('${t.id}')">✏️</button>
+          </div>
           <span class="target-count">${count} <span style="font-size:0.8rem;color:var(--mut)">/ ${t.goal}</span></span>
         </div>
         <div class="target-bar">
@@ -1339,6 +1978,85 @@ function stepTarget(id, delta) {
   renderTargets();
 }
 
+function openAddTargetModal() {
+  document.getElementById('targetModalTitle').textContent = '➕ Add Weekly Target';
+  document.getElementById('editTargetId').value = '';
+  document.getElementById('targetNameInput').value = '';
+  document.getElementById('targetGoalInput').value = '5';
+  document.getElementById('btnDeleteTarget').style.display = 'none';
+  document.getElementById('targetModal').style.display = 'flex';
+  Sound.click();
+}
+
+function openEditTargetModal(id) {
+  const targets = getTargets();
+  const t = targets.find(x => x.id === id);
+  if (!t) return;
+
+  document.getElementById('targetModalTitle').textContent = '✏️ Edit Weekly Target';
+  document.getElementById('editTargetId').value = t.id;
+  document.getElementById('targetNameInput').value = t.title;
+  document.getElementById('targetGoalInput').value = t.goal;
+  document.getElementById('btnDeleteTarget').style.display = 'inline-block';
+  document.getElementById('targetModal').style.display = 'flex';
+  Sound.click();
+}
+
+function closeTargetModal() {
+  document.getElementById('targetModal').style.display = 'none';
+}
+
+function saveTargetForm() {
+  const id = document.getElementById('editTargetId').value || ('t_' + Date.now());
+  const title = document.getElementById('targetNameInput').value.trim();
+  const goal = parseInt(document.getElementById('targetGoalInput').value, 10);
+
+  if (!title || !goal || goal <= 0) { alert('Please enter target title and valid goal number'); return; }
+
+  const targets = JSON.parse(JSON.stringify(getTargets()));
+  const idx = targets.findIndex(x => x.id === id);
+
+  if (idx >= 0) {
+    targets[idx].title = title;
+    targets[idx].goal = goal;
+  } else {
+    targets.push({ id, title, goal });
+  }
+
+  mem.customTargets = targets;
+  saveData();
+  fetch('/api/targets/config', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ targets })
+  }).catch(()=>{});
+
+  Sound.chime();
+  closeTargetModal();
+  renderTargets();
+}
+
+function deleteActiveTarget() {
+  const id = document.getElementById('editTargetId').value;
+  if (!id) return;
+  if (!confirm('Delete this target?')) return;
+
+  let targets = JSON.parse(JSON.stringify(getTargets()));
+  targets = targets.filter(x => x.id !== id);
+
+  mem.customTargets = targets;
+  saveData();
+  fetch('/api/targets/config', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ targets })
+  }).catch(()=>{});
+
+  Sound.click();
+  closeTargetModal();
+  renderTargets();
+}
+
 // ── REVENUE & MONEY TRACKER ──
 function renderMoney() {
   const list = document.getElementById('moneyList');
@@ -1354,7 +2072,7 @@ function renderMoney() {
     const ugxVal = item.curr === 'USD' ? item.amount * 3750 : item.amount;
     totalUgx += ugxVal;
     if (item.date === todayKey) todayUgx += ugxVal;
-    weekUgx += ugxVal; // approximation for display
+    weekUgx += ugxVal;
 
     html += `
       <li class="money-item">
@@ -1398,6 +2116,7 @@ function addMoneyEntry() {
   document.getElementById('mAmt').value = '';
   saveData();
   renderMoney();
+  renderHistoryDetails();
 }
 
 function deleteMoneyEntry(idx) {
@@ -1405,6 +2124,7 @@ function deleteMoneyEntry(idx) {
   mem.money.splice(idx, 1);
   saveData();
   renderMoney();
+  renderHistoryDetails();
 }
 
 // ── ⚡ QUICK BEAM (PC ↔ PHONE INSTANT CLIPBOARD SYNC) ──
@@ -1412,7 +2132,6 @@ let lastBeamId = null;
 
 function initBeam() {
   fetchBeams();
-  // Poll every 4 seconds for instant cross-device updates
   setInterval(fetchBeams, 4000);
 }
 
@@ -1429,7 +2148,6 @@ function fetchBeams() {
       if (!data || !data.beams) return;
       renderBeams(data.beams);
 
-      // Check for incoming beam from other device
       if (data.latest && data.latest.id !== lastBeamId) {
         if (lastBeamId !== null) {
           Sound.chime();
@@ -1473,7 +2191,7 @@ function sendBeam() {
     body: JSON.stringify({ text: txt, sender: navigator.userAgent.includes('Mobile') ? 'phone' : 'pc' })
   })
     .then(r => r.json())
-    .then(d => {
+    .then(() => {
       inp.value = '';
       document.getElementById('beamStatus').textContent = 'Beamed! ⚡';
       fetchBeams();
@@ -1498,7 +2216,7 @@ function deleteBeam(id) {
   fetch('/api/beam/' + id, { method: 'DELETE' }).then(() => fetchBeams());
 }
 
-function showBeamNotification(txt) {
+function showBeamNotification() {
   const status = document.getElementById('beamStatus');
   status.textContent = '⚡ New Incoming Beam!';
   status.style.color = 'var(--ok)';
@@ -1508,10 +2226,175 @@ function showBeamNotification(txt) {
   }, 4000);
 }
 
-function escapeHtml(str) {
-  return str.replace(/[&<>'"]/g, tag => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-  }[tag] || tag));
+// ══════════════════════════════════════════════════════════════════════════
+//  6. HISTORICAL PERFORMANCE & DAILY SCORECARD ENGINE
+// ══════════════════════════════════════════════════════════════════════════
+function initHistoryView() {
+  document.getElementById('historyDatePicker').value = historyDate;
+  
+  // Auto-save journal on input debounce
+  let jTimeout = null;
+  document.getElementById('journalText').addEventListener('input', function() {
+    clearTimeout(jTimeout);
+    document.getElementById('journalSaveStatus').textContent = 'Saving...';
+    jTimeout = setTimeout(() => {
+      saveJournalEntry();
+    }, 600);
+  });
+}
+
+function selectHistoryDate(dStr) {
+  historyDate = dStr || ymd();
+  document.getElementById('historyDatePicker').value = historyDate;
+  renderHistoryDetails();
+}
+
+function stepHistoryDate(delta) {
+  const parts = historyDate.split('-').map(Number);
+  const d = new Date(parts[0], parts[1]-1, parts[2] + delta);
+  selectHistoryDate(ymd(d));
+}
+
+function renderHistoryDetails() {
+  if (currentView !== 'history') return;
+
+  const d = new Date(historyDate + 'T00:00:00');
+  const dow = d.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const habits = getHabits();
+
+  document.getElementById('histDateTitle').textContent = `${DAY_NAMES[dow]}, ${d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'})}`;
+
+  // 1. Calculate Block Execution Rate
+  let doneBlocks = 0;
+  blocks.forEach(b => {
+    if (mem.tasks[`${historyDate}:${b.id}`]) doneBlocks++;
+  });
+  const blockPct = blocks.length ? Math.round((doneBlocks / blocks.length) * 100) : 0;
+  document.getElementById('histBlockRate').textContent = `${blockPct}%`;
+  document.getElementById('histBlockSub').textContent = `${doneBlocks}/${blocks.length} blocks done`;
+
+  // 2. Habits Rate
+  const dayHabits = (mem.habits && mem.habits[historyDate]) || {};
+  let doneHabits = 0;
+  habits.forEach(h => {
+    if (dayHabits[h.id]) doneHabits++;
+  });
+  const habitPct = habits.length ? Math.round((doneHabits / habits.length) * 100) : 0;
+  document.getElementById('histHabitsRate').textContent = `${habitPct}%`;
+  document.getElementById('histHabitsSub').textContent = `${doneHabits}/${habits.length} habits done`;
+
+  // 3. Top 3 Achieved
+  const t3 = (mem.top3 && mem.top3[historyDate]) || [];
+  const validTop3 = t3.filter(x => x && x.trim()).length;
+  document.getElementById('histTop3Done').textContent = `${validTop3} / 3`;
+
+  // 4. Revenue on this date
+  let dayRev = 0;
+  (mem.money || []).forEach(m => {
+    if (m.date === historyDate) {
+      dayRev += m.curr === 'USD' ? m.amount * 3750 : m.amount;
+    }
+  });
+  document.getElementById('histRevenue').textContent = `UGX ${dayRev.toLocaleString()}`;
+
+  // 5. Performance Badge Tier
+  const combinedScore = Math.round((blockPct * 0.7) + (habitPct * 0.3));
+  const badge = document.getElementById('histScoreBadge');
+  if (combinedScore >= 80) {
+    badge.className = 'score-badge score-elite';
+    badge.textContent = `🔥 Elite Execution (${combinedScore}%)`;
+  } else if (combinedScore >= 60) {
+    badge.className = 'score-badge score-solid';
+    badge.textContent = `🟢 Solid Performance (${combinedScore}%)`;
+  } else if (combinedScore >= 35) {
+    badge.className = 'score-badge score-mod';
+    badge.textContent = `⚠️ Moderate Focus (${combinedScore}%)`;
+  } else {
+    badge.className = 'score-badge score-low';
+    badge.textContent = `🛌 Recovery / Low Output (${combinedScore}%)`;
+  }
+
+  // 6. Journal text
+  const jText = (mem.journals && mem.journals[historyDate] && mem.journals[historyDate].text) || (typeof mem.journals[historyDate] === 'string' ? mem.journals[historyDate] : '');
+  document.getElementById('journalText').value = jText || '';
+  document.getElementById('journalSaveStatus').textContent = 'Saved';
+
+  // 7. Render Weekly Trend Bars
+  renderWeeklyTrendBars();
+}
+
+function saveJournalEntry() {
+  const text = document.getElementById('journalText').value;
+  if (!mem.journals) mem.journals = {};
+  mem.journals[historyDate] = { text, updated_at: Date.now() };
+  saveData();
+
+  fetch('/api/journal', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ date: historyDate, text: text })
+  })
+    .then(() => {
+      document.getElementById('journalSaveStatus').textContent = 'Saved ✓';
+    })
+    .catch(() => {
+      document.getElementById('journalSaveStatus').textContent = 'Saved locally';
+    });
+}
+
+function renderWeeklyTrendBars() {
+  const container = document.getElementById('weeklyTrendBars');
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7; // Mon = 0
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+  const scheds = getSchedules();
+
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const curD = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+    const key = ymd(curD);
+    const curDow = curD.getDay();
+    const blocks = scheds[curDow] || scheds[1] || [];
+
+    let done = 0;
+    blocks.forEach(b => {
+      if (mem.tasks[`${key}:${b.id}`]) done++;
+    });
+    const pct = blocks.length ? Math.min(100, Math.round((done / blocks.length) * 100)) : 0;
+    const isSelected = key === historyDate;
+
+    html += `
+      <div class="t-col" onclick="selectHistoryDate('${key}')" style="cursor:pointer">
+        <div class="t-bar-bg" style="${isSelected ? 'border:1px solid var(--acc)' : ''}">
+          <div class="t-bar-fill" style="height:${pct}%;background:${pct>=75?'var(--ok)':pct>=40?'var(--acc)':'var(--danger)'}"></div>
+        </div>
+        <span class="t-lbl" style="${isSelected?'color:var(--acc);font-weight:800':''}">${DAY_NAMES[curDow]}</span>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// ── SETTINGS MODAL & EXPORT ──
+function openSettingsModal() {
+  document.getElementById('settingsModal').style.display = 'flex';
+  document.getElementById('pinChangeStatus').textContent = '';
+  Sound.click();
+}
+
+function closeSettingsModal() {
+  document.getElementById('settingsModal').style.display = 'none';
+}
+
+function exportDataJson() {
+  const blob = new Blob([JSON.stringify(mem, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `commander-backup-${ymd()}.json`;
+  a.click();
+  Sound.chime();
 }
 
 // ── UTILITIES ──
@@ -1529,6 +2412,12 @@ if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
 function scrollToElement(id) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag] || tag));
 }
 </script>
 </body>

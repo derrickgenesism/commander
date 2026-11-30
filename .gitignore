@@ -11,6 +11,8 @@ desktop/dist/
 data/*.db
 data/*.db-wal
 data/*.db-shm
+data/*.json
+data/store.json
 
 # Environment secrets
 .env

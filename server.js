@@ -34,6 +34,10 @@ let db = {
   money: [],                  // [{ id, day_key, source, amount, created_at }]
   top3: {},                   // 'YYYY-MM-DD' -> { task_a, task_b, task_c }
   beams: [],                  // [{ id, text, sender, created_at }] Cross-device sync
+  journals: {},               // 'YYYY-MM-DD' -> { text, rating, updated_at }
+  customSchedules: null,      // custom day-by-day timetable
+  customTargets: null,        // custom weekly targets
+  customHabits: null,         // custom daily habits
 };
 
 if (fs.existsSync(DB_FILE)) {
@@ -69,6 +73,7 @@ const MIME = {
   '.jpg':  'image/jpeg',
   '.svg':  'image/svg+xml',
   '.ico':  'image/x-icon',
+  '.bat':  'application/x-msdos-program',
 };
 
 function serveStatic(req, res, filePath) {
@@ -261,6 +266,84 @@ const server = http.createServer(async (req, res) => {
         saveDB();
       }
       return sendJSON(res, 200, { ok: true });
+    }
+
+    // 13. Daily Journal & Reflection (per date)
+    if (pathname === '/api/journal') {
+      if (req.method === 'POST') {
+        const { date, text, rating } = await parseJSON(req);
+        if (date) {
+          if (!db.journals) db.journals = {};
+          db.journals[date] = { text: text || '', rating: rating || '', updated_at: Date.now() };
+          saveDB();
+          return sendJSON(res, 200, { ok: true, journal: db.journals[date] });
+        }
+      }
+      const date = url.searchParams.get('date');
+      return sendJSON(res, 200, {
+        journal: (db.journals && date) ? (db.journals[date] || null) : null,
+        all: db.journals || {}
+      });
+    }
+
+    // 14. Dynamic Custom Schedules (User customizable blocks per day)
+    if (pathname === '/api/schedule') {
+      if (req.method === 'POST') {
+        const { schedules } = await parseJSON(req);
+        if (schedules) {
+          db.customSchedules = schedules;
+          saveDB();
+          return sendJSON(res, 200, { ok: true });
+        }
+      }
+      return sendJSON(res, 200, { schedules: db.customSchedules || null });
+    }
+
+    // 15. Dynamic Custom Targets (User customizable targets)
+    if (pathname === '/api/targets/config') {
+      if (req.method === 'POST') {
+        const { targets } = await parseJSON(req);
+        if (targets) {
+          db.customTargets = targets;
+          saveDB();
+          return sendJSON(res, 200, { ok: true });
+        }
+      }
+      return sendJSON(res, 200, { targets: db.customTargets || null });
+    }
+
+    // 16. Dynamic Custom Habits (User customizable keystone habits)
+    if (pathname === '/api/habits/config') {
+      if (req.method === 'POST') {
+        const { habits } = await parseJSON(req);
+        if (habits) {
+          db.customHabits = habits;
+          saveDB();
+          return sendJSON(res, 200, { ok: true });
+        }
+      }
+      return sendJSON(res, 200, { habits: db.customHabits || null });
+    }
+
+    // 17. Historical Analytics & Daily Performance Aggregation
+    if (pathname === '/api/history') {
+      // Aggregate stats across past 30 days
+      const days = {};
+      const tasks = db.tasks || {};
+      for (const k of Object.keys(tasks)) {
+        const parts = k.split(':');
+        const dayKey = parts[0];
+        if (!days[dayKey]) days[dayKey] = { doneTasks: 0, totalRevenue: 0 };
+        days[dayKey].doneTasks++;
+      }
+      for (const m of (db.money || [])) {
+        if (m.day_key) {
+          if (!days[m.day_key]) days[m.day_key] = { doneTasks: 0, totalRevenue: 0 };
+          const amt = m.curr === 'USD' ? m.amount * 3750 : m.amount;
+          days[m.day_key].totalRevenue += amt;
+        }
+      }
+      return sendJSON(res, 200, { days });
     }
 
     // VAPID & Push placeholder
