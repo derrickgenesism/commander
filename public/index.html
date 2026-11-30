@@ -171,7 +171,7 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
     <div class="auth-logo">⚡ Commander</div>
     <h2 id="authTitle">Welcome back</h2>
     <p id="authSub">Enter your 6-digit PIN</p>
-    <div class="pin-dots" id="pinDots">
+    <div class="pin-dots" id="pinDots" onclick="var el=document.getElementById('hiddenPin');if(el)el.focus()">
       <div class="pin-dot" id="dot0"></div>
       <div class="pin-dot" id="dot1"></div>
       <div class="pin-dot" id="dot2"></div>
@@ -179,13 +179,20 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
       <div class="pin-dot" id="dot4"></div>
       <div class="pin-dot" id="dot5"></div>
     </div>
+    <input type="tel" id="hiddenPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" style="opacity:0;position:absolute;pointer-events:none;width:1px;height:1px;">
     <div class="pin-pad" id="pinPad">
-      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-      <button data-k="clear" style="font-size:.9rem">Clear</button>
-      <button data-k="0">0</button>
-      <button data-k="del" style="font-size:1rem">⌫</button>
+      <button type="button" data-k="1" onclick="window.onPinKey && window.onPinKey('1')">1</button>
+      <button type="button" data-k="2" onclick="window.onPinKey && window.onPinKey('2')">2</button>
+      <button type="button" data-k="3" onclick="window.onPinKey && window.onPinKey('3')">3</button>
+      <button type="button" data-k="4" onclick="window.onPinKey && window.onPinKey('4')">4</button>
+      <button type="button" data-k="5" onclick="window.onPinKey && window.onPinKey('5')">5</button>
+      <button type="button" data-k="6" onclick="window.onPinKey && window.onPinKey('6')">6</button>
+      <button type="button" data-k="7" onclick="window.onPinKey && window.onPinKey('7')">7</button>
+      <button type="button" data-k="8" onclick="window.onPinKey && window.onPinKey('8')">8</button>
+      <button type="button" data-k="9" onclick="window.onPinKey && window.onPinKey('9')">9</button>
+      <button type="button" data-k="clear" onclick="window.onPinKey && window.onPinKey('clear')" style="font-size:.9rem">Clear</button>
+      <button type="button" data-k="0" onclick="window.onPinKey && window.onPinKey('0')">0</button>
+      <button type="button" data-k="del" onclick="window.onPinKey && window.onPinKey('del')" style="font-size:1rem">⌫</button>
     </div>
     <div class="pin-status" id="pinStatus"></div>
   </div>
@@ -276,6 +283,6 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
   <span id="syncLabel">Syncing…</span>
 </div>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=2.1"></script>
 </body>
 </html>
