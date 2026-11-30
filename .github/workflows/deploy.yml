@@ -17,13 +17,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to VPS via SSH
+      - name: Copy files to VPS via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
+          username: ${{ secrets.VPS_USER || 'root' }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: 22
+          source: "public/,server.js,db.js,package.json"
+          target: /var/www/commander
+          strip_components: 0
+
+      - name: Reload PM2 on VPS
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
           username: ${{ secrets.VPS_USER || 'root' }}
           password: ${{ secrets.VPS_PASSWORD }}
-          key: ${{ secrets.VPS_SSH_KEY }}
           port: 22
           script: |
             set -e
@@ -34,10 +44,13 @@ jobs:
 
             cd /var/www/commander
 
+<<<<<<< HEAD
             echo "🔄 Pulling latest code from GitHub..."
             git fetch https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/derrickgenesism/commander.git main
             git reset --hard FETCH_HEAD
 
+=======
+>>>>>>> 93b3edbc9b7d2795b09fac0a6de50e4cbde3c898
             echo "📦 Updating dependencies..."
             npm install --production
 
@@ -48,4 +61,4 @@ jobs:
 
             pm2 save
             echo ""
-            echo "✅ Commander update deployed successfully at https://cmd.flixon.net!"
+            echo "✅ Commander deployed successfully at https://cmd.flixon.net!"
