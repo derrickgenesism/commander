@@ -1,0 +1,40 @@
+{
+  "name": "commander-desktop",
+  "version": "1.0.0",
+  "description": "Daily Command Deck - Desktop Personal Assistant",
+  "main": "main.js",
+  "author": "Commander",
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "net.flixon.commander",
+    "productName": "Daily Command Deck",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "../public/icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Daily Command Deck",
+      "runAfterFinish": true
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

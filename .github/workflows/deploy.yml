@@ -1,0 +1,48 @@
+name: Deploy Commander to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: 🚀 Deploy to VPS (cmd.flixon.net)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          script: |
+            set -e
+
+            echo "========================================================"
+            echo "⚡ Deploying Commander Update to VPS"
+            echo "========================================================"
+
+            cd /var/www/commander
+
+            echo "🔄 Pulling latest code from GitHub..."
+            git fetch origin main
+            git reset --hard origin/main
+
+            echo "📦 Updating dependencies..."
+            npm install --production
+
+            echo "🔁 Reloading PM2 background service..."
+            pm2 describe commander > /dev/null 2>&1 \
+              && pm2 reload commander \
+              || pm2 start server.js --name "commander" --cwd /var/www/commander --time
+
+            pm2 save
+            echo ""
+            echo "✅ Commander update deployed successfully at https://cmd.flixon.net!"

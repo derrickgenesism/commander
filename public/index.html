@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Commander">
+<title>Daily Command Deck</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fb;--surf:#fff;--ink:#141a2e;--mut:#5d6785;--line:#dfe3f0;
+  --acc:#4f46e5;--acc2:#e8e7ff;--ok:#0f9d6b;--warn:#c2410c;--r:18px;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1322;--surf:#161d33;--ink:#eef1ff;--mut:#9aa5c8;--line:#26304f;
+  --acc:#8b93ff;--acc2:#232b52;--ok:#3ddc97;--warn:#ff9f6b;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1322;--surf:#161d33;--ink:#eef1ff;--mut:#9aa5c8;--line:#26304f;
+  --acc:#8b93ff;--acc2:#232b52;--ok:#3ddc97;--warn:#ff9f6b;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;letter-spacing:-.02em}
+
+/* ── Layout ── */
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.5rem;font-weight:800}
+header p{margin:2px 0 0;color:var(--mut)}
+.clock{font:800 2rem 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+
+/* ── Cards ── */
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+  background:linear-gradient(135deg,var(--acc),#7c3aed);color:#fff;border:0;padding:26px;
+  box-shadow:0 14px 40px -16px var(--acc)}
+.hero .lab{opacity:.85;font-size:.9rem}
+.hero .big{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;line-height:1.05;margin:4px 0 6px}
+.hero .det{opacity:.92;max-width:52ch}
+.cd{font:800 2.2rem 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums;margin-top:12px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s}
+.next{margin-top:12px;font-size:.95rem;opacity:.92}
+
+/* ── Progress ring ── */
+.ring{position:relative;width:112px;height:112px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;
+  font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.ring small{display:block;font:400 .7rem 'DM Sans';text-align:center;opacity:.85}
+
+/* ── Grid ── */
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:start}
+h2{font-size:1.15rem;margin:0 0 12px;font-weight:700}
+.sub{color:var(--mut);font-size:.88rem;margin:-6px 0 12px}
+
+/* ── Timeline ── */
+.tl{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;padding:11px 10px;
+  border-radius:12px;align-items:start;border-left:4px solid transparent}
+.row+.row{margin-top:2px}
+.row .tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.88rem;padding-top:2px}
+.row .t{font-weight:700}
+.row .d{color:var(--mut);font-size:.9rem}
+.row.now{background:var(--acc2);border-left-color:var(--acc)}
+.row.past{opacity:.6}
+.row.rest .t{font-weight:500;color:var(--mut)}
+.tag{font-size:.75rem;color:var(--warn);font-weight:700}
+.chk{width:26px;height:26px;accent-color:var(--ok);cursor:pointer}
+
+/* ── Top 3 ── */
+.t3{display:grid;gap:6px;margin-bottom:14px}
+.t3 input{height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;width:100%;font:inherit;color:var(--ink)}
+
+/* ── Targets ── */
+.tgt{margin-bottom:14px}
+.tgt .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tgt .nm{font-weight:700}
+.stat{font-size:.82rem;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--warn)}
+.track{position:relative;height:10px;background:var(--acc2);border-radius:99px;margin:8px 0}
+.track i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.track u{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.5}
+.ctl{display:flex;align-items:center;gap:10px}
+.cnt{font:800 1.2rem 'Bricolage Grotesque',sans-serif;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ── Money ── */
+.chips{display:flex;gap:6px;margin-bottom:12px}
+.chip{height:34px;padding:0 14px;border-radius:99px}
+.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.frm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.frm select,.frm input{height:40px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:0 10px;min-width:0;font:inherit;color:var(--ink)}
+.frm input{flex:1;width:90px}
+.tot{font:800 2rem 'Bricolage Grotesque',sans-serif;margin:0 0 10px}
+.src{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:.9rem;margin:6px 0}
+.src .track{margin:0}
+.src span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.log{margin:12px 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--mut)}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.log button{height:26px;min-width:26px;font-size:.75rem}
+.empty{color:var(--mut);font-size:.9rem}
+
+/* ── Toolbar ── */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools button{padding:0 12px;min-width:0;height:36px;font-size:.88rem}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:var(--acc2);font-weight:700;font-size:.92rem}
+
+/* ── Buttons ── */
+button,select,input{font:inherit;color:var(--ink)}
+button{border:1px solid var(--line);background:var(--surf);border-radius:10px;min-width:40px;height:40px;cursor:pointer;font-weight:700}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:0 16px}
+button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* ── Status bar ── */
+.status-bar{position:fixed;bottom:0;left:0;right:0;padding:8px 16px;
+  background:var(--surf);border-top:1px solid var(--line);font-size:.82rem;
+  color:var(--mut);display:flex;justify-content:center;align-items:center;gap:8px;z-index:50}
+.status-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.status-bar .dot.off{background:var(--warn)}
+.status-bar .dot.sync{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── Toast ── */
+.toast-wrap{position:fixed;top:16px;right:16px;z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:.9rem;font-weight:500;
+  opacity:0;transform:translateY(-8px);transition:all .3s;pointer-events:auto}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── PIN / Auth screen ── */
+.auth-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px}
+.auth-box{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:40px 32px;max-width:380px;width:100%;text-align:center}
+.auth-box h2{margin:0 0 8px;font-size:1.6rem}
+.auth-box p{color:var(--mut);margin:0 0 32px}
+.pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:28px}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:transparent;transition:all .2s}
+.pin-dot.filled{background:var(--acc);border-color:var(--acc)}
+.pin-dot.error{background:var(--warn);border-color:var(--warn)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:240px;margin:0 auto}
+.pin-pad button{height:60px;font-size:1.3rem;font-weight:700;border-radius:14px}
+.pin-pad button:active{transform:scale(.94)}
+.pin-status{color:var(--warn);font-size:.9rem;min-height:1.4em;margin-top:12px}
+.auth-logo{font:800 2rem 'Bricolage Grotesque',sans-serif;color:var(--acc);margin-bottom:8px}
+
+/* ── Responsive ── */
+@media(max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .ring{display:none}
+  .row{grid-template-columns:76px 1fr auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ── Auth Screen ── -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <div class="auth-logo">⚡ Commander</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSub">Enter your 6-digit PIN</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot" id="dot0"></div>
+      <div class="pin-dot" id="dot1"></div>
+      <div class="pin-dot" id="dot2"></div>
+      <div class="pin-dot" id="dot3"></div>
+      <div class="pin-dot" id="dot4"></div>
+      <div class="pin-dot" id="dot5"></div>
+    </div>
+    <div class="pin-pad" id="pinPad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="clear" style="font-size:.9rem">Clear</button>
+      <button data-k="0">0</button>
+      <button data-k="del" style="font-size:1rem">⌫</button>
+    </div>
+    <div class="pin-status" id="pinStatus"></div>
+  </div>
+</div>
+
+<!-- ── Main App ── -->
+<div class="wrap" id="app" hidden>
+  <header>
+    <div><h1 id="greet">Good morning</h1><p id="date"></p></div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <div class="tools">
+    <span class="pill" id="streak">🔥 0-day streak</span>
+    <button id="thm">Theme: auto</button>
+    <button id="ntf">Notifications: off</button>
+    <button id="testPush" hidden>Test Push</button>
+    <button id="lockBtn" title="Lock">🔒 Lock</button>
+  </div>
+
+  <section class="card hero" aria-live="off">
+    <div>
+      <div class="lab" id="hLab">Right now</div>
+      <div class="big" id="hTitle">Loading…</div>
+      <div class="det" id="hDet"></div>
+      <div class="cd" id="hCd"></div>
+      <div class="bar"><i id="hBar" style="width:0%"></i></div>
+      <div class="next" id="hNext"></div>
+    </div>
+    <div class="ring">
+      <svg width="112" height="112" viewBox="0 0 112 112">
+        <circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10"/>
+        <circle id="ringC" cx="56" cy="56" r="48" fill="none" stroke="#fff" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"
+          style="transition:stroke-dashoffset .6s"/>
+      </svg>
+      <b><span id="ringT">0/0</span></b>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="dayName">Today</h2>
+      <div class="t3">
+        <b>Today's top 3</b>
+        <input id="t3a" placeholder="Most important task" aria-label="Top task 1">
+        <input id="t3b" placeholder="Second task" aria-label="Top task 2">
+        <input id="t3c" placeholder="Third task" aria-label="Top task 3">
+      </div>
+      <p class="sub">Tick a block when it's finished. The highlighted block is what you should be doing now.</p>
+      <ul class="tl" id="tl"></ul>
+    </section>
+
+    <div style="display:grid;gap:16px">
+      <section class="card">
+        <h2>This week's targets</h2>
+        <p class="sub" id="wkSub"></p>
+        <div id="tgts"></div>
+      </section>
+
+      <section class="card">
+        <h2>Money tracker</h2>
+        <div class="chips" role="group" aria-label="Period">
+          <button class="chip" data-p="week" aria-pressed="true">This week</button>
+          <button class="chip" data-p="month" aria-pressed="false">This month</button>
+          <button class="chip" data-p="all" aria-pressed="false">All time</button>
+        </div>
+        <div class="tot" id="mTot">$0</div>
+        <div id="mSrc"></div>
+        <div class="frm" style="margin-top:14px">
+          <select id="mSel" aria-label="Source"></select>
+          <input id="mAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount" aria-label="Amount">
+          <button class="pri" id="mAdd">Add</button>
+        </div>
+        <ul class="log" id="mLog"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast container ── -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ── Status bar ── -->
+<div class="status-bar" id="statusBar">
+  <div class="dot" id="syncDot"></div>
+  <span id="syncLabel">Syncing…</span>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

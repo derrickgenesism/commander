@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+desktop/node_modules/
+
+# Production & Build outputs
+dist/
+desktop/dist/
+*.exe
+
+# Database & runtime data (never overwrite production DB on git push)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Environment secrets
+.env
+
+# Zip packages
+commander-vps.zip
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

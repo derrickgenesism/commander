@@ -1,0 +1,19 @@
+{
+  "name": "Daily Command Deck",
+  "short_name": "Commander",
+  "description": "Your private personal command center — daily schedule, targets, and money tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0e1322",
+  "theme_color": "#4f46e5",
+  "lang": "en",
+  "scope": "/",
+  "icons": [
+    { "src": "/icons/icon-96.png",  "sizes": "96x96",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["productivity", "utilities"],
+  "screenshots": []
+}
