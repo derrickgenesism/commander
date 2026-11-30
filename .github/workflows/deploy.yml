@@ -12,10 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy all files via SSH
+      - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
@@ -25,20 +22,9 @@ jobs:
           script: |
             set -e
             cd /var/www/commander
-            echo "Downloading latest files from GitHub..."
-            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-              -H "Accept: application/vnd.github.v3.raw" \
-              "https://api.github.com/repos/derrickgenesism/commander/contents/public/index.html?ref=main" \
-              -o public/index.html
-            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-              -H "Accept: application/vnd.github.v3.raw" \
-              "https://api.github.com/repos/derrickgenesism/commander/contents/public/app.js?ref=main" \
-              -o public/app.js
-            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-              -H "Accept: application/vnd.github.v3.raw" \
-              "https://api.github.com/repos/derrickgenesism/commander/contents/server.js?ref=main" \
-              -o server.js
-            echo "Reloading PM2..."
+            git fetch origin main
+            git reset --hard origin/main
+            npm install --production 2>/dev/null || true
             pm2 reload commander 2>/dev/null || pm2 start server.js --name commander --cwd /var/www/commander --time
             pm2 save
-            echo "Done! Live at https://cmd.flixon.net"
+            echo "Live at https://cmd.flixon.net"
