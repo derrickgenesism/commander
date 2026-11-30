@@ -3,46 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Commander">
-<title>Daily Command Deck</title>
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<title>Daily Command Deck — Personal Commander</title>
+<script>
+// Auto-clear any stuck older service worker or cache on mobile
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(function(regs) {
+    for(var i=0; i<regs.length; i++) regs[i].unregister();
+  });
+}
+if ('caches' in window) {
+  caches.keys().then(function(keys) {
+    for (var i=0; i<keys.length; i++) caches.delete(keys[i]);
+  });
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f5fb;--surf:#fff;--ink:#141a2e;--mut:#5d6785;--line:#dfe3f0;
+  --bg:#f3f5fb;--surf:#ffffff;--ink:#141a2e;--mut:#5d6785;--line:#dfe3f0;
   --acc:#4f46e5;--acc2:#e8e7ff;--ok:#0f9d6b;--warn:#c2410c;--r:18px;
   color-scheme:light;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1322;--surf:#161d33;--ink:#eef1ff;--mut:#9aa5c8;--line:#26304f;
-  --acc:#8b93ff;--acc2:#232b52;--ok:#3ddc97;--warn:#ff9f6b;color-scheme:dark;
-}}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1322;--surf:#161d33;--ink:#eef1ff;--mut:#9aa5c8;--line:#26304f;
+    --acc:#8b93ff;--acc2:#232b52;--ok:#3ddc97;--warn:#ff9f6b;color-scheme:dark;
+  }
+}
 :root[data-theme="dark"]{
   --bg:#0e1322;--surf:#161d33;--ink:#eef1ff;--mut:#9aa5c8;--line:#26304f;
   --acc:#8b93ff;--acc2:#232b52;--ok:#3ddc97;--warn:#ff9f6b;color-scheme:dark;
 }
+:root[data-theme="light"]{
+  --bg:#f3f5fb;--surf:#ffffff;--ink:#141a2e;--mut:#5d6785;--line:#dfe3f0;
+  --acc:#4f46e5;--acc2:#e8e7ff;--ok:#0f9d6b;--warn:#c2410c;color-scheme:light;
+}
+
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,.big{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;letter-spacing:-.02em}
 
-/* ── Layout ── */
-.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+/* ── PIN Lock Screen Overlay ── */
+#lockScreen{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.lock-card{
+  background:var(--surf);border:1px solid var(--line);border-radius:24px;
+  padding:36px 28px;max-width:360px;width:100%;text-align:center;
+  box-shadow:0 20px 40px -15px rgba(0,0,0,0.2);
+}
+.lock-logo{font:800 2rem 'Bricolage Grotesque',sans-serif;color:var(--acc);margin-bottom:6px}
+.lock-title{font-size:1.4rem;font-weight:700;margin:0 0 4px}
+.lock-sub{font-size:0.9rem;color:var(--mut);margin:0 0 24px}
+
+.pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:24px;cursor:pointer}
+.pin-dot{
+  width:16px;height:16px;border-radius:50%;border:2px solid var(--line);
+  background:transparent;transition:all 0.15s ease;
+}
+.pin-dot.filled{background:var(--acc);border-color:var(--acc);transform:scale(1.15)}
+.pin-dot.error{background:var(--warn);border-color:var(--warn);animation:shake 0.3s}
+
+.pin-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;max-width:260px;margin:0 auto}
+.pin-btn{
+  height:56px;font-size:1.3rem;font-weight:700;border-radius:14px;
+  border:1px solid var(--line);background:var(--surf);color:var(--ink);
+  cursor:pointer;transition:background 0.1s, transform 0.1s;
+}
+.pin-btn:hover{border-color:var(--acc);background:var(--acc2)}
+.pin-btn:active{transform:scale(0.92)}
+.pin-status{color:var(--warn);font-size:0.85rem;min-height:1.3em;margin-top:14px;font-weight:500}
+.pin-hint{font-size:0.75rem;color:var(--mut);margin-top:8px}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+/* ── Main App Layout ── */
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 50px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 header h1{margin:0;font-size:1.5rem;font-weight:800}
 header p{margin:2px 0 0;color:var(--mut)}
 .clock{font:800 2rem 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
 
-/* ── Cards ── */
 .card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+.hero{
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
   background:linear-gradient(135deg,var(--acc),#7c3aed);color:#fff;border:0;padding:26px;
-  box-shadow:0 14px 40px -16px var(--acc)}
+  box-shadow:0 14px 40px -16px var(--acc);
+}
 .hero .lab{opacity:.85;font-size:.9rem}
 .hero .big{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;line-height:1.05;margin:4px 0 6px}
 .hero .det{opacity:.92;max-width:52ch}
@@ -51,22 +104,17 @@ header p{margin:2px 0 0;color:var(--mut)}
 .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s}
 .next{margin-top:12px;font-size:.95rem;opacity:.92}
 
-/* ── Progress ring ── */
 .ring{position:relative;width:112px;height:112px}
 .ring svg{transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;
-  font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.3rem 'Bricolage Grotesque',sans-serif}
 .ring small{display:block;font:400 .7rem 'DM Sans';text-align:center;opacity:.85}
 
-/* ── Grid ── */
 .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:start}
 h2{font-size:1.15rem;margin:0 0 12px;font-weight:700}
 .sub{color:var(--mut);font-size:.88rem;margin:-6px 0 12px}
 
-/* ── Timeline ── */
 .tl{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;padding:11px 10px;
-  border-radius:12px;align-items:start;border-left:4px solid transparent}
+.row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;padding:11px 10px;border-radius:12px;align-items:start;border-left:4px solid transparent}
 .row+.row{margin-top:2px}
 .row .tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.88rem;padding-top:2px}
 .row .t{font-weight:700}
@@ -77,11 +125,6 @@ h2{font-size:1.15rem;margin:0 0 12px;font-weight:700}
 .tag{font-size:.75rem;color:var(--warn);font-weight:700}
 .chk{width:26px;height:26px;accent-color:var(--ok);cursor:pointer}
 
-/* ── Top 3 ── */
-.t3{display:grid;gap:6px;margin-bottom:14px}
-.t3 input{height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;width:100%;font:inherit;color:var(--ink)}
-
-/* ── Targets ── */
 .tgt{margin-bottom:14px}
 .tgt .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tgt .nm{font-weight:700}
@@ -91,14 +134,19 @@ h2{font-size:1.15rem;margin:0 0 12px;font-weight:700}
 .track i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
 .track u{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.5}
 .ctl{display:flex;align-items:center;gap:10px}
+
+button,select,input{font:inherit;color:var(--ink)}
+button{border:1px solid var(--line);background:var(--surf);border-radius:10px;min-width:40px;height:40px;cursor:pointer;font-weight:700}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .cnt{font:800 1.2rem 'Bricolage Grotesque',sans-serif;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
 
-/* ── Money ── */
 .chips{display:flex;gap:6px;margin-bottom:12px}
 .chip{height:34px;padding:0 14px;border-radius:99px}
 .chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .frm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.frm select,.frm input{height:40px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:0 10px;min-width:0;font:inherit;color:var(--ink)}
+.frm select,.frm input{height:40px;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:0 10px;min-width:0}
 .frm input{flex:1;width:90px}
 .tot{font:800 2rem 'Bricolage Grotesque',sans-serif;margin:0 0 10px}
 .src{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:.9rem;margin:6px 0}
@@ -109,69 +157,34 @@ h2{font-size:1.15rem;margin:0 0 12px;font-weight:700}
 .log button{height:26px;min-width:26px;font-size:.75rem}
 .empty{color:var(--mut);font-size:.9rem}
 
-/* ── Toolbar ── */
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .tools button{padding:0 12px;min-width:0;height:36px;font-size:.88rem}
 .pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:99px;background:var(--acc2);font-weight:700;font-size:.92rem}
+.t3{display:grid;gap:6px;margin-bottom:14px}
+.t3 input{height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;width:100%}
 
-/* ── Buttons ── */
-button,select,input{font:inherit;color:var(--ink)}
-button{border:1px solid var(--line);background:var(--surf);border-radius:10px;min-width:40px;height:40px;cursor:pointer;font-weight:700}
-button:hover{border-color:var(--acc)}
-button.pri{background:var(--acc);color:#fff;border-color:var(--acc);padding:0 16px}
-button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding:0 16px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#dataBox{margin-bottom:16px}
+#dataBox textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;margin:8px 0}
 
-/* ── Status bar ── */
-.status-bar{position:fixed;bottom:0;left:0;right:0;padding:8px 16px;
-  background:var(--surf);border-top:1px solid var(--line);font-size:.82rem;
-  color:var(--mut);display:flex;justify-content:center;align-items:center;gap:8px;z-index:50}
-.status-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.status-bar .dot.off{background:var(--warn)}
-.status-bar .dot.sync{animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* ── Toast ── */
-.toast-wrap{position:fixed;top:16px;right:16px;z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:.9rem;font-weight:500;
-  opacity:0;transform:translateY(-8px);transition:all .3s;pointer-events:auto}
-.toast.show{opacity:1;transform:translateY(0)}
-
-/* ── PIN / Auth screen ── */
-.auth-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px}
-.auth-box{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:40px 32px;max-width:380px;width:100%;text-align:center}
-.auth-box h2{margin:0 0 8px;font-size:1.6rem}
-.auth-box p{color:var(--mut);margin:0 0 32px}
-.pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:28px}
-.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:transparent;transition:all .2s}
-.pin-dot.filled{background:var(--acc);border-color:var(--acc)}
-.pin-dot.error{background:var(--warn);border-color:var(--warn)}
-.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:240px;margin:0 auto}
-.pin-pad button{height:60px;font-size:1.3rem;font-weight:700;border-radius:14px}
-.pin-pad button:active{transform:scale(.94)}
-.pin-status{color:var(--warn);font-size:.9rem;min-height:1.4em;margin-top:12px}
-.auth-logo{font:800 2rem 'Bricolage Grotesque',sans-serif;color:var(--acc);margin-bottom:8px}
-
-/* ── Responsive ── */
-@media(max-width:820px){
+@media (max-width:820px){
   .grid{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr}
   .ring{display:none}
   .row{grid-template-columns:76px 1fr auto}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 
-<!-- ── Auth Screen ── -->
-<div class="auth-screen" id="authScreen">
-  <div class="auth-box">
-    <div class="auth-logo">⚡ Commander</div>
-    <h2 id="authTitle">Welcome back</h2>
-    <p id="authSub">Enter your 6-digit PIN</p>
-    <div class="pin-dots" id="pinDots" onclick="var el=document.getElementById('hiddenPin');if(el)el.focus()">
+<!-- ── PIN Lock Screen (Offline & Direct) ── -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-logo">⚡ Commander</div>
+    <div class="lock-title">Welcome Back</div>
+    <div class="lock-sub">Enter your 6-digit PIN to access</div>
+    
+    <div class="pin-dots" id="dotsContainer" onclick="focusHiddenInput()">
       <div class="pin-dot" id="dot0"></div>
       <div class="pin-dot" id="dot1"></div>
       <div class="pin-dot" id="dot2"></div>
@@ -179,27 +192,31 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
       <div class="pin-dot" id="dot4"></div>
       <div class="pin-dot" id="dot5"></div>
     </div>
-    <input type="tel" id="hiddenPin" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" style="opacity:0;position:absolute;pointer-events:none;width:1px;height:1px;">
-    <div class="pin-pad" id="pinPad">
-      <button type="button" data-k="1" onclick="window.onPinKey && window.onPinKey('1')">1</button>
-      <button type="button" data-k="2" onclick="window.onPinKey && window.onPinKey('2')">2</button>
-      <button type="button" data-k="3" onclick="window.onPinKey && window.onPinKey('3')">3</button>
-      <button type="button" data-k="4" onclick="window.onPinKey && window.onPinKey('4')">4</button>
-      <button type="button" data-k="5" onclick="window.onPinKey && window.onPinKey('5')">5</button>
-      <button type="button" data-k="6" onclick="window.onPinKey && window.onPinKey('6')">6</button>
-      <button type="button" data-k="7" onclick="window.onPinKey && window.onPinKey('7')">7</button>
-      <button type="button" data-k="8" onclick="window.onPinKey && window.onPinKey('8')">8</button>
-      <button type="button" data-k="9" onclick="window.onPinKey && window.onPinKey('9')">9</button>
-      <button type="button" data-k="clear" onclick="window.onPinKey && window.onPinKey('clear')" style="font-size:.9rem">Clear</button>
-      <button type="button" data-k="0" onclick="window.onPinKey && window.onPinKey('0')">0</button>
-      <button type="button" data-k="del" onclick="window.onPinKey && window.onPinKey('del')" style="font-size:1rem">⌫</button>
+    
+    <input type="password" id="hiddenPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;">
+
+    <div class="pin-grid">
+      <button type="button" class="pin-btn" onclick="pressPin('1')">1</button>
+      <button type="button" class="pin-btn" onclick="pressPin('2')">2</button>
+      <button type="button" class="pin-btn" onclick="pressPin('3')">3</button>
+      <button type="button" class="pin-btn" onclick="pressPin('4')">4</button>
+      <button type="button" class="pin-btn" onclick="pressPin('5')">5</button>
+      <button type="button" class="pin-btn" onclick="pressPin('6')">6</button>
+      <button type="button" class="pin-btn" onclick="pressPin('7')">7</button>
+      <button type="button" class="pin-btn" onclick="pressPin('8')">8</button>
+      <button type="button" class="pin-btn" onclick="pressPin('9')">9</button>
+      <button type="button" class="pin-btn" onclick="pressPin('clear')" style="font-size:0.9rem">Clear</button>
+      <button type="button" class="pin-btn" onclick="pressPin('0')">0</button>
+      <button type="button" class="pin-btn" onclick="pressPin('del')" style="font-size:1.1rem">⌫</button>
     </div>
-    <div class="pin-status" id="pinStatus"></div>
+
+    <div class="pin-status" id="pinError"></div>
+    <div class="pin-hint">Default PIN: <b>123456</b> (or type on your keyboard)</div>
   </div>
 </div>
 
-<!-- ── Main App ── -->
-<div class="wrap" id="app" hidden>
+<!-- ── Main Dashboard ── -->
+<div class="wrap" id="mainApp" style="visibility:hidden">
   <header>
     <div><h1 id="greet">Good morning</h1><p id="date"></p></div>
     <div class="clock" id="clock">--:--</div>
@@ -208,11 +225,20 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
   <div class="tools">
     <span class="pill" id="streak">🔥 0-day streak</span>
     <button id="thm">Theme: auto</button>
-    <button id="ntf">Notifications: off</button>
-    <button id="chPinBtn">Change PIN</button>
-    <button id="testPush" hidden>Test Push</button>
-    <button id="lockBtn" title="Lock">🔒 Lock</button>
+    <button id="ntf">Alerts: off</button>
+    <button id="changePinBtn">Change PIN</button>
+    <button id="lockNowBtn">🔒 Lock</button>
+    <button id="exp">Export data</button>
+    <button id="imp">Import data</button>
   </div>
+
+  <section class="card" id="dataBox" hidden>
+    <b>Your data</b>
+    <p class="sub" id="dataMsg"></p>
+    <textarea id="dataTa" rows="6" aria-label="Data"></textarea>
+    <button class="pri" id="dataLoad">Load this data</button> 
+    <button id="dataClose">Close</button>
+  </section>
 
   <section class="card hero" aria-live="off">
     <div>
@@ -226,9 +252,7 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
     <div class="ring">
       <svg width="112" height="112" viewBox="0 0 112 112">
         <circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10"/>
-        <circle id="ringC" cx="56" cy="56" r="48" fill="none" stroke="#fff" stroke-width="10"
-          stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"
-          style="transition:stroke-dashoffset .6s"/>
+        <circle id="ringC" cx="56" cy="56" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset .6s"/>
       </svg>
       <b><span id="ringT">0/0</span></b>
     </div>
@@ -238,18 +262,18 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
     <section class="card">
       <h2 id="dayName">Today</h2>
       <div class="t3">
-        <b>Today's top 3</b>
+        <b>Today’s top 3</b>
         <input id="t3a" placeholder="Most important task" aria-label="Top task 1">
         <input id="t3b" placeholder="Second task" aria-label="Top task 2">
         <input id="t3c" placeholder="Third task" aria-label="Top task 3">
       </div>
-      <p class="sub">Tick a block when it's finished. The highlighted block is what you should be doing now.</p>
+      <p class="sub">Tick a block when it’s finished. The highlighted block is what you should be doing now.</p>
       <ul class="tl" id="tl"></ul>
     </section>
 
     <div style="display:grid;gap:16px">
       <section class="card">
-        <h2>This week's targets</h2>
+        <h2>This week’s targets</h2>
         <p class="sub" id="wkSub"></p>
         <div id="tgts"></div>
       </section>
@@ -274,15 +298,372 @@ button.danger{background:var(--warn);color:#fff;border-color:var(--warn);padding
   </div>
 </div>
 
-<!-- ── Toast container ── -->
-<div class="toast-wrap" id="toastWrap"></div>
+<script>
+// ══════════════════════════════════════════════════════════════════════════
+//  1. PIN & SECURITY LOGIC (100% Offline & Instant)
+// ══════════════════════════════════════════════════════════════════════════
+let pinBuffer = '';
+const DEFAULT_PIN = '123456';
 
-<!-- ── Status bar ── -->
-<div class="status-bar" id="statusBar">
-  <div class="dot" id="syncDot"></div>
-  <span id="syncLabel">Syncing…</span>
-</div>
+function getStoredPin() {
+  return localStorage.getItem('commander_pin') || DEFAULT_PIN;
+}
 
-<script src="/app.js?v=2.1"></script>
+function updateDots() {
+  for (let i = 0; i < 6; i++) {
+    const dot = document.getElementById('dot' + i);
+    if (dot) {
+      dot.className = 'pin-dot' + (i < pinBuffer.length ? ' filled' : '');
+    }
+  }
+}
+
+function shakeDots() {
+  for (let i = 0; i < 6; i++) {
+    const dot = document.getElementById('dot' + i);
+    if (dot) dot.className = 'pin-dot error';
+  }
+  setTimeout(() => {
+    pinBuffer = '';
+    updateDots();
+    document.getElementById('pinError').textContent = '';
+  }, 600);
+}
+
+function verifyPin() {
+  const correct = getStoredPin();
+  if (pinBuffer === correct) {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('mainApp').style.visibility = 'visible';
+    sessionStorage.setItem('commander_unlocked', '1');
+    pinBuffer = '';
+    updateDots();
+  } else {
+    document.getElementById('pinError').textContent = 'Incorrect PIN. Try again.';
+    shakeDots();
+  }
+}
+
+function pressPin(k) {
+  if (k === 'clear') {
+    pinBuffer = '';
+    updateDots();
+    return;
+  }
+  if (k === 'del') {
+    if (pinBuffer.length > 0) pinBuffer = pinBuffer.slice(0, -1);
+    updateDots();
+    return;
+  }
+  if (pinBuffer.length >= 6) return;
+  pinBuffer += k;
+  updateDots();
+  if (pinBuffer.length === 6) {
+    setTimeout(verifyPin, 120);
+  }
+}
+
+function focusHiddenInput() {
+  const inp = document.getElementById('hiddenPinInput');
+  if (inp) inp.focus();
+}
+
+// Physical keyboard listener
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lockScreen').style.display === 'none') return;
+  if (/^[0-9]$/.test(e.key)) pressPin(e.key);
+  if (e.key === 'Backspace') pressPin('del');
+  if (e.key === 'Escape') pressPin('clear');
+  if (e.key === 'Enter' && pinBuffer.length === 6) verifyPin();
+});
+
+// Auto-check if already unlocked in this session
+if (sessionStorage.getItem('commander_unlocked') === '1') {
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('mainApp').style.visibility = 'visible';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+//  2. CORE APP DATA & TIMETABLE ENGINE
+// ══════════════════════════════════════════════════════════════════════════
+(function(){
+var $=function(s){return document.querySelector(s)};
+var mem={done:{},cnt:{},money:[],top:{},alerts:false,theme:'auto'};
+
+function save(){
+  try{localStorage.setItem('flixon-deck',JSON.stringify(mem))}catch(e){}
+  try{
+    fetch('/api/sync', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ mem: mem })
+    }).catch(function(){});
+  }catch(e){}
+}
+function load(){
+  try{
+    var v=localStorage.getItem('flixon-deck');
+    if(v){
+      var o=JSON.parse(v);
+      mem={done:o.done||{},cnt:o.cnt||{},money:o.money||[],top:o.top||{},alerts:!!o.alerts,theme:o.theme||'auto'}
+    }
+  }catch(e){}
+  try{
+    fetch('/api/sync').then(function(r){return r.json()}).then(function(d){
+      if(d && d.mem){
+        mem = d.mem;
+        try{localStorage.setItem('flixon-deck',JSON.stringify(mem))}catch(e){}
+        renderAll();
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+load();
+
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function weekKey(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var dow=(x.getDay()+6)%7;x.setDate(x.getDate()-dow);return ymd(x)}
+function hm(m){var h=Math.floor(m/60)%24,mi=m%60,ap=h>=12?'PM':'AM';return ((h%12)||12)+':'+pad(mi)+' '+ap}
+function T(h,m){return h*60+(m||0)}
+
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+function plan(dow){
+  var P=[];
+  function add(id,s,e,t,d,c){P.push({id:id,s:s,e:e,t:t,d:d,c:!!c})}
+  if(dow===0){
+    add('off',T(6),T(21,30),'Day off','No work. Recover so the week stays aggressive.',false);
+    return P;
+  }
+  if(dow===6){
+    add('wake',T(6),T(8),'Wake, move, eat','Slow start. Water, a walk, breakfast.',false);
+    add('catch',T(8),T(12),'Catch-up block','Finish anything you missed this week. Build your YouTube and Flixon buffer.',true);
+    add('lunch',T(12),T(13),'Lunch and rest','Away from the screen.',false);
+    add('plan',T(13),T(14),'Plan next week','List the week’s YouTube topics, lessons and Rest TV shows to clip.',true);
+    add('free',T(14),T(21,30),'Free time','Enjoy it. You earned it.',false);
+    return P;
+  }
+  add('wake',T(5,30),T(6,15),'Wake up and move','Water, then a 20 to 30 minute workout or walk.',true);
+  add('top3',T(6,15),T(6,30),'Write your top 3','Three tasks that make today a win.',true);
+  add('yt',T(6,30),T(9,30),'YouTube: your main money','Script, film, edit and post 1 video. Highest energy goes here.',true);
+  add('bf',T(9,30),T(10),'Breakfast and a real break','Step away from the screen.',false);
+  add('rtv',T(10),T(12),'Rest TV: 10 clips','Cut 10 clips and schedule them for tomorrow on Facebook, Instagram, YouTube and TikTok.',true);
+  add('lunch',T(12),T(13),'Lunch and rest','No phone scrolling for work.',false);
+  add('flx',T(13),T(14,30),'Flixon: upload 4 movies','4 a day for 5 days makes 20 a week.',true);
+  add('tt',T(14,30),T(15,30),'TikTok: post 1 video','Repurpose a clip from today’s YouTube video.',true);
+  add('ai',T(15,30),T(16,30),'AI premium lessons',(dow===2||dow===4)?'Create a new lesson today.':'Answer members and polish existing lessons.',true);
+  var n=T(16,30);
+  if(dow===1){add('dm',n,n+60,'Destiny Matters batch','Find 4 online videos, cut the clips and schedule them across the week.',true);n+=60}
+  if(dow===5){add('money',n,n+30,'Money check','Add this week’s earnings below.',true);n+=30}
+  add('shut',n,n+30,'Shutdown','Log your numbers and write tomorrow’s list.',true);
+  add('free',n+30,T(21,30),'Free time','Work is over. Rest, family, hobbies.',false);
+  return P;
+}
+
+var TG=[
+ {id:'flixon',n:'Flixon movies',t:20,u:''},
+ {id:'yt',n:'YouTube videos',t:5,u:''},
+ {id:'tt',n:'TikTok videos',t:5,u:''},
+ {id:'rtv',n:'Rest TV posts',t:50,u:''},
+ {id:'dm',n:'Destiny Matters posts',t:4,u:''}
+];
+var SRC=['YouTube','AI lessons','Flixon','TikTok','Destiny Matters','Rest TV salary'];
+
+function sel(){var s=$('#mSel');s.innerHTML=SRC.map(function(x){return '<option>'+x+'</option>'}).join('')}
+sel();
+
+var period='week';
+
+function renderTL(now){
+  var dow=now.getDay(),P=plan(dow),key=ymd(now),nm=now.getHours()*60+now.getMinutes();
+  $('#dayName').textContent=DAYS[dow]+'’s plan';
+  var html='',tot=0,dn=0;
+  P.forEach(function(b){
+    var done=!!mem.done[key+':'+b.id],cur=nm>=b.s&&nm<b.e,past=nm>=b.e;
+    if(b.c){tot++;if(done)dn++}
+    html+='<li class="row'+(cur?' now':'')+(past?' past':'')+(b.c?'':' rest')+'">'
+     +'<div class="tm">'+hm(b.s)+'</div>'
+     +'<div><div class="t">'+b.t+(past&&b.c&&!done?' <span class="tag">not done</span>':'')+'</div><div class="d">'+b.d+'</div></div>'
+     +(b.c?'<input class="chk" type="checkbox" data-id="'+b.id+'" aria-label="Mark '+b.t+' done"'+(done?' checked':'')+'>':'<span></span>')+'</li>';
+  });
+  $('#tl').innerHTML=html;
+  var f=tot?dn/tot:0;
+  $('#ringC').style.strokeDashoffset=301.6*(1-f);
+  $('#ringT').textContent=dn+'/'+tot;
+  $('#streak').textContent='🔥 '+streak()+'-day streak';
+}
+
+function renderHero(now){
+  var dow=now.getDay(),P=plan(dow),sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),cur=null,nxt=null,i;
+  for(i=0;i<P.length;i++){if(sec>=P[i].s*60&&sec<P[i].e*60){cur=P[i];nxt=P[i+1]||null;break}}
+  var lab=$('#hLab'),ti=$('#hTitle'),de=$('#hDet'),cd=$('#hCd'),bar=$('#hBar'),nx=$('#hNext');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+'h ':'')+pad(m)+'m '+pad(x)+'s'}
+  if(cur){
+    lab.textContent='Right now';ti.textContent=cur.t;de.textContent=cur.d;
+    var left=cur.e*60-sec;cd.textContent=fmt(left)+' left';
+    bar.style.width=(100*(sec-cur.s*60)/((cur.e-cur.s)*60))+'%';
+    nx.textContent=nxt?'Next, '+hm(nxt.s)+': '+nxt.t:'Next: rest and a fresh start tomorrow';
+  }else{
+    var first=P.filter(function(b){return b.c||true})[0];
+    var target,tag;
+    if(sec<first.s*60){target=first.s*60-sec;tag=first}
+    else{var tp=plan((dow+1)%7)[0];target=86400-sec+tp.s*60;tag=tp}
+    lab.textContent='Rest mode';ti.textContent='Sleep and recover';
+    de.textContent='Your next block is '+tag.t+' at '+hm(tag.s)+'.';
+    cd.textContent=fmt(target)+' until it starts';bar.style.width='0%';nx.textContent='';
+  }
+}
+
+function renderTargets(now){
+  var wk=weekKey(now),dow=now.getDay(),wd=(dow===0||dow===6)?5:dow;
+  $('#wkSub').textContent='Week of '+wk+'. The dark marker shows where you should be by today.';
+  var h='';
+  TG.forEach(function(g){
+    var v=mem.cnt[wk+':'+g.id]||0,exp=Math.round(g.t*wd/5),diff=v-exp,pct=Math.min(100,100*v/g.t);
+    var st=diff>=0?'<span class="stat ok">'+(diff>0?diff+' ahead':'On pace')+'</span>':'<span class="stat bad">'+(-diff)+' behind</span>';
+    h+='<div class="tgt"><div class="top"><span class="nm">'+g.n+'</span>'+st+'</div>'
+     +'<div class="track"><i style="width:'+pct+'%"></i><u style="left:calc('+(100*exp/g.t)+'% - 1px)"></u></div>'
+     +'<div class="ctl"><button data-g="'+g.id+'" data-d="-1" aria-label="Remove one '+g.n+'">−</button><span class="cnt">'+v+' / '+g.t+'</span><button data-g="'+g.id+'" data-d="1" aria-label="Add one '+g.n+'">+</button></div></div>';
+  });
+  $('#tgts').innerHTML=h;
+}
+
+function inPeriod(e,now){
+  if(period==='all')return true;
+  if(period==='month')return e.d.slice(0,7)===ymd(now).slice(0,7);
+  return weekKey(new Date(e.d+'T00:00:00'))===weekKey(now);
+}
+function money(n){return '$'+n.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2})}
+function renderMoney(now){
+  var rows=mem.money.filter(function(e){return inPeriod(e,now)}),by={},tot=0;
+  SRC.forEach(function(s){by[s]=0});
+  rows.forEach(function(e){by[e.s]=(by[e.s]||0)+e.a;tot+=e.a});
+  $('#mTot').textContent=money(tot);
+  var mx=Math.max.apply(null,SRC.map(function(s){return by[s]}).concat([1]));
+  $('#mSrc').innerHTML=SRC.map(function(s){return '<div class="src"><span>'+s+'</span><div class="track"><i style="width:'+(100*by[s]/mx)+'%"></i></div><span>'+money(by[s])+'</span></div>'}).join('');
+  var last=mem.money.slice().sort(function(a,b){return b.id-a.id}).slice(0,5);
+  $('#mLog').innerHTML=last.length?last.map(function(e){return '<li><span>'+e.d+' · '+e.s+' · '+money(e.a)+'</span><button data-del="'+e.id+'" aria-label="Delete entry">✕</button></li>'}).join(''):'<li class="empty">No earnings yet. Add your first one above.</li>';
+}
+
+function renderAll(){var n=new Date();renderTL(n);renderHero(n);renderTargets(n);renderMoney(n)}
+
+function tick(){
+  var n=new Date(),h=n.getHours();
+  $('#clock').textContent=((h%12)||12)+':'+pad(n.getMinutes())+':'+pad(n.getSeconds())+' '+(h>=12?'PM':'AM');
+  $('#greet').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  $('#date').textContent=n.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  renderHero(n);
+  if(n.getSeconds()===0||tick.first){renderTL(n);tick.first=false}
+  if(n.getSeconds()===0&&mem.alerts&&window.Notification&&Notification.permission==='granted'){
+    var mm=n.getHours()*60+n.getMinutes();
+    plan(n.getDay()).forEach(function(b){
+      if(b.s===mm){try{new Notification(b.t,{body:b.d})}catch(e){}}
+    })
+  }
+}
+tick.first=true;
+
+$('#tl').addEventListener('change',function(e){
+  var t=e.target;if(!t.dataset.id)return;
+  var k=ymd(new Date())+':'+t.dataset.id;
+  if(t.checked)mem.done[k]=1;else delete mem.done[k];
+  save();renderTL(new Date());
+});
+$('#tgts').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var g=TG.filter(function(x){return x.id===b.dataset.g})[0],k=weekKey(new Date())+':'+g.id;
+  mem.cnt[k]=Math.max(0,Math.min(g.t*2,(mem.cnt[k]||0)+Number(b.dataset.d)));
+  save();renderTargets(new Date());
+});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+  period=c.dataset.p;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});renderMoney(new Date());
+})});
+$('#mAdd').addEventListener('click',function(){
+  var a=parseFloat($('#mAmt').value);if(!(a>0)){$('#mAmt').focus();return}
+  mem.money.push({id:Date.now(),d:ymd(new Date()),s:$('#mSel').value,a:a});
+  $('#mAmt').value='';save();renderMoney(new Date());
+});
+$('#mLog').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  mem.money=mem.money.filter(function(x){return String(x.id)!==b.dataset.del});save();renderMoney(new Date());
+});
+
+function streak(){
+  var d=new Date(),n=0,i;
+  for(i=0;i<400;i++){
+    var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),P=plan(x.getDay()).filter(function(b){return b.c});
+    if(!P.length)continue;
+    var dn=P.filter(function(b){return mem.done[ymd(x)+':'+b.id]}).length,ok=dn>=Math.ceil(P.length*0.8);
+    if(ok)n++;else if(i===0)continue;else break;
+  }
+  return n;
+}
+
+function theme(){
+  var t=mem.theme;
+  if(t==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',t);
+  $('#thm').textContent='Theme: '+t;
+}
+$('#thm').addEventListener('click',function(){mem.theme=mem.theme==='auto'?'light':mem.theme==='light'?'dark':'auto';save();theme()});
+
+function alertsLabel(){$('#ntf').textContent='Alerts: '+(mem.alerts?'on':'off')}
+$('#ntf').addEventListener('click',function(){
+  if(mem.alerts){mem.alerts=false;save();alertsLabel();return}
+  if(!window.Notification){alert('Notifications are not supported in this browser.');return}
+  Notification.requestPermission().then(function(p){mem.alerts=(p==='granted');save();alertsLabel()}).catch(function(){})
+});
+
+// Change PIN
+$('#changePinBtn').addEventListener('click', function(){
+  var cur = prompt('Enter your CURRENT 6-digit PIN:');
+  if (!cur) return;
+  if (cur !== getStoredPin()) { alert('Incorrect current PIN!'); return; }
+  var np = prompt('Enter your NEW 6-digit PIN:');
+  if (!np || !/^\d{6}$/.test(np)) { alert('New PIN must be exactly 6 digits.'); return; }
+  var cf = prompt('Confirm your NEW 6-digit PIN:');
+  if (np !== cf) { alert('PINs did not match.'); return; }
+  localStorage.setItem('commander_pin', np);
+  alert('✅ PIN successfully changed to ' + np);
+});
+
+// Lock Now
+$('#lockNowBtn').addEventListener('click', function(){
+  sessionStorage.removeItem('commander_unlocked');
+  document.getElementById('lockScreen').style.display = 'flex';
+  document.getElementById('mainApp').style.visibility = 'hidden';
+  pinBuffer = '';
+  updateDots();
+});
+
+function box(msg,val,load){$('#dataBox').hidden=false;$('#dataMsg').textContent=msg;$('#dataTa').value=val;$('#dataLoad').style.display=load?'':'none'}
+$('#exp').addEventListener('click',function(){
+  var j=JSON.stringify(mem);box('Copy this text and keep it as your backup.',j,false);
+  try{navigator.clipboard.writeText(j).then(function(){$('#dataMsg').textContent='Copied to your clipboard.'})}catch(e){}
+});
+$('#imp').addEventListener('click',function(){box('Paste exported data below, then load it. This replaces what is saved here.','',true)});
+$('#dataLoad').addEventListener('click',function(){
+  try{
+    var o=JSON.parse($('#dataTa').value);
+    mem={done:o.done||{},cnt:o.cnt||{},money:o.money||[],top:o.top||{},alerts:false,theme:o.theme||'auto'};
+    save();theme();alertsLabel();fillTop();renderAll();$('#dataMsg').textContent='Loaded successfully.';
+  }catch(e){$('#dataMsg').textContent='That text is not valid data. Paste the full export and try again.'}
+});
+$('#dataClose').addEventListener('click',function(){$('#dataBox').hidden=true});
+
+function fillTop(){['a','b','c'].forEach(function(k,i){$('#t3'+k).value=(mem.top[ymd(new Date())]||[])[i]||''})}
+['a','b','c'].forEach(function(k,i){
+  $('#t3'+k).addEventListener('input',function(){
+    var d=ymd(new Date()),a=mem.top[d]||['','',''];
+    a[i]=this.value;mem.top[d]=a;save();
+  })
+});
+
+theme();alertsLabel();fillTop();
+renderAll();tick();
+setInterval(tick,1000);
+setInterval(function(){var n=new Date();if(n.getSeconds()===0){renderTargets(n)}},1000);
+})();
+</script>
 </body>
 </html>
