@@ -10,25 +10,12 @@ jobs:
   deploy:
     name: Deploy to VPS (cmd.flixon.net)
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Copy files to VPS via SCP
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
-          username: ${{ secrets.VPS_USER || 'root' }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          port: 22
-          source: "public/,server.js,db.js,package.json"
-          target: /var/www/commander
-          strip_components: 0
-
-      - name: Reload PM2 on VPS
+      - name: Deploy all files via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
@@ -37,15 +24,21 @@ jobs:
           port: 22
           script: |
             set -e
-            echo "========================================================"
-            echo "Deploying Commander Update to VPS"
-            echo "========================================================"
             cd /var/www/commander
-            echo "Updating dependencies..."
-            npm install --production
+            echo "Downloading latest files from GitHub..."
+            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github.v3.raw" \
+              "https://api.github.com/repos/derrickgenesism/commander/contents/public/index.html?ref=main" \
+              -o public/index.html
+            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github.v3.raw" \
+              "https://api.github.com/repos/derrickgenesism/commander/contents/public/app.js?ref=main" \
+              -o public/app.js
+            curl -fsSL -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github.v3.raw" \
+              "https://api.github.com/repos/derrickgenesism/commander/contents/server.js?ref=main" \
+              -o server.js
             echo "Reloading PM2..."
-            pm2 describe commander > /dev/null 2>&1 \
-              && pm2 reload commander \
-              || pm2 start server.js --name "commander" --cwd /var/www/commander --time
+            pm2 reload commander 2>/dev/null || pm2 start server.js --name commander --cwd /var/www/commander --time
             pm2 save
-            echo "Done! https://cmd.flixon.net"
+            echo "Done! Live at https://cmd.flixon.net"
