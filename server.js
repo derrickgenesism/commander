@@ -38,6 +38,8 @@ let db = {
   customSchedules: null,      // custom day-by-day timetable
   customTargets: null,        // custom weekly targets
   customHabits: null,         // custom daily habits
+  goals: [],                  // [{ id, title, cat, current, target, unit, deadline, updated_at }]
+  health: {},                 // 'YYYY-MM-DD' -> { water, sleepHrs, sleepQuality, workout, workoutMins, energy, notes }
 };
 
 if (fs.existsSync(DB_FILE)) {
@@ -344,6 +346,46 @@ const server = http.createServer(async (req, res) => {
         }
       }
       return sendJSON(res, 200, { days });
+    }
+
+    // 18. Strategic Goals
+    if (pathname === '/api/goals') {
+      if (req.method === 'POST') {
+        const { goals } = await parseJSON(req);
+        if (goals) {
+          db.goals = goals;
+          saveDB();
+          return sendJSON(res, 200, { ok: true, goals: db.goals });
+        }
+      }
+      return sendJSON(res, 200, { goals: db.goals || [] });
+    }
+
+    if (pathname.startsWith('/api/goals/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/goals/', '');
+      if (db.goals) {
+        db.goals = db.goals.filter(g => String(g.id) !== id);
+        saveDB();
+      }
+      return sendJSON(res, 200, { ok: true });
+    }
+
+    // 19. Health & Bio-Deck
+    if (pathname === '/api/health') {
+      if (req.method === 'POST') {
+        const { date, data } = await parseJSON(req);
+        if (date) {
+          if (!db.health) db.health = {};
+          db.health[date] = Object.assign(db.health[date] || {}, data, { updated_at: Date.now() });
+          saveDB();
+          return sendJSON(res, 200, { ok: true, health: db.health[date] });
+        }
+      }
+      const date = url.searchParams.get('date');
+      return sendJSON(res, 200, {
+        entry: (db.health && date) ? (db.health[date] || null) : null,
+        all: db.health || {}
+      });
     }
 
     // VAPID & Push placeholder

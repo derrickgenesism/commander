@@ -7,821 +7,1052 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Commander">
-<title>Daily Command Deck — Executive Commander</title>
+<title>Daily Command Deck — Executive Commander OS</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
-// Auto-clear older service worker or stale cache
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(function(regs) {
-    for (var i = 0; i < regs.length; i++) regs[i].unregister();
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    for (let r of regs) r.unregister();
   });
 }
 if ('caches' in window) {
-  caches.keys().then(function(keys) {
-    for (var i = 0; i < keys.length; i++) caches.delete(keys[i]);
+  caches.keys().then(keys => {
+    for (let k of keys) caches.delete(k);
   });
 }
 </script>
 <style>
-:root{
-  --bg:#090d16;--surf:#111728;--surf-elevated:#19223c;--ink:#f1f5f9;--mut:#94a3b8;--line:rgba(255,255,255,0.08);
-  --acc:#6366f1;--acc-glow:rgba(99,102,241,0.35);--ok:#10b981;--ok-glow:rgba(16,185,129,0.3);--warn:#f59e0b;--danger:#f43f5e;
-  --cat-content:#c084fc;--cat-content-subtle:rgba(192,132,252,0.12);
-  --cat-ops:#fbbf24;--cat-ops-subtle:rgba(251,191,36,0.12);
-  --cat-health:#34d399;--cat-health-subtle:rgba(52,211,153,0.12);
-  --cat-admin:#60a5fa;--cat-admin-subtle:rgba(96,165,250,0.12);
-  --r:18px;--r-sm:10px;--r-full:9999px;
-  color-scheme:dark;
-}
-:root[data-theme="light"]{
-  --bg:#f3f5fb;--surf:#ffffff;--surf-elevated:#f8fafc;--ink:#141a2e;--mut:#5d6785;--line:#dfe3f0;
-  --acc:#4f46e5;--acc-glow:rgba(79,70,229,0.25);--ok:#0f9d6b;--ok-glow:rgba(15,157,107,0.25);--warn:#d97706;--danger:#dc2626;
-  --cat-content:#9333ea;--cat-content-subtle:rgba(147,51,234,0.08);
-  --cat-ops:#b45309;--cat-ops-subtle:rgba(180,83,9,0.08);
-  --cat-health:#047857;--cat-health-subtle:rgba(4,120,87,0.08);
-  --cat-admin:#1d4ed8;--cat-admin-subtle:rgba(29,78,216,0.08);
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
-h1,h2,h3,.big{font-family:'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em}
-
-/* ── PIN LOCK OVERLAY ── */
-#lockScreen{
-  position:fixed;inset:0;background:var(--bg);z-index:9999;
-  display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.lock-box{
-  background:var(--surf);border:1px solid var(--line);border-radius:24px;
-  padding:32px 24px;width:100%;max-width:340px;text-align:center;
-  box-shadow:0 25px 60px -15px rgba(0,0,0,0.5);
-}
-.lock-icon{font-size:2.4rem;margin-bottom:8px}
-.lock-title{font-size:1.35rem;font-weight:800;margin:0 0 4px}
-.lock-sub{font-size:0.85rem;color:var(--mut);margin-bottom:24px}
-.pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:24px;cursor:pointer}
-.pin-dot{
-  width:16px;height:16px;border-radius:50%;border:2px solid var(--line);
-  background:transparent;transition:all 0.15s cubic-bezier(0.34,1.56,0.64,1);
-}
-.pin-dot.filled{background:var(--acc);border-color:var(--acc);transform:scale(1.15);box-shadow:0 0 10px var(--acc-glow)}
-.pin-dot.error{background:var(--danger);border-color:var(--danger);animation:shake 0.3s}
-.pin-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;max-width:260px;margin:0 auto}
-.pin-btn{
-  height:56px;font-size:1.3rem;font-weight:700;border-radius:14px;
-  border:1px solid var(--line);background:var(--surf-elevated);color:var(--ink);
-  cursor:pointer;transition:background 0.1s, transform 0.1s;
-  touch-action:manipulation;-webkit-user-select:none;user-select:none;
-}
-.pin-btn:hover{border-color:var(--acc);background:var(--line)}
-.pin-btn:active{transform:scale(0.92)}
-.pin-status{color:var(--danger);font-size:0.85rem;min-height:1.3em;margin-top:14px;font-weight:500}
-.pin-hint{font-size:0.75rem;color:var(--mut);margin-top:8px}
-
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-6px)}
-  75%{transform:translateX(6px)}
+:root {
+  --bg: #080c14;
+  --surf: #0f1626;
+  --surf-elevated: #162035;
+  --ink: #f8fafc;
+  --mut: #94a3b8;
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.15);
+  --acc: #6366f1;
+  --acc-glow: rgba(99,102,241,0.35);
+  --ok: #10b981;
+  --ok-glow: rgba(16,185,129,0.35);
+  --warn: #f59e0b;
+  --warn-glow: rgba(245,158,11,0.3);
+  --danger: #f43f5e;
+  --cat-content: #c084fc;
+  --cat-content-subtle: rgba(192,132,252,0.15);
+  --cat-ops: #fbbf24;
+  --cat-ops-subtle: rgba(251,191,36,0.15);
+  --cat-health: #34d399;
+  --cat-health-subtle: rgba(52,211,153,0.15);
+  --cat-admin: #60a5fa;
+  --cat-admin-subtle: rgba(96,165,250,0.15);
+  --r: 16px;
+  --r-sm: 10px;
 }
 
-/* ── LAYOUT & HEADER ── */
-.wrap{max-width:1150px;margin:0 auto;padding:16px 16px 85px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{font-size:1.6rem}
-.brand-text h1{margin:0;font-size:1.35rem;font-weight:800;line-height:1.1}
-.brand-text p{margin:2px 0 0;font-size:0.78rem;color:var(--mut)}
-.header-actions{display:flex;align-items:center;gap:8px}
-.status-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
-  border-radius:var(--r-full);background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);
-  font-size:0.72rem;font-weight:700;color:#34d399;letter-spacing:0.04em;
-}
-.pulse-dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 1.8s infinite}
-@keyframes pulse{0%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
-.icon-btn{
-  height:36px;min-width:36px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--line);
-  background:var(--surf);color:var(--ink);cursor:pointer;display:inline-flex;
-  align-items:center;justify-content:center;font-size:0.88rem;font-weight:600;gap:6px;transition:all 0.15s;
-}
-.icon-btn:hover{background:var(--surf-elevated);border-color:var(--acc)}
-.clock{font:700 1.4rem 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
-
-/* ── VIEW SWITCHER TABS ── */
-.view-tabs{
-  display:flex;gap:8px;margin-bottom:16px;background:var(--surf);border:1px solid var(--line);
-  padding:4px;border-radius:14px;width:fit-content;
-}
-.v-tab{
-  padding:8px 16px;border-radius:10px;border:none;background:transparent;color:var(--mut);
-  font-weight:700;font-size:0.86rem;cursor:pointer;transition:all 0.15s;
-}
-.v-tab.active{background:var(--acc);color:#fff;box-shadow:0 0 10px var(--acc-glow)}
-
-/* ── CARDS & HERO COCKPIT ── */
-.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
-.hero-cockpit{
-  background:linear-gradient(135deg,rgba(30,27,75,0.9) 0%,rgba(17,23,40,0.95) 100%);
-  border:1px solid var(--acc-glow);border-radius:var(--r);padding:24px;position:relative;
-  overflow:hidden;box-shadow:0 15px 35px -10px var(--acc-glow);margin-bottom:16px;
-}
-.hero-cockpit::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--cat-content),var(--acc),var(--ok));
-}
-.hero-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.meta-left{display:flex;align-items:center;gap:8px}
-.badge-active{
-  background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);
-  font-size:0.72rem;font-weight:800;padding:3px 10px;border-radius:var(--r-full);
-}
-.cat-tag{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;padding:3px 10px;border-radius:var(--r-sm)}
-.hero-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;color:#fff;margin:0 0 6px;line-height:1.15}
-.hero-sub{color:var(--mut);font-size:0.92rem;margin:0 0 18px;max-width:70ch}
-
-.countdown-box{
-  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:10px;
-}
-.digits-row{display:flex;align-items:baseline;gap:8px}
-.digits-val{font:800 2.4rem 'JetBrains Mono',monospace;color:#fff;text-shadow:0 0 20px var(--acc-glow)}
-.digits-unit{color:var(--mut);font-size:0.9rem}
-
-.progress-track{
-  height:8px;background:rgba(255,255,255,0.1);border-radius:var(--r-full);overflow:hidden;margin-bottom:18px;
-}
-.progress-fill{
-  height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--cat-content),var(--ok));
-  transition:width 0.4s ease;
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surf: #ffffff;
+  --surf-elevated: #f1f5f9;
+  --ink: #0f172a;
+  --mut: #64748b;
+  --line: rgba(0,0,0,0.08);
+  --line-strong: rgba(0,0,0,0.15);
+  --acc: #4f46e5;
+  --acc-glow: rgba(79,70,229,0.2);
+  --ok: #059669;
+  --ok-glow: rgba(5,150,105,0.2);
 }
 
-.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn-complete{
-  height:44px;padding:0 22px;border-radius:12px;border:none;cursor:pointer;
-  background:linear-gradient(135deg,var(--ok),#059669);color:#fff;
-  font-weight:700;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px;
-  box-shadow:0 4px 15px var(--ok-glow);transition:all 0.15s;
-}
-.btn-complete:hover{transform:translateY(-1px);box-shadow:0 6px 20px var(--ok-glow)}
-.btn-complete:active{transform:scale(0.96)}
-
-/* Up Next Ribbon */
-.next-ribbon{
-  margin-top:16px;padding:12px 16px;background:rgba(0,0,0,0.3);border:1px solid var(--line);
-  border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-.next-info span{font-size:0.72rem;color:var(--acc);font-weight:800;letter-spacing:0.04em;display:block}
-.next-info strong{font-size:0.92rem;color:#e2e8f0}
-
-/* ── 7-DAY CAPSULE SELECTOR ── */
-.day-selector{
-  display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none;
-}
-.day-selector::-webkit-scrollbar{display:none}
-.day-btn{
-  flex:1;min-width:64px;height:76px;border-radius:14px;border:1px solid var(--line);
-  background:var(--surf);color:var(--mut);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative;
-  transition:all 0.15s;
-}
-.day-btn:hover{background:var(--surf-elevated);border-color:var(--line)}
-.day-btn.active{
-  background:var(--surf-elevated);border-color:var(--acc);color:#fff;
-  box-shadow:0 0 15px var(--acc-glow),inset 0 0 0 1px var(--acc);
-}
-.day-btn.is-today .day-today-tag{
-  position:absolute;top:-6px;background:var(--acc);color:#fff;
-  font-size:0.6rem;font-weight:800;padding:1px 6px;border-radius:var(--r-full);
-}
-.day-name{font-size:0.72rem;font-weight:700;letter-spacing:0.04em}
-.day-date{font:800 1.25rem 'Bricolage Grotesque',sans-serif;color:var(--ink)}
-
-/* ── TIMELINE TRACK & CARDS ── */
-.timeline{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
-.time-item{
-  display:grid;grid-template-columns:72px 20px 1fr;gap:12px;align-items:stretch;position:relative;
-}
-.t-time{
-  text-align:right;font:700 0.88rem 'JetBrains Mono',monospace;color:var(--mut);padding-top:14px;
-}
-.t-node{display:flex;flex-direction:column;align-items:center;position:relative}
-.t-dot{
-  width:12px;height:12px;border-radius:50%;background:var(--surf-elevated);border:2px solid var(--line);
-  margin-top:18px;z-index:2;
-}
-.t-line{position:absolute;top:30px;bottom:-12px;width:2px;background:var(--line)}
-.time-item.is-done .t-dot{background:var(--ok);border-color:var(--ok)}
-.time-item.is-active .t-dot{background:var(--acc);border-color:#818cf8;box-shadow:0 0 10px var(--acc-glow)}
-
-.t-card{
-  background:var(--surf);border:1px solid var(--line);border-radius:14px;
-  padding:16px;display:flex;flex-direction:column;gap:6px;position:relative;
-  transition:all 0.15s;
-}
-.t-card:hover{border-color:var(--line)}
-.time-item.is-active .t-card{
-  background:linear-gradient(135deg,var(--surf) 0%,var(--surf-elevated) 100%);
-  border-color:var(--acc-glow);border-left:4px solid var(--acc);
-}
-.time-item.is-done .t-card{opacity:0.55}
-.time-item.is-done .t-title{text-decoration:line-through}
-
-.t-header{display:flex;align-items:center;justify-content:space-between}
-.t-title{font-size:1.05rem;font-weight:700;margin:0;color:var(--ink)}
-.t-desc{font-size:0.86rem;color:var(--mut);margin:0;line-height:1.4;padding-right:70px}
-
-.t-actions{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px}
-.btn-edit-block{
-  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surf-elevated);
-  color:var(--mut);cursor:pointer;display:grid;place-content:center;font-size:0.82rem;
-}
-.btn-edit-block:hover{color:var(--acc);border-color:var(--acc)}
-
-.chk-btn{
-  width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;
-  border:none;cursor:pointer;
-}
-.chk-box{
-  width:24px;height:24px;border-radius:50%;border:2px solid var(--line);
-  transition:all 0.18s cubic-bezier(0.34,1.56,0.64,1);display:grid;place-content:center;
-}
-.chk-btn:hover .chk-box{border-color:var(--ok);transform:scale(1.1)}
-.time-item.is-done .chk-box{background:var(--ok);border-color:var(--ok)}
-.time-item.is-done .chk-box::after{content:'✓';color:#fff;font-size:12px;font-weight:800}
-
-/* ── QUICK BEAM (PC <-> PHONE CLIPBOARD SYNC) ── */
-.beam-box{
-  background:linear-gradient(135deg,rgba(99,102,241,0.12) 0%,rgba(16,185,129,0.08) 100%);
-  border:1px solid var(--acc-glow);border-radius:var(--r);padding:18px;margin-bottom:16px;
-}
-.beam-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.beam-head h2{margin:0;font-size:1.15rem;display:flex;align-items:center;gap:8px}
-.beam-input-row{display:flex;gap:8px;margin-bottom:12px}
-.beam-input{
-  flex:1;background:var(--surf);border:1px solid var(--line);border-radius:10px;
-  padding:10px 14px;color:var(--ink);font:inherit;font-size:0.9rem;
-}
-.beam-input:focus{outline:none;border-color:var(--acc)}
-.beam-send{
-  padding:0 18px;border-radius:10px;border:none;background:var(--acc);color:#fff;
-  font-weight:700;cursor:pointer;transition:all 0.15s;
-}
-.beam-send:hover{background:#4f46e5}
-.beam-list{display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto}
-.beam-item{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 12px;background:var(--surf);border:1px solid var(--line);border-radius:8px;
-}
-.beam-text{font-size:0.86rem;word-break:break-all}
-.beam-actions{display:flex;gap:6px}
-.btn-copy{
-  padding:3px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surf-elevated);
-  color:var(--ink);font-size:0.75rem;cursor:pointer;font-weight:600;
-}
-.btn-copy:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
-
-/* ── TOP 3 PRIORITIES ── */
-.top3-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-.top3-num{
-  width:28px;height:28px;border-radius:8px;background:var(--surf-elevated);border:1px solid var(--line);
-  display:grid;place-content:center;font-weight:800;font-size:0.85rem;color:var(--acc);
-}
-.top3-input{
-  flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:8px 12px;color:var(--ink);font:inherit;font-size:0.9rem;
-}
-.top3-input:focus{outline:none;border-color:var(--acc)}
-
-/* ── WEEKLY TARGETS STEPPERS ── */
-.targets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
-.target-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
-.target-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.target-title{font-size:0.88rem;font-weight:700}
-.target-count{font:700 1.25rem 'JetBrains Mono',monospace;color:var(--acc)}
-.target-bar{height:6px;background:var(--line);border-radius:var(--r-full);overflow:hidden;margin-bottom:10px}
-.target-bar-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));border-radius:var(--r-full)}
-.target-steppers{display:flex;gap:6px}
-.step-btn{
-  flex:1;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surf);
-  color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.15s;
-}
-.step-btn:hover{background:var(--surf-elevated);border-color:var(--acc)}
-.btn-target-edit{
-  border:none;background:transparent;color:var(--mut);cursor:pointer;font-size:0.8rem;padding:2px 4px;
-}
-.btn-target-edit:hover{color:var(--acc)}
-
-/* ── REVENUE / MONEY LOG ── */
-.money-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.money-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.money-stat-lbl{font-size:0.75rem;color:var(--mut);font-weight:600;margin-bottom:2px}
-.money-stat-val{font:800 1.25rem 'JetBrains Mono',monospace;color:var(--ok)}
-.money-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px}
-@media (max-width:600px){.money-form{grid-template-columns:1fr}}
-.m-input,.m-select{
-  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
-  color:var(--ink);font:inherit;font-size:0.9rem;
-}
-.m-input:focus,.m-select:focus{outline:none;border-color:var(--ok)}
-.btn-add-money{
-  padding:0 20px;border-radius:10px;border:none;background:var(--ok);color:#fff;
-  font-weight:700;cursor:pointer;transition:all 0.15s;height:42px;
-}
-.money-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto}
-.money-item{
-  display:flex;justify-content:space-between;align-items:center;padding:8px 12px;
-  background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:0.86rem;
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; min-height: 100vh;
+  background: var(--bg); color: var(--ink);
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* ── HABITS & STREAK ── */
-.streak-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.streak-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--r-full);
-  background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.15));
-  border:1px solid rgba(245,158,11,0.35);color:#f59e0b;font-weight:800;font-size:0.92rem;
+/* ── PIN LOCK SCREEN ── */
+#lockScreen {
+  position: fixed; inset: 0; z-index: 999999;
+  background: radial-gradient(circle at 50% 20%, #151d33 0%, var(--bg) 80%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px;
 }
-.habits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.habit-card{
-  display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
-  background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer;
-  transition:all 0.15s;
+.pin-brand {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
 }
-.habit-card:hover{border-color:var(--acc)}
-.habit-left{display:flex;align-items:center;gap:10px}
-.habit-icon{font-size:1.2rem}
-.habit-name{font-weight:600;font-size:0.88rem}
-
-/* ── HISTORICAL ANALYTICS & DAILY SCORECARD ── */
-.history-controls{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;
+.pin-sub { color: var(--mut); font-size: 0.88rem; margin-bottom: 24px; text-align: center; }
+.pin-dots { display: flex; gap: 14px; margin-bottom: 28px; }
+.pin-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--line-strong); background: transparent;
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.date-picker-wrap{display:flex;align-items:center;gap:8px}
-.score-badge{
-  padding:4px 12px;border-radius:var(--r-full);font-weight:800;font-size:0.85rem;
+.pin-dot.filled {
+  background: var(--acc); border-color: var(--acc);
+  box-shadow: 0 0 12px var(--acc-glow); transform: scale(1.15);
 }
-.score-elite{background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4)}
-.score-solid{background:rgba(99,102,241,0.2);color:#818cf8;border:1px solid rgba(99,102,241,0.4)}
-.score-mod{background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.4)}
-.score-low{background:rgba(244,63,94,0.2);color:#f43f5e;border:1px solid rgba(244,63,94,0.4)}
-
-.scorecard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.sc-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.sc-lbl{font-size:0.72rem;color:var(--mut);font-weight:700}
-.sc-val{font:800 1.35rem 'Bricolage Grotesque',sans-serif;color:var(--ink);margin-top:2px}
-
-.trend-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:10px;margin-bottom:12px}
-.t-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
-.t-bar-bg{flex:1;width:100%;max-width:38px;background:var(--bg);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
-.t-bar-fill{width:100%;background:var(--acc);border-radius:6px;transition:height 0.4s ease}
-.t-lbl{font-size:0.75rem;font-weight:700;color:var(--mut)}
-
-.journal-textarea{
-  width:100%;min-height:90px;background:var(--bg);border:1px solid var(--line);border-radius:12px;
-  padding:12px;color:var(--ink);font:inherit;font-size:0.9rem;resize:vertical;margin-top:8px;
+.pin-keypad {
+  display: grid; grid-template-columns: repeat(3, 76px); gap: 14px;
+  user-select: none;
 }
-.journal-textarea:focus{outline:none;border-color:var(--acc)}
-
-/* ── MODALS (SETTINGS & TIMEBLOCK EDITOR) ── */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);z-index:9998;
-  display:none;align-items:center;justify-content:center;padding:16px;
+.pin-btn {
+  width: 76px; height: 76px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surf);
+  color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.65rem; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.1s active;
 }
-.modal-box{
-  background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px;
-  width:100%;max-width:440px;box-shadow:0 20px 50px rgba(0,0,0,0.6);max-height:90vh;overflow-y:auto;
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-title{margin:0;font-size:1.25rem;font-weight:800}
-.btn-close-modal{
-  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);
-  color:var(--mut);cursor:pointer;font-weight:800;
-}
-.form-group{margin-bottom:12px}
-.form-label{display:block;font-size:0.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
-.form-input,.form-select{
-  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
-  padding:10px 12px;color:var(--ink);font:inherit;font-size:0.9rem;
-}
-.form-input:focus,.form-select:focus{outline:none;border-color:var(--acc)}
-.modal-actions{display:flex;gap:8px;margin-top:18px}
-.btn-save-modal{
-  flex:1;height:42px;border-radius:10px;border:none;background:var(--acc);color:#fff;
-  font-weight:700;cursor:pointer;
-}
-.btn-delete-modal{
-  height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--danger);background:transparent;
-  color:var(--danger);font-weight:700;cursor:pointer;
+.pin-btn:hover { background: var(--surf-elevated); border-color: var(--acc); }
+.pin-btn:active { transform: scale(0.92); background: var(--acc); color: #fff; }
+.pin-btn.action { font-size: 0.95rem; color: var(--mut); }
+.pin-btn.action:hover { color: var(--ink); }
+#pinError {
+  margin-top: 18px; color: var(--danger); font-size: 0.85rem; font-weight: 600;
+  min-height: 20px; text-align: center;
 }
 
-/* ── MOBILE BOTTOM ACTION DOCK ── */
-.bottom-dock{
-  position:fixed;bottom:0;left:0;right:0;height:65px;background:rgba(14,19,34,0.95);
-  border-top:1px solid var(--line);backdrop-filter:blur(20px);display:flex;
-  align-items:center;justify-content:space-around;padding:0 12px;
-  padding-bottom:env(safe-area-inset-bottom,0px);z-index:900;
+/* ── APP LAYOUT & SHELL ── */
+#mainApp {
+  max-width: 1100px; margin: 0 auto; padding: 16px 16px 90px;
+  visibility: hidden;
 }
-.dock-btn{
-  display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;
-  border:none;color:var(--mut);cursor:pointer;font-size:0.68rem;font-weight:700;
+@media (min-width: 768px) {
+  #mainApp { padding: 24px 24px 100px; }
 }
-.dock-btn:active{transform:scale(0.92)}
-.dock-btn.active{color:var(--acc)}
-.dock-btn-icon{font-size:1.2rem}
-.dock-fab{
-  width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--ok),#059669);
-  color:#fff;border:3px solid var(--bg);display:grid;place-content:center;cursor:pointer;
-  font-size:1.3rem;box-shadow:0 4px 15px var(--ok-glow);transform:translateY(-12px);
+
+/* ── HEADER ── */
+.deck-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0 18px; border-bottom: 1px solid var(--line);
+  margin-bottom: 18px; flex-wrap: wrap; gap: 12px;
 }
-@media (min-width:900px){.bottom-dock{display:none}}
+.head-left { display: flex; align-items: center; gap: 14px; }
+.head-avatar {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--acc), #8b5cf6);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.25rem; color: #fff;
+  box-shadow: 0 0 16px var(--acc-glow);
+}
+.deck-title { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.35rem; font-weight: 800; }
+.deck-badge {
+  font-size: 0.72rem; padding: 2px 8px; border-radius: 20px;
+  background: rgba(99,102,241,0.15); color: var(--acc); font-weight: 700;
+  display: inline-block; margin-left: 6px;
+}
+.deck-clock {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 700;
+  color: var(--ok); text-shadow: 0 0 10px var(--ok-glow);
+}
+.head-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  height: 38px; padding: 0 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--surf); color: var(--ink);
+  font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--surf-elevated); border-color: var(--acc); color: var(--acc); }
+
+/* ── 4-VIEW NAVIGATION TABS ── */
+.view-nav {
+  display: flex; background: var(--surf); padding: 4px; border-radius: 14px;
+  border: 1px solid var(--line); margin-bottom: 20px; gap: 4px; overflow-x: auto;
+}
+.v-tab {
+  flex: 1; min-width: 130px; padding: 10px 14px; border: none; background: transparent;
+  color: var(--mut); border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+  cursor: pointer; transition: all 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap;
+}
+.v-tab:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+.v-tab.active {
+  background: var(--acc); color: #fff;
+  box-shadow: 0 4px 14px var(--acc-glow);
+}
+
+/* ── MATHEMATICAL PACE & DEFICIT BAR (INTELLIGENT TICKER) ── */
+.pace-ticker {
+  background: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(16,185,129,0.08) 100%);
+  border: 1px solid var(--line-strong); border-radius: var(--r);
+  padding: 16px 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px;
+}
+.pace-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.pace-title-group { display: flex; align-items: center; gap: 8px; }
+.pace-label { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mut); }
+.pace-badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.pace-badge.on-track { background: rgba(16,185,129,0.2); color: var(--ok); border: 1px solid var(--ok); }
+.pace-badge.ahead { background: rgba(99,102,241,0.2); color: var(--acc); border: 1px solid var(--acc); }
+.pace-badge.lagging { background: rgba(244,63,94,0.2); color: var(--danger); border: 1px solid var(--danger); }
+
+.pace-stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;
+}
+.p-stat {
+  background: var(--surf); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; display: flex; flex-direction: column; gap: 2px;
+}
+.p-stat-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.p-stat-lbl { font-size: 0.72rem; color: var(--mut); text-transform: uppercase; font-weight: 600; }
+.p-stat-sub { font-size: 0.72rem; color: var(--ok); font-weight: 600; }
+
+.pace-progress-wrap { display: flex; flex-direction: column; gap: 6px; }
+.pace-bar-bg {
+  width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden;
+}
+.pace-bar-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--acc), var(--ok));
+  border-radius: 10px; transition: width 0.4s ease;
+}
+
+/* ── QUICK ACTION CHIPS (FAST WATER & ENERGY LOG) ── */
+.fast-chips-row {
+  display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 18px;
+}
+.fast-chip {
+  padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+  border: 1px solid var(--line); background: var(--surf); color: var(--ink);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: all 0.15s;
+}
+.fast-chip:hover { border-color: var(--acc); background: var(--surf-elevated); color: var(--acc); transform: translateY(-1px); }
+.fast-chip:active { transform: scale(0.96); }
+
+/* ── HERO COCKPIT CARD (NOW & NEXT SPRINT) ── */
+.hero-card {
+  background: linear-gradient(135deg, var(--surf) 0%, var(--surf-elevated) 100%);
+  border: 1px solid var(--line-strong); border-radius: var(--r);
+  padding: 22px; margin-bottom: 22px; position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--acc), var(--ok));
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.hero-status-pill {
+  font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 20px;
+  background: rgba(16,185,129,0.15); color: var(--ok); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.hero-timer-group { display: flex; align-items: baseline; gap: 6px; }
+.hero-timer-val {
+  font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--ink);
+}
+.hero-timer-lbl { font-size: 0.75rem; color: var(--mut); }
+.hero-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.5rem; font-weight: 800; margin: 0 0 6px; }
+.hero-desc { font-size: 0.92rem; color: var(--mut); margin: 0 0 16px; line-height: 1.4; max-width: 750px; }
+
+.hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-complete-hero {
+  padding: 10px 20px; border-radius: var(--r-sm); border: none;
+  background: linear-gradient(135deg, var(--ok), #059669); color: #fff;
+  font-size: 0.92rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 14px var(--ok-glow); transition: all 0.15s;
+}
+.btn-complete-hero:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--ok-glow); }
+.btn-complete-hero:active { transform: scale(0.97); }
+
+.hero-next-bar {
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; color: var(--mut);
+}
+.hero-next-val { color: var(--ink); font-weight: 700; margin-left: 6px; }
+
+/* ── 7-DAY SELECTOR BAR ── */
+.day-selector-bar {
+  display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px;
+}
+.day-btn {
+  flex: 1; min-width: 68px; padding: 10px 6px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--surf); color: var(--mut);
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.78rem; font-weight: 700; transition: all 0.15s;
+}
+.day-btn:hover { border-color: var(--acc); color: var(--ink); background: var(--surf-elevated); }
+.day-btn.active {
+  background: var(--acc); border-color: var(--acc); color: #fff;
+  box-shadow: 0 4px 14px var(--acc-glow);
+}
+.day-btn.is-today .day-name::after {
+  content: '●'; font-size: 8px; color: var(--ok); margin-left: 4px;
+}
+.day-btn.active.is-today .day-name::after { color: #fff; }
+
+/* ── TIMEBLOCK TIMELINE (100% RELIABLE CARD CLICKING) ── */
+.timeline-card-wrapper {
+  background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 20px; margin-bottom: 22px;
+}
+.timeline-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+}
+.timeline-title-group { display: flex; align-items: center; gap: 8px; }
+.timeline-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; font-weight: 800; margin: 0; }
+.timeline-actions { display: flex; align-items: center; gap: 8px; }
+
+.timeline-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.time-item {
+  display: flex; gap: 14px; position: relative;
+}
+.t-time-col {
+  width: 58px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end;
+  padding-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--mut);
+}
+.t-card-box {
+  flex: 1; background: var(--surf-elevated); border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  cursor: pointer; user-select: none; transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+.t-card-box:hover {
+  border-color: var(--line-strong); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+.t-card-box:active { transform: scale(0.99); }
+
+/* Completed state */
+.time-item.is-done .t-card-box {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, var(--surf-elevated) 100%);
+  border-color: rgba(16,185,129,0.4);
+}
+.time-item.is-done .t-task-title {
+  text-decoration: line-through; color: var(--mut);
+}
+.time-item.is-active .t-card-box {
+  border-left: 4px solid var(--acc);
+  box-shadow: 0 0 16px var(--acc-glow);
+}
+
+.t-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.t-meta-row { display: flex; align-items: center; gap: 6px; }
+.t-cat-tag {
+  font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+}
+.t-task-title {
+  font-size: 1rem; font-weight: 700; margin: 0; color: var(--ink); transition: color 0.15s;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.t-task-desc {
+  font-size: 0.8rem; color: var(--mut); margin: 0; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.t-right-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn-edit-t {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04); color: var(--mut); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+  transition: all 0.12s;
+}
+.btn-edit-t:hover { color: var(--acc); border-color: var(--acc); background: var(--surf); }
+
+/* Checkbox button */
+.chk-circle {
+  width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line-strong);
+  background: transparent; display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); flex-shrink: 0;
+}
+.t-card-box:hover .chk-circle { border-color: var(--ok); transform: scale(1.08); }
+.time-item.is-done .chk-circle {
+  background: var(--ok); border-color: var(--ok);
+  box-shadow: 0 0 10px var(--ok-glow);
+}
+.chk-circle::after {
+  content: '✓'; color: #fff; font-size: 14px; font-weight: 800; opacity: 0; transform: scale(0.5);
+  transition: all 0.15s ease;
+}
+.time-item.is-done .chk-circle::after { opacity: 1; transform: scale(1); }
+
+/* ── 2-COLUMN GRID (TARGETS, HABITS, MONEY, TOP 3) ── */
+.grid-2col {
+  display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 22px;
+}
+@media (min-width: 800px) {
+  .grid-2col { grid-template-columns: 1fr 1fr; }
+}
+
+.deck-card {
+  background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.deck-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.deck-card-title {
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.1rem; font-weight: 800; margin: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Weekly Targets */
+.target-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px;
+}
+.target-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.target-name { font-weight: 700; font-size: 0.9rem; }
+.target-progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 6px; overflow: hidden; }
+.target-progress-fill { height: 100%; background: var(--acc); transition: width 0.3s; }
+.target-steppers { display: flex; align-items: center; gap: 6px; }
+.btn-step {
+  width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surf); color: var(--ink); font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-step:hover { border-color: var(--acc); color: var(--acc); }
+
+/* Keystone Habits */
+.habits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.habit-tile {
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  user-select: none; transition: all 0.15s;
+}
+.habit-tile:hover { border-color: var(--ok); transform: translateY(-1px); }
+.habit-tile.is-done {
+  background: rgba(16,185,129,0.12); border-color: var(--ok);
+}
+.habit-icon { font-size: 1.3rem; }
+.habit-name { font-weight: 700; font-size: 0.85rem; }
+
+/* ── 🎯 STRATEGIC GOALS HUB VIEW ── */
+#viewGoals { display: none; }
+.goals-hero {
+  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 100%);
+  border: 1px solid var(--acc-glow); border-radius: var(--r); padding: 22px; margin-bottom: 22px;
+}
+.goals-head-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.goals-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) {
+  .goals-grid { grid-template-columns: 1fr 1fr; }
+}
+.goal-card {
+  background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 18px; display: flex; flex-direction: column; gap: 12px; position: relative;
+  transition: all 0.18s;
+}
+.goal-card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.goal-top { display: flex; align-items: center; justify-content: space-between; }
+.goal-cat-tag { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+.goal-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; font-weight: 800; margin: 0; }
+.goal-deadline { font-size: 0.78rem; color: var(--mut); }
+.goal-numbers { display: flex; align-items: baseline; justify-content: space-between; font-weight: 800; }
+.goal-cur { font-size: 1.35rem; color: var(--ink); }
+.goal-target { font-size: 0.88rem; color: var(--mut); }
+.goal-bar-wrap { width: 100%; height: 10px; background: rgba(255,255,255,0.06); border-radius: 8px; overflow: hidden; }
+.goal-bar-fill { height: 100%; border-radius: 8px; transition: width 0.3s; background: linear-gradient(90deg, var(--acc), #a855f7); }
+.goal-steppers-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* ── 🌿 HEALTH & BIO-DECK VIEW ── */
+#viewHealth { display: none; }
+.health-hero {
+  background: linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(5,150,105,0.08) 100%);
+  border: 1px solid var(--ok-glow); border-radius: var(--r); padding: 22px; margin-bottom: 22px;
+}
+.hydration-gauge-box {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.water-cylinder {
+  width: 70px; height: 140px; border-radius: 35px; border: 3px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.04); position: relative; overflow: hidden; display: flex; flex-direction: column-reverse;
+}
+.water-fill {
+  width: 100%; height: 0%; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.water-quick-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── 📊 ANALYTICS & HISTORY VIEW (PACE ENGINE & 30-DAY HEATMAP) ── */
+#viewHistory { display: none; }
+.heatmap-card {
+  background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 20px; margin-bottom: 22px;
+}
+.heatmap-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 14px;
+}
+.hm-cell {
+  aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surf-elevated); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; cursor: pointer; user-select: none;
+  font-size: 0.75rem; font-weight: 700; transition: all 0.15s;
+}
+.hm-cell:hover { transform: scale(1.08); border-color: var(--ink); z-index: 2; }
+.hm-cell.active-sel { border: 2px solid var(--acc); box-shadow: 0 0 10px var(--acc-glow); }
+.hm-cell.elite { background: rgba(16,185,129,0.3); border-color: var(--ok); color: #fff; }
+.hm-cell.solid { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.4); color: #fff; }
+.hm-cell.mod { background: rgba(245,158,11,0.2); border-color: var(--warn); color: #fff; }
+.hm-cell.low { background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.3); color: var(--mut); }
+
+/* ── MODALS ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-box {
+  background: var(--surf); border: 1px solid var(--line-strong); border-radius: var(--r);
+  width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.modal-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.25rem; font-weight: 800; margin: 0; }
+.btn-close-modal {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--surf-elevated); color: var(--mut); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--mut); margin-bottom: 6px; }
+.form-input, .form-select {
+  width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-family: inherit; font-size: 0.92rem;
+}
+.form-input:focus, .form-select:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 10px var(--acc-glow); }
+.btn-save-modal {
+  padding: 12px 20px; border-radius: var(--r-sm); border: none;
+  background: linear-gradient(135deg, var(--acc), #8b5cf6); color: #fff;
+  font-size: 0.92rem; font-weight: 700; cursor: pointer;
+}
+
+/* ── TOAST NOTIFICATIONS ── */
+#toastEl {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--surf-elevated); border: 1px solid var(--line-strong); border-radius: 30px;
+  padding: 10px 20px; font-size: 0.88rem; font-weight: 700; color: var(--ink);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 8px;
+  z-index: 9999999; opacity: 0; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+#toastEl.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── CONFETTI CANVAS ── */
+#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999999; }
 </style>
 </head>
 <body>
 
-<!-- ── PIN LOCK SCREEN OVERLAY ── -->
+<canvas id="confettiCanvas"></canvas>
+<div id="toastEl"><span>⚡</span> <span id="toastMsg">Notification</span></div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!--  PIN LOCK SCREEN (PERMANENT SERVER VERIFICATION)                         -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <div id="lockScreen">
-  <div class="lock-box">
-    <div class="lock-icon">⚡</div>
-    <h2 class="lock-title">Daily Command Deck</h2>
-    <div class="lock-sub">Enter 6-digit PIN to access</div>
-    
-    <div class="pin-dots" id="dotsContainer" onclick="focusHiddenInput()">
-      <div class="pin-dot" id="dot0"></div>
-      <div class="pin-dot" id="dot1"></div>
-      <div class="pin-dot" id="dot2"></div>
-      <div class="pin-dot" id="dot3"></div>
-      <div class="pin-dot" id="dot4"></div>
-      <div class="pin-dot" id="dot5"></div>
-    </div>
-
-    <input type="password" id="hiddenPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;">
-
-    <div class="pin-grid">
-      <button type="button" class="pin-btn" onclick="pressPin('1')">1</button>
-      <button type="button" class="pin-btn" onclick="pressPin('2')">2</button>
-      <button type="button" class="pin-btn" onclick="pressPin('3')">3</button>
-      <button type="button" class="pin-btn" onclick="pressPin('4')">4</button>
-      <button type="button" class="pin-btn" onclick="pressPin('5')">5</button>
-      <button type="button" class="pin-btn" onclick="pressPin('6')">6</button>
-      <button type="button" class="pin-btn" onclick="pressPin('7')">7</button>
-      <button type="button" class="pin-btn" onclick="pressPin('8')">8</button>
-      <button type="button" class="pin-btn" onclick="pressPin('9')">9</button>
-      <button type="button" class="pin-btn" onclick="pressPin('clear')" style="font-size:0.95rem;color:var(--mut)">C</button>
-      <button type="button" class="pin-btn" onclick="pressPin('0')">0</button>
-      <button type="button" class="pin-btn" onclick="pressPin('del')" style="font-size:1.1rem">⌫</button>
-    </div>
-
-    <div class="pin-status" id="pinError"></div>
-    <div class="pin-hint">Secure Server-Hashed PIN • Persistent</div>
+  <div class="pin-brand">
+    <span>⚡</span> COMMANDER OS
   </div>
+  <div class="pin-sub">Executive Cockpit — Enter Access PIN</div>
+  
+  <div class="pin-dots">
+    <div class="pin-dot" id="dot0"></div>
+    <div class="pin-dot" id="dot1"></div>
+    <div class="pin-dot" id="dot2"></div>
+    <div class="pin-dot" id="dot3"></div>
+    <div class="pin-dot" id="dot4"></div>
+    <div class="pin-dot" id="dot5"></div>
+  </div>
+
+  <div class="pin-keypad">
+    <button class="pin-btn" onclick="pressPin('1')">1</button>
+    <button class="pin-btn" onclick="pressPin('2')">2</button>
+    <button class="pin-btn" onclick="pressPin('3')">3</button>
+    <button class="pin-btn" onclick="pressPin('4')">4</button>
+    <button class="pin-btn" onclick="pressPin('5')">5</button>
+    <button class="pin-btn" onclick="pressPin('6')">6</button>
+    <button class="pin-btn" onclick="pressPin('7')">7</button>
+    <button class="pin-btn" onclick="pressPin('8')">8</button>
+    <button class="pin-btn" onclick="pressPin('9')">9</button>
+    <button class="pin-btn action" onclick="pressPin('clear')">C</button>
+    <button class="pin-btn" onclick="pressPin('0')">0</button>
+    <button class="pin-btn action" onclick="pressPin('del')">⌫</button>
+  </div>
+
+  <div id="pinError"></div>
 </div>
 
-<!-- ── MAIN COMMAND COCKPIT ── -->
-<div id="mainApp" style="visibility:hidden">
-  <div class="wrap">
-    
-    <!-- Top Header -->
-    <header>
-      <div class="brand">
-        <span class="brand-icon">⚡</span>
-        <div class="brand-text">
-          <h1>Command Deck</h1>
-          <p id="dateStr">Loading date...</p>
-        </div>
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!--  MAIN APPLICATION SHELL                                                -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="mainApp">
+  
+  <!-- HEADER -->
+  <header class="deck-head">
+    <div class="head-left">
+      <div class="head-avatar">D</div>
+      <div>
+        <h1 class="deck-title">Commander Deck <span class="deck-badge">v2.0 PRO</span></h1>
+        <div style="font-size:0.8rem;color:var(--mut)" id="dateStr">Loading...</div>
       </div>
-      <div class="header-actions">
-        <div class="clock" id="clockEl">00:00:00</div>
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span>ONLINE</span>
-        </div>
-        <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="Sound Effects">🔊</button>
-        <button class="icon-btn" id="beamToggleBtn" onclick="toggleBeamBox()" title="Quick Beam (PC ↔ Phone)">⚡ Beam</button>
-        <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Change PIN">⚙️ Settings</button>
-        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
-        <button class="icon-btn" onclick="lockDeck()" title="Lock Screen">🔒</button>
-      </div>
-    </header>
-
-    <!-- Top View Switcher Tabs -->
-    <div class="view-tabs">
-      <button class="v-tab active" id="vTabLive" onclick="switchView('live')">⚡ Live Cockpit</button>
-      <button class="v-tab" id="vTabHistory" onclick="switchView('history')">📊 Performance & History</button>
     </div>
+    
+    <div class="head-actions">
+      <div class="deck-clock" id="clockEl">00:00:00</div>
+      <button class="icon-btn" onclick="toggleBeamBox()" title="Cross-Device Clipboard">⚡ Beam</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Security">⚙️</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
+    </div>
+  </header>
 
-    <!-- ── ⚡ QUICK BEAM (PC ↔ PHONE INSTANT CLIPBOARD) ── -->
-    <section class="beam-box" id="beamSection">
-      <div class="beam-head">
-        <h2>⚡ Quick Beam <span style="font-size:0.75rem;font-weight:500;color:var(--mut)">(Instant PC ↔ Phone Transfer)</span></h2>
-        <span style="font-size:0.75rem;color:var(--acc);font-weight:700" id="beamStatus">Auto-syncing</span>
+  <!-- 4-VIEW SWITCHER -->
+  <nav class="view-nav">
+    <button class="v-tab active" id="vTabLive" onclick="switchView('live')">⚡ Live Cockpit</button>
+    <button class="v-tab" id="vTabGoals" onclick="switchView('goals')">🎯 Strategic Goals</button>
+    <button class="v-tab" id="vTabHealth" onclick="switchView('health')">🌿 Health & Bio-Deck</button>
+    <button class="v-tab" id="vTabHistory" onclick="switchView('history')">📊 Analytics & History</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 1: LIVE COCKPIT                                                  -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="viewLive">
+    
+    <!-- MATHEMATICAL PACE & DEFICIT BAR (THE CORE METRIC ENGINE) -->
+    <section class="pace-ticker">
+      <div class="pace-header">
+        <div class="pace-title-group">
+          <span class="pace-label">Real-Time Schedule Pace</span>
+          <span class="pace-badge on-track" id="paceBadge">🟢 On Track</span>
+        </div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--mut)" id="paceAdvisory">
+          Calculating velocity...
+        </div>
       </div>
-      <div class="beam-input-row">
-        <input type="text" id="beamInput" class="beam-input" placeholder="Paste link, video script, notes, or text to beam to phone/PC...">
-        <button class="beam-send" onclick="sendBeam()">Send ⚡</button>
+
+      <div class="pace-stats-grid">
+        <div class="p-stat">
+          <span class="p-stat-val" id="paceDayPct">0%</span>
+          <span class="p-stat-lbl">Day Output</span>
+          <span class="p-stat-sub" id="paceDaySub">0/0 Blocks</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="paceDeficitVal">+0.0</span>
+          <span class="p-stat-lbl">Pace Deficit (Δ)</span>
+          <span class="p-stat-sub" id="paceDeficitSub">On Schedule</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="paceMonthPct">0%</span>
+          <span class="p-stat-lbl">Month Velocity</span>
+          <span class="p-stat-sub" id="paceMonthSub">Current Month</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="paceFocusHrs">0h</span>
+          <span class="p-stat-lbl">Focus Hours Today</span>
+          <span class="p-stat-sub" id="paceFocusSub">Completed</span>
+        </div>
       </div>
-      <div class="beam-list" id="beamList">
-        <!-- Live synced items -->
+
+      <div class="pace-progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;color:var(--mut)">
+          <span>Today's Execution Progress</span>
+          <span id="paceBarText">0%</span>
+        </div>
+        <div class="pace-bar-bg">
+          <div class="pace-bar-fill" id="paceBarFill"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <!-- VIEW 1: LIVE COCKPIT                                                  -->
-    <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <div id="viewLive">
-      <!-- ── NOW & NEXT MISSION CONTROL HERO ── -->
-      <section class="hero-cockpit" id="heroCockpit">
-        <div class="hero-meta">
-          <div class="meta-left">
-            <span class="badge-active">ACTIVE NOW</span>
-            <span class="cat-tag" id="heroCatTag" style="background:var(--cat-content-subtle);color:var(--cat-content)">Content</span>
-            <span style="font-size:0.8rem;color:var(--mut)" id="heroTimeRange">06:30 – 09:30</span>
-          </div>
-          <span style="font-size:0.8rem;color:var(--acc);font-weight:700" id="heroDayLabel">Today's Mission</span>
+    <!-- FAST CHIPS ROW (WATER & BIO LOG) -->
+    <div class="fast-chips-row">
+      <button class="fast-chip" onclick="quickAddWater(250)">💧 +250ml Water</button>
+      <button class="fast-chip" onclick="quickAddWater(500)">💧 +500ml Water</button>
+      <button class="fast-chip" onclick="quickSetEnergy(5)">⚡ Energy: Peak (5/5)</button>
+      <button class="fast-chip" onclick="quickSetEnergy(3)">⚡ Energy: Good (3/5)</button>
+      <button class="fast-chip" onclick="switchView('goals')">🎯 Check Goals</button>
+      <button class="fast-chip" onclick="switchView('history')">📊 View 30-Day Heatmap</button>
+    </div>
+
+    <!-- QUICK BEAM BOX -->
+    <section class="beam-box" id="beamSection" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:6px">
+          <span>⚡</span> Quick Beam (PC ↔ Phone Instant Sync)
+        </h3>
+        <span id="beamStatus" style="font-size:0.75rem;color:var(--acc);font-weight:700">Live</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input type="text" id="beamInput" class="form-input" placeholder="Type or paste text, URLs, numbers to beam between devices...">
+        <button class="icon-btn" style="background:var(--acc);color:#fff;border-color:var(--acc);padding:0 18px" onclick="sendBeam()">Beam</button>
+      </div>
+      <div id="beamList" style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto"></div>
+    </section>
+
+    <!-- HERO COCKPIT CARD (NOW & NEXT SPRINT) -->
+    <section class="hero-card" id="heroCockpit">
+      <div class="hero-top">
+        <span class="hero-status-pill" id="heroCatTag">ACTIVE SPRINT</span>
+        <div class="hero-timer-group">
+          <span class="hero-timer-val" id="countdownVal">00:00</span>
+          <span class="hero-timer-lbl">remaining</span>
         </div>
-
-        <h1 class="hero-title" id="heroTitle">YouTube: Script, Film, Edit & Post</h1>
-        <p class="hero-sub" id="heroSub">Primary revenue sprint. One complete video uploaded and thumbnail optimized.</p>
-
-        <div class="countdown-box">
-          <div class="digits-row">
-            <span class="digits-val" id="countdownVal">00:00</span>
-            <span class="digits-unit">remaining</span>
-          </div>
-          <button class="btn-complete" id="heroCompleteBtn" onclick="completeCurrentBlock()">
-            <span>✓</span> Complete Block
-          </button>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill" id="heroProgressFill"></div>
-        </div>
-
-        <div class="next-ribbon">
-          <div class="next-info">
-            <span>UP NEXT</span>
-            <strong id="nextTitle">Breakfast & Screen Break (09:30 AM)</strong>
-          </div>
-          <span style="font-size:0.8rem;color:var(--mut)" id="nextDuration">30 mins</span>
-        </div>
-      </section>
-
-      <!-- ── 7-DAY CAPSULE SELECTOR ── -->
-      <nav class="day-selector" id="daySelector" aria-label="Days of week">
-        <!-- Generated via JS: Mon, Tue, Wed, Thu, Fri, Sat, Sun -->
-      </nav>
-
-      <!-- ── TOP 3 PRIORITIES & KEYSTONE HABITS ── -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:16px">
-        <!-- Top 3 -->
-        <section class="card" style="margin:0">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <h2 style="margin:0;font-size:1.15rem">🎯 Top 3 Priorities</h2>
-            <span style="font-size:0.75rem;color:var(--mut)">Must win today</span>
-          </div>
-          <div class="top3-row">
-            <div class="top3-num">1</div>
-            <input type="text" class="top3-input" id="top3_1" placeholder="Critical priority #1" onchange="saveTop3()">
-          </div>
-          <div class="top3-row">
-            <div class="top3-num">2</div>
-            <input type="text" class="top3-input" id="top3_2" placeholder="Critical priority #2" onchange="saveTop3()">
-          </div>
-          <div class="top3-row">
-            <div class="top3-num">3</div>
-            <input type="text" class="top3-input" id="top3_3" placeholder="Critical priority #3" onchange="saveTop3()">
-          </div>
-        </section>
-
-        <!-- Keystone Habits & Streaks -->
-        <section class="card" style="margin:0">
-          <div class="streak-bar">
-            <div style="display:flex;align-items:center;gap:8px">
-              <h2 style="margin:0;font-size:1.15rem">🔥 Discipline & Habits</h2>
-              <button class="btn-target-edit" onclick="openHabitConfigModal()" title="Edit Habits">⚙️</button>
-            </div>
-            <span class="streak-pill" id="streakPill">🔥 0 Days</span>
-          </div>
-          <div class="habits-grid" id="habitsListContainer">
-            <!-- Dynamic habits list -->
-          </div>
-        </section>
       </div>
 
-      <!-- ── SCHEDULE TIMELINE (WITH ADD & EDIT BUTTONS) ── -->
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-          <div>
-            <h2 style="margin:0;font-size:1.25rem" id="timelineDayTitle">Today's Schedule</h2>
-            <p style="margin:2px 0 0;font-size:0.8rem;color:var(--mut)" id="timelineSub">100% Dynamic • Click ✏️ to customize any block</p>
+      <h2 class="hero-title" id="heroTitle">Loading sprint...</h2>
+      <p class="hero-desc" id="heroSub">Executive execution in progress.</p>
+
+      <div class="hero-actions">
+        <button class="btn-complete-hero" id="heroCompleteBtn" onclick="completeCurrentOrNearestBlock()">
+          <span>✓</span> Complete Sprint
+        </button>
+        <span style="font-size:0.82rem;color:var(--mut);font-weight:600" id="heroTimeRange">00:00 – 00:00</span>
+      </div>
+
+      <div class="hero-next-bar">
+        <div>Up Next: <span class="hero-next-val" id="nextTitle">Loading...</span></div>
+        <div id="heroProgressText" style="font-weight:700;color:var(--ink)">0% elapsed</div>
+      </div>
+    </section>
+
+    <!-- 7-DAY SELECTOR BAR -->
+    <div class="day-selector-bar" id="daySelector"></div>
+
+    <!-- TIMELINE LIST (WITH 100% RELIABLE CARD CLICKING) -->
+    <section class="timeline-card-wrapper">
+      <div class="timeline-head">
+        <div class="timeline-title-group">
+          <h2 class="timeline-title" id="timelineDayTitle">Today's Schedule</h2>
+          <span style="font-size:0.8rem;color:var(--mut);font-weight:700" id="timelineProgress">0 / 0 Done</span>
+        </div>
+        <div class="timeline-actions">
+          <button class="icon-btn" onclick="openAddBlockModal()">➕ Add Timeblock</button>
+          <button class="icon-btn" onclick="resetScheduleDefaults()" title="Reset to recommended defaults">↺</button>
+        </div>
+      </div>
+
+      <ul class="timeline-list" id="timelineList"></ul>
+    </section>
+
+    <!-- 2-COLUMN GRID: TARGETS & HABITS -->
+    <div class="grid-2col">
+      <!-- WEEKLY TARGETS -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>🎯</span> Weekly Output Targets</h3>
+          <button class="icon-btn" onclick="openAddTargetModal()" style="height:30px;padding:0 8px;font-size:0.78rem">➕ Add</button>
+        </div>
+        <div id="targetsGrid" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+
+      <!-- KEYSTONE HABITS -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>⚡</span> Keystone Daily Habits</h3>
+          <button class="icon-btn" onclick="openHabitConfigModal()" style="height:30px;padding:0 8px;font-size:0.78rem">⚙️ Config</button>
+        </div>
+        <div class="habits-grid" id="habitsGrid"></div>
+      </section>
+    </div>
+
+    <!-- 2-COLUMN GRID: REVENUE & TOP 3 -->
+    <div class="grid-2col">
+      <!-- REVENUE TRACKER -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>💰</span> Revenue Tracker</h3>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--ok)" id="mToday">UGX 0</span>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px">
+          <div style="background:var(--surf-elevated);padding:10px;border-radius:10px;border:1px solid var(--line)">
+            <div style="font-size:0.72rem;color:var(--mut);text-transform:uppercase;font-weight:700">Week Revenue</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--ink)" id="mWeek">UGX 0</div>
+          </div>
+          <div style="background:var(--surf-elevated);padding:10px;border-radius:10px;border:1px solid var(--line)">
+            <div style="font-size:0.72rem;color:var(--mut);text-transform:uppercase;font-weight:700">Total Revenue</div>
+            <div style="font-size:1.15rem;font-weight:800;color:var(--ink)" id="mTotal">UGX 0</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <input type="text" id="mSource" class="form-input" style="flex:2;min-width:110px" placeholder="Source / Client">
+          <select id="mCurr" class="form-select" style="flex:1;min-width:80px">
+            <option value="UGX">UGX</option>
+            <option value="USD">USD</option>
+          </select>
+          <input type="number" id="mAmt" class="form-input" style="flex:1.5;min-width:90px" placeholder="Amount">
+          <button class="icon-btn" style="background:var(--ok);color:#fff;border-color:var(--ok)" onclick="addMoneyEntry()">+ Add</button>
+        </div>
+
+        <div id="moneyList" style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;margin-top:6px"></div>
+      </section>
+
+      <!-- TOP 3 PRIORITIES -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>👑</span> Today's Top 3 Non-Negotiables</h3>
+          <span style="font-size:0.78rem;color:var(--mut)">Must Win Today</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-weight:800;color:var(--acc)">1.</span>
+            <input type="text" id="top3_0" class="form-input" placeholder="Primary high-leverage focus..." onchange="saveTop3()">
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <button class="icon-btn" onclick="openAddBlockModal()">➕ Add Timeblock</button>
-            <button class="icon-btn" onclick="resetScheduleDefaults()" title="Reset to standard defaults">↺ Reset</button>
-            <span style="font-size:0.82rem;font-weight:700;color:var(--acc)" id="timelineProgress">0 / 0 Done</span>
+            <span style="font-weight:800;color:var(--acc)">2.</span>
+            <input type="text" id="top3_1" class="form-input" placeholder="Secondary output milestone..." onchange="saveTop3()">
           </div>
-        </div>
-        <ul class="timeline" id="timelineList">
-          <!-- Generated timeline items -->
-        </ul>
-      </section>
-
-      <!-- ── WEEKLY TARGETS STEPPERS (WITH CUSTOM TARGETS) ── -->
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <div>
-            <h2 style="margin:0;font-size:1.2rem">🎯 Weekly Targets</h2>
-            <p style="margin:2px 0 0;font-size:0.78rem;color:var(--mut)">Tap + / - to log output • Click ✏️ to edit goal or add new targets</p>
-          </div>
-          <button class="icon-btn" onclick="openAddTargetModal()">➕ Add Target</button>
-        </div>
-        <div class="targets-grid" id="targetsGrid">
-          <!-- Dynamic Targets -->
-        </div>
-      </section>
-
-      <!-- ── REVENUE & MONEY LOG (UGX / USD) ── -->
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h2 style="margin:0;font-size:1.2rem">💰 Revenue Command</h2>
-          <span style="font-size:0.75rem;color:var(--ok);font-weight:700">Multi-stream Tracker</span>
-        </div>
-
-        <div class="money-summary">
-          <div class="money-stat">
-            <div class="money-stat-lbl">TODAY</div>
-            <div class="money-stat-val" id="mToday">UGX 0</div>
-          </div>
-          <div class="money-stat">
-            <div class="money-stat-lbl">THIS WEEK</div>
-            <div class="money-stat-val" id="mWeek">UGX 0</div>
-          </div>
-          <div class="money-stat">
-            <div class="money-stat-lbl">ALL-TIME</div>
-            <div class="money-stat-val" id="mTotal">UGX 0</div>
-          </div>
-        </div>
-
-        <div class="money-form">
-          <select id="mSource" class="m-select">
-            <option value="YouTube">YouTube</option>
-            <option value="Flixon">Flixon</option>
-            <option value="Rest TV Salary">Rest TV Salary</option>
-            <option value="AI Lessons">AI Lessons</option>
-            <option value="TikTok">TikTok</option>
-            <option value="Destiny Matters">Destiny Matters</option>
-            <option value="Other">Other Client</option>
-          </select>
-          <div style="display:flex;gap:6px">
-            <select id="mCurr" class="m-select" style="max-width:85px">
-              <option value="UGX">UGX</option>
-              <option value="USD">USD</option>
-            </select>
-            <input type="number" id="mAmt" class="m-input" placeholder="Amount" step="1000">
-          </div>
-          <button class="btn-add-money" onclick="addMoneyEntry()">Add +</button>
-        </div>
-
-        <ul class="money-list" id="moneyList">
-          <!-- Log entries -->
-        </ul>
-      </section>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <!-- VIEW 2: HISTORICAL PERFORMANCE & DAILY AUDIT HUB                       -->
-    <!-- ══════════════════════════════════════════════════════════════════════ -->
-    <div id="viewHistory" style="display:none">
-      
-      <!-- Date Picker & History Navigator -->
-      <section class="card">
-        <div class="history-controls">
-          <div>
-            <h2 style="margin:0;font-size:1.25rem">📊 Daily Performance History</h2>
-            <p style="margin:2px 0 0;font-size:0.8rem;color:var(--mut)">Review your output, discipline score, and reflection for any day</p>
-          </div>
-          <div class="date-picker-wrap">
-            <button class="icon-btn" onclick="stepHistoryDate(-1)">◀ Prev Day</button>
-            <input type="date" id="historyDatePicker" class="m-input" style="padding:6px 10px;font-weight:700" onchange="selectHistoryDate(this.value)">
-            <button class="icon-btn" onclick="stepHistoryDate(1)">Next Day ▶</button>
-            <button class="icon-btn" onclick="selectHistoryDate(ymd())">Today</button>
-          </div>
-        </div>
-
-        <!-- Daily Scorecard -->
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:1.1rem" id="histDateTitle">Loading...</h3>
-          <span class="score-badge score-elite" id="histScoreBadge">Calculating...</span>
-        </div>
-
-        <div class="scorecard-grid">
-          <div class="sc-box">
-            <div class="sc-lbl">SCHEDULE EXECUTION</div>
-            <div class="sc-val" id="histBlockRate">0%</div>
-            <small style="color:var(--mut);font-size:0.75rem" id="histBlockSub">0/0 blocks</small>
-          </div>
-          <div class="sc-box">
-            <div class="sc-lbl">DISCIPLINE HABITS</div>
-            <div class="sc-val" id="histHabitsRate">0%</div>
-            <small style="color:var(--mut);font-size:0.75rem" id="histHabitsSub">0/4 habits</small>
-          </div>
-          <div class="sc-box">
-            <div class="sc-lbl">TOP 3 ACHIEVED</div>
-            <div class="sc-val" id="histTop3Done">0 / 3</div>
-            <small style="color:var(--mut);font-size:0.75rem">Priorities won</small>
-          </div>
-          <div class="sc-box">
-            <div class="sc-lbl">DAY'S REVENUE</div>
-            <div class="sc-val" style="color:var(--ok)" id="histRevenue">UGX 0</div>
-            <small style="color:var(--mut);font-size:0.75rem">Logged earnings</small>
-          </div>
-        </div>
-
-        <!-- Weekly Consistency Trend -->
-        <div style="margin-top:20px">
-          <h4 style="margin:0 0 4px;font-size:0.95rem">Weekly Execution Consistency</h4>
-          <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Percentage of schedule completed per day of the active week</p>
-          <div class="trend-bars" id="weeklyTrendBars">
-            <!-- 7 bars for Mon-Sun -->
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-weight:800;color:var(--acc)">3.</span>
+            <input type="text" id="top3_2" class="form-input" placeholder="Tertiary closure priority..." onchange="saveTop3()">
           </div>
         </div>
       </section>
-
-      <!-- Daily Journal & Reflection -->
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <h2 style="margin:0;font-size:1.15rem">📝 Daily Reflection Journal</h2>
-            <p style="margin:2px 0 0;font-size:0.78rem;color:var(--mut)">What went well? What slowed you down? What is your commitment for tomorrow?</p>
-          </div>
-          <span style="font-size:0.75rem;color:var(--acc);font-weight:700" id="journalSaveStatus">Saved</span>
-        </div>
-        <textarea id="journalText" class="journal-textarea" placeholder="Write your daily evening review and takeaways here... (auto-saved)"></textarea>
-      </section>
-
     </div>
 
   </div>
-</div>
 
-<!-- ════════════════════════════════════════════════════════════════════════ -->
-<!-- MODAL: SETTINGS & PERSISTENT PIN SECURITY                              -->
-<!-- ════════════════════════════════════════════════════════════════════════ -->
-<div class="modal-overlay" id="settingsModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 class="modal-title">⚙️ Security & Settings</h3>
-      <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
-    </div>
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 2: 🎯 STRATEGIC GOALS HUB                                       -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="viewGoals">
+    <section class="goals-hero">
+      <div class="goals-head-row">
+        <div>
+          <h2 style="margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800">
+            🎯 Strategic Ambitions & Goals
+          </h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--mut)">
+            High-stakes quarterly and annual milestones. Every daily block ladders directly into these targets.
+          </p>
+        </div>
+        <button class="btn-complete-hero" style="background:var(--acc)" onclick="openAddGoalModal()">
+          ➕ Add Strategic Goal
+        </button>
+      </div>
 
-    <!-- Persistent PIN Change -->
-    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
-      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">🔐 Change Access PIN</h4>
-      <p style="margin:0 0 12px;font-size:0.78rem;color:var(--mut)">
-        Sets a permanent custom PIN stored securely on the VPS. It will <b>never</b> reset on updates.
+      <!-- Category Filter Pills -->
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-top:8px">
+        <button class="fast-chip" onclick="filterGoals('all')">All Ambitions</button>
+        <button class="fast-chip" onclick="filterGoals('business')">Flixon Platform</button>
+        <button class="fast-chip" onclick="filterGoals('creator')">YouTube & Content</button>
+        <button class="fast-chip" onclick="filterGoals('finance')">Financial & Revenue</button>
+        <button class="fast-chip" onclick="filterGoals('health')">Health & Physique</button>
+      </div>
+    </section>
+
+    <div class="goals-grid" id="goalsGrid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 3: 🌿 HEALTH & BIO-DECK                                          -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="viewHealth">
+    <section class="health-hero">
+      <h2 style="margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800">
+        🌿 Executive Bio-Deck & Energy Optimization
+      </h2>
+      <p style="margin:0;font-size:0.88rem;color:var(--mut)">
+        High executive output requires relentless energy management. Track hydration, sleep quality, and physical training.
       </p>
+    </section>
 
-      <div class="form-group">
-        <label class="form-label">Current 6-Digit PIN (Default is 123456)</label>
-        <input type="password" id="currentPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Current PIN">
-      </div>
-      <div class="form-group">
-        <label class="form-label">New 6-Digit PIN</label>
-        <input type="password" id="newPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="6-digit new PIN">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Confirm New PIN</label>
-        <input type="password" id="confirmPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Re-type 6-digit new PIN">
-      </div>
-      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN 🔐</button>
-      <div id="pinChangeStatus" style="font-size:0.8rem;text-align:center;margin-top:8px"></div>
+    <div class="grid-2col">
+      <!-- HYDRATION COMMAND -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>💧</span> Daily Hydration Target (3,000 ml)</h3>
+          <span style="font-size:0.85rem;font-weight:800;color:#38bdf8" id="waterAmountText">0 / 3000 ml</span>
+        </div>
+
+        <div class="hydration-gauge-box">
+          <div class="water-cylinder">
+            <div class="water-fill" id="waterFillEl"></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:0.85rem;color:var(--mut)" id="waterStatusMsg">
+              Stay hydrated to maintain laser focus and prevent fatigue.
+            </div>
+            <div class="water-quick-btns">
+              <button class="icon-btn" onclick="quickAddWater(250)">+250ml Glass</button>
+              <button class="icon-btn" onclick="quickAddWater(500)">+500ml Bottle</button>
+              <button class="icon-btn" onclick="quickAddWater(750)">+750ml Flask</button>
+              <button class="icon-btn" onclick="quickAddWater(1000)">+1L Jug</button>
+              <button class="icon-btn" onclick="resetWater()" style="color:var(--danger)">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLEEP & RECOVERY -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>😴</span> Sleep & Physical Recovery</h3>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--mut)" id="sleepDebtText">Target: 8.0 hrs</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Hours Slept Last Night</label>
+          <input type="number" step="0.5" id="healthSleepInput" class="form-input" placeholder="e.g. 7.5" onchange="saveHealthData()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Sleep Quality Rating</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="fast-chip" onclick="setSleepQuality('restful')">😴 Deep & Restful</button>
+            <button class="fast-chip" onclick="setSleepQuality('energized')">⚡ High Energy</button>
+            <button class="fast-chip" onclick="setSleepQuality('interrupted')">⚠️ Interrupted</button>
+            <button class="fast-chip" onclick="setSleepQuality('groggy')">☕ Groggy / Deficit</button>
+          </div>
+          <input type="hidden" id="healthSleepQuality">
+        </div>
+      </section>
     </div>
 
-    <!-- Windows Desktop App & Auto-Start -->
-    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
-      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">💻 Windows Desktop App & Auto-Start</h4>
-      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">
-        Install on this PC or any other Windows laptop. Launches automatically upon Windows boot and presents your PIN lock screen.
-      </p>
-      <a href="/Install-Commander-Windows.bat" download="Install-Commander-Windows.bat" class="icon-btn" style="display:block;text-align:center;text-decoration:none;padding:10px;font-weight:700">
-        📥 Download 1-Click Windows Installer (.bat)
-      </a>
-    </div>
+    <div class="grid-2col">
+      <!-- PHYSICAL WORKOUT & MOVEMENT -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>🏃‍♂️</span> Workout & Training Session</h3>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer">
+            <input type="checkbox" id="chkWorkoutDone" onchange="saveHealthData()"> Done Today
+          </label>
+        </div>
 
-    <!-- Data Backup & Reset -->
-    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px">
-      <h4 style="margin:0 0 6px;font-size:0.95rem">📁 Data Backup</h4>
-      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Export your complete data store (tasks, revenue, targets, journals) as JSON.</p>
-      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">📥 Export Data JSON</button>
+        <div class="form-group">
+          <label class="form-label">Training Type</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="fast-chip" onclick="setWorkoutType('Cardio / Run')">🏃 Run</button>
+            <button class="fast-chip" onclick="setWorkoutType('Strength / Gym')">🏋️ Gym</button>
+            <button class="fast-chip" onclick="setWorkoutType('Mobility / Walk')">🚶 Walk</button>
+            <button class="fast-chip" onclick="setWorkoutType('Rest Day')">🛌 Active Rest</button>
+          </div>
+          <input type="hidden" id="healthWorkoutType">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Duration (Minutes)</label>
+          <input type="number" id="healthWorkoutMins" class="form-input" placeholder="e.g. 45" onchange="saveHealthData()">
+        </div>
+      </section>
+
+      <!-- ENERGY & MENTAL SHARPNESS -->
+      <section class="deck-card">
+        <div class="deck-card-head">
+          <h3 class="deck-card-title"><span>⚡</span> Daily Energy Rating</h3>
+          <span style="font-size:0.85rem;font-weight:800;color:var(--acc)" id="energyRatingLabel">⚡ 5 / 5 (Peak)</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Current Operating Energy</label>
+          <div style="display:flex;gap:8px">
+            <button class="pin-btn" style="width:48px;height:48px;font-size:1.1rem" onclick="quickSetEnergy(1)">1</button>
+            <button class="pin-btn" style="width:48px;height:48px;font-size:1.1rem" onclick="quickSetEnergy(2)">2</button>
+            <button class="pin-btn" style="width:48px;height:48px;font-size:1.1rem" onclick="quickSetEnergy(3)">3</button>
+            <button class="pin-btn" style="width:48px;height:48px;font-size:1.1rem" onclick="quickSetEnergy(4)">4</button>
+            <button class="pin-btn" style="width:48px;height:48px;font-size:1.1rem" onclick="quickSetEnergy(5)">5</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio Notes & Observations</label>
+          <textarea id="healthBioNotes" class="form-input" rows="2" placeholder="e.g. Clean diet, felt sharp during afternoon sprint..." onchange="saveHealthData()"></textarea>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 4: 📊 ANALYTICS, 30-DAY HEATMAP & AUDIT HUB                       -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="viewHistory">
+    
+    <!-- 30-DAY MONTHLY HEATMAP MATRIX -->
+    <section class="heatmap-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;font-weight:800">
+            📊 30-Day Executive Output Matrix
+          </h2>
+          <div style="font-size:0.8rem;color:var(--mut)">
+            Click any day to audit performance, habits, revenue, and daily reflection.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:0.75rem;font-weight:700">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(16,185,129,0.5)"></span> 80%+ Elite</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(16,185,129,0.25)"></span> 60-79% Solid</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(245,158,11,0.3)"></span> 40-59% Mod</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(244,63,94,0.2)"></span> &lt;40% Low</span>
+        </div>
+      </div>
+
+      <div class="heatmap-grid" id="heatmapGrid"></div>
+    </section>
+
+    <!-- HISTORICAL DATE AUDIT CARD -->
+    <section class="deck-card" style="margin-bottom:22px">
+      <div class="deck-card-head" style="flex-wrap:wrap;gap:10px">
+        <div>
+          <h3 class="deck-card-title" id="histDateTitle">Date Audit</h3>
+          <span class="pace-badge on-track" id="histScoreBadge">Elite Execution</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="icon-btn" onclick="stepHistoryDate(-1)">◀ Prev Day</button>
+          <input type="date" id="historyDatePicker" class="form-input" style="padding:6px 10px;font-size:0.82rem" onchange="selectHistoryDate(this.value)">
+          <button class="icon-btn" onclick="stepHistoryDate(1)">Next Day ▶</button>
+          <button class="icon-btn" onclick="selectHistoryDate(ymd())">Today</button>
+        </div>
+      </div>
+
+      <div class="pace-stats-grid" style="margin-top:10px">
+        <div class="p-stat">
+          <span class="p-stat-val" id="histBlockRate">0%</span>
+          <span class="p-stat-lbl">Schedule Execution</span>
+          <span class="p-stat-sub" id="histBlockSub">0/0 blocks</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="histHabitsRate">0%</span>
+          <span class="p-stat-lbl">Keystone Habits</span>
+          <span class="p-stat-sub" id="histHabitsSub">0/4 habits</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="histTop3Done">0 / 3</span>
+          <span class="p-stat-lbl">Top 3 Priorities</span>
+          <span class="p-stat-sub">Completed</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="histRevenue">UGX 0</span>
+          <span class="p-stat-lbl">Daily Revenue</span>
+          <span class="p-stat-sub">Logged</span>
+        </div>
+      </div>
+
+      <!-- Reflection Journal -->
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <label class="form-label" style="margin:0">📝 Daily Executive Reflection & Evening Journal</label>
+          <span id="journalSaveStatus" style="font-size:0.75rem;color:var(--ok);font-weight:700">Auto-saved ✓</span>
+        </div>
+        <textarea id="journalText" class="form-input" rows="4" placeholder="What went exceptionally well today? What bottlenecks did you encounter? What is the main priority for tomorrow?"></textarea>
+      </div>
+    </section>
+
+  </div>
+
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════════════ -->
-<!-- MODAL: TIMEBLOCK EDITOR & CREATOR (100% DYNAMIC)                       -->
+<!--  MODALS (DYNAMIC EDITORS & CREATORS)                                   -->
 <!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<!-- MODAL: TIMEBLOCK EDITOR -->
 <div class="modal-overlay" id="blockEditorModal">
   <div class="modal-box">
     <div class="modal-head">
@@ -858,13 +1089,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
     </div>
 
     <div class="form-group">
-      <label class="form-label">Description / Checklist details</label>
+      <label class="form-label">Description / Guidelines</label>
       <textarea id="editBlockDesc" class="form-input" rows="3" placeholder="Actionable checklist or guidelines..."></textarea>
     </div>
 
     <div class="form-group">
       <label class="form-label">Apply to Day(s)</label>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <label style="font-size:0.8rem"><input type="checkbox" id="chkDay1" checked> Mon</label>
         <label style="font-size:0.8rem"><input type="checkbox" id="chkDay2" checked> Tue</label>
         <label style="font-size:0.8rem"><input type="checkbox" id="chkDay3" checked> Wed</label>
@@ -875,231 +1106,262 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
       </div>
     </div>
 
-    <div class="modal-actions">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteBlock" style="color:var(--danger);border-color:var(--danger)" onclick="deleteActiveBlock()">🗑️ Delete</button>
       <button class="btn-save-modal" onclick="saveBlockForm()">Save Block ✓</button>
-      <button class="btn-delete-modal" id="btnDeleteBlock" onclick="deleteActiveBlock()">Delete 🗑️</button>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════════════════════════════════ -->
-<!-- MODAL: TARGET EDITOR & ADDER                                           -->
-<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: STRATEGIC GOAL CREATOR / EDITOR -->
+<div class="modal-overlay" id="goalModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="goalModalTitle">Add Strategic Goal</h3>
+      <button class="btn-close-modal" onclick="closeGoalModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="editGoalId">
+    
+    <div class="form-group">
+      <label class="form-label">Goal Title</label>
+      <input type="text" id="goalTitleInput" class="form-input" placeholder="e.g. Flixon Active Subscribers">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select id="goalCatSelect" class="form-select">
+        <option value="business">Business & Platform (Flixon)</option>
+        <option value="creator">Creator & Content (YouTube)</option>
+        <option value="finance">Financial & Wealth (UGX / USD)</option>
+        <option value="health">Health & Physical Conditioning</option>
+      </select>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Current Progress</label>
+        <input type="number" id="goalCurrentInput" class="form-input" value="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Milestone</label>
+        <input type="number" id="goalTargetInput" class="form-input" value="1000">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Unit of Measure</label>
+        <input type="text" id="goalUnitInput" class="form-input" placeholder="e.g. Subs, Movies, UGX, Days">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Deadline</label>
+        <input type="date" id="goalDeadlineInput" class="form-input">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteGoal" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveGoal()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveGoalForm()">Save Ambition ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: WEEKLY TARGET CREATOR / EDITOR -->
 <div class="modal-overlay" id="targetModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title" id="targetModalTitle">Custom Target</h3>
+      <h3 class="modal-title" id="targetModalTitle">Add Weekly Target</h3>
       <button class="btn-close-modal" onclick="closeTargetModal()">✕</button>
     </div>
-
     <input type="hidden" id="editTargetId">
-
     <div class="form-group">
       <label class="form-label">Target Name</label>
-      <input type="text" id="targetNameInput" class="form-input" placeholder="e.g. Client Deliverables">
+      <input type="text" id="targetNameInput" class="form-input" placeholder="e.g. Rest TV Clips">
     </div>
-
     <div class="form-group">
-      <label class="form-label">Weekly Goal (Number)</label>
-      <input type="number" id="targetGoalInput" class="form-input" placeholder="e.g. 20" min="1" value="5">
+      <label class="form-label">Weekly Goal Count</label>
+      <input type="number" id="targetGoalInput" class="form-input" value="10">
     </div>
-
-    <div class="modal-actions">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteTarget" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveTarget()">🗑️ Delete</button>
       <button class="btn-save-modal" onclick="saveTargetForm()">Save Target ✓</button>
-      <button class="btn-delete-modal" id="btnDeleteTarget" onclick="deleteActiveTarget()">Delete 🗑️</button>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════════════════════════════════ -->
-<!-- MODAL: HABITS EDITOR                                                   -->
-<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: HABIT CONFIG -->
 <div class="modal-overlay" id="habitConfigModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">Edit Keystone Habits</h3>
+      <h3 class="modal-title">⚙️ Keystone Habits</h3>
       <button class="btn-close-modal" onclick="closeHabitConfigModal()">✕</button>
     </div>
-
-    <div id="habitEditList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-      <!-- Generated habit list -->
+    <div id="habitConfigList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="newHabitIcon" class="form-input" style="width:50px;text-align:center" placeholder="⚡">
+      <input type="text" id="newHabitName" class="form-input" style="flex:1" placeholder="New habit name...">
+      <button class="btn-save-modal" onclick="addNewHabit()">+ Add</button>
     </div>
-
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <input type="text" id="newHabitIcon" class="form-input" style="max-width:55px;text-align:center" placeholder="✨" value="⚡">
-      <input type="text" id="newHabitName" class="form-input" placeholder="New habit name...">
-      <button class="icon-btn" onclick="addNewHabit()">Add +</button>
-    </div>
-
-    <button class="btn-save-modal" style="width:100%" onclick="closeHabitConfigModal()">Done ✓</button>
   </div>
 </div>
 
-<!-- ── MOBILE BOTTOM THUMB DOCK ── -->
-<nav class="bottom-dock">
-  <button class="dock-btn" onclick="scrollToElement('heroCockpit');switchView('live')">
-    <span class="dock-btn-icon">⚡</span>
-    <span>Now</span>
-  </button>
-  <button class="dock-btn" onclick="scrollToElement('daySelector');switchView('live')">
-    <span class="dock-btn-icon">📅</span>
-    <span>Days</span>
-  </button>
-  <button class="dock-fab" onclick="completeCurrentBlock()" title="Complete Active Block">✓</button>
-  <button class="dock-btn" onclick="switchView('history')">
-    <span class="dock-btn-icon">📊</span>
-    <span>History</span>
-  </button>
-  <button class="dock-btn" onclick="openSettingsModal()">
-    <span class="dock-btn-icon">⚙️</span>
-    <span>Settings</span>
-  </button>
-</nav>
+<!-- MODAL: SETTINGS & SECURITY -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">⚙️ Executive Settings & Security</h3>
+      <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
+    </div>
 
-<!-- Canvas for celebration confetti -->
-<canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:99999"></canvas>
+    <!-- Permanent PIN Change -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">🔐 Permanent Custom PIN</h4>
+      <p style="margin:0 0 12px;font-size:0.78rem;color:var(--mut)">
+        Stored permanently in your encrypted VPS database. It will <b>never</b> reset on updates or git pushes.
+      </p>
 
+      <div class="form-group">
+        <label class="form-label">Current 6-Digit PIN (Default is 123456)</label>
+        <input type="password" id="currentPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Current PIN">
+      </div>
+      <div class="form-group">
+        <label class="form-label">New 6-Digit PIN</label>
+        <input type="password" id="newPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="6-digit new PIN">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm New PIN</label>
+        <input type="password" id="confirmPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Re-type new PIN">
+      </div>
+      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN 🔐</button>
+      <div id="pinChangeStatus" style="font-size:0.8rem;text-align:center;margin-top:8px"></div>
+    </div>
+
+    <!-- Windows Desktop App & Auto-Start -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">💻 Windows Desktop App & Auto-Start</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">
+        Install on this PC or any other laptop. Launches automatically upon boot and requests your PIN immediately.
+      </p>
+      <a href="/Install-Commander-Windows.bat" download="Install-Commander-Windows.bat" class="icon-btn" style="display:block;text-align:center;text-decoration:none;padding:10px;font-weight:700">
+        📥 Download 1-Click Windows Installer (.bat)
+      </a>
+    </div>
+
+    <!-- Data Backup & Export -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem">📁 Data Backup</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Export your complete data store (tasks, revenue, targets, health, journals) as JSON.</p>
+      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">📥 Export Data JSON</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT APPLICATION ENGINE                                         -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <script>
-// ══════════════════════════════════════════════════════════════════════════
-//  1. PURE WEB AUDIO API SYNTHESIZER
-// ══════════════════════════════════════════════════════════════════════════
-const Sound = (function() {
-  let ctx = null;
-  let muted = localStorage.getItem('cmd_sound_muted') === '1';
-
-  function getCtx() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) ctx = new AC();
-    }
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
-    return ctx;
-  }
-
-  ['click','touchstart'].forEach(e => document.addEventListener(e, getCtx, {once:true, passive:true}));
-
-  return {
-    click() {
-      if (muted) return;
-      const ac = getCtx(); if (!ac) return;
-      const t = ac.currentTime;
-      const osc = ac.createOscillator();
-      const g = ac.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(650, t);
-      osc.frequency.exponentialRampToValueAtTime(100, t + 0.03);
-      g.gain.setValueAtTime(0.08, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
-      osc.connect(g); g.connect(ac.destination);
-      osc.start(t); osc.stop(t + 0.035);
-    },
-    chime() {
-      if (muted) return;
-      const ac = getCtx(); if (!ac) return;
-      const t = ac.currentTime;
-      [{f:783.99,d:0,len:0.4},{f:1046.5,d:0.07,len:0.5},{f:1318.5,d:0.14,len:0.65}].forEach(n => {
-        const o = ac.createOscillator();
-        const g = ac.createGain();
-        o.type = 'sine';
-        o.frequency.setValueAtTime(n.f, t + n.d);
-        g.gain.setValueAtTime(0.001, t + n.d);
-        g.gain.linearRampToValueAtTime(0.18, t + n.d + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + n.d + n.len);
-        o.connect(g); g.connect(ac.destination);
-        o.start(t + n.d); o.stop(t + n.d + n.len + 0.05);
+// ── AUDIO CHIME ENGINE (WEB AUDIO API) ──
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+const Sound = {
+  click() {
+    try {
+      const a = getAudio(); if (!a) return;
+      const osc = a.createOscillator(); const g = a.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(600, a.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(300, a.currentTime + 0.04);
+      g.gain.setValueAtTime(0.08, a.currentTime); g.gain.linearRampToValueAtTime(0.001, a.currentTime + 0.04);
+      osc.connect(g); g.connect(a.destination); osc.start(); osc.stop(a.currentTime + 0.04);
+    } catch(e) {}
+  },
+  chime() {
+    try {
+      const a = getAudio(); if (!a) return;
+      const t = a.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = a.createOscillator(); const g = a.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t + i * 0.06);
+        g.gain.setValueAtTime(0.12, t + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.35);
+        osc.connect(g); g.connect(a.destination);
+        osc.start(t + i * 0.06); osc.stop(t + i * 0.06 + 0.35);
       });
-    },
-    toggle() {
-      muted = !muted;
-      localStorage.setItem('cmd_sound_muted', muted ? '1' : '0');
-      return !muted;
-    },
-    isMuted() { return muted; }
-  };
-})();
+    } catch(e) {}
+  }
+};
 
-function toggleSound() {
-  const on = Sound.toggle();
-  document.getElementById('soundBtn').textContent = on ? '🔊' : '🔇';
-  if (on) Sound.chime();
+// ── CONFETTI BURST ENGINE ──
+const Confetti = {
+  canvas: document.getElementById('confettiCanvas'),
+  particles: [],
+  animId: null,
+  burst(x, y) {
+    this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight;
+    const ctx = this.canvas.getContext('2d');
+    const cx = x || window.innerWidth / 2;
+    const cy = y || window.innerHeight / 3;
+    const colors = ['#6366f1', '#10b981', '#fbbf24', '#f43f5e', '#38bdf8', '#c084fc'];
+    for (let i = 0; i < 45; i++) {
+      this.particles.push({
+        x: cx, y: cy,
+        vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12 - 4,
+        size: Math.random() * 6 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10
+      });
+    }
+    if (!this.animId) this.loop(ctx);
+  },
+  loop(ctx) {
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.particles = this.particles.filter(p => p.alpha > 0.02);
+    this.particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot; p.alpha *= 0.96;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    });
+    if (this.particles.length > 0) {
+      this.animId = requestAnimationFrame(() => this.loop(ctx));
+    } else {
+      this.animId = null;
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+  }
+};
+
+// ── TOAST MESSAGES ──
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  document.getElementById('toastMsg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-//  2. MICRO-CONFETTI PARTICLES
-// ══════════════════════════════════════════════════════════════════════════
-const Confetti = (function() {
-  const cvs = document.getElementById('confettiCanvas');
-  const ctx = cvs.getContext('2d');
-  let particles = [];
-  let anim = null;
-  const colors = ['#6366f1','#10b981','#f59e0b','#ec4899','#38bdf8'];
-
-  function resize() {
-    cvs.width = window.innerWidth * window.devicePixelRatio;
-    cvs.height = window.innerHeight * window.devicePixelRatio;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-  }
-  window.addEventListener('resize', resize, {passive:true});
-  resize();
-
-  function burst(x, y) {
-    for (let i = 0; i < 35; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const s = Math.random() * 6 + 2;
-      particles.push({
-        x: x || window.innerWidth/2, y: y || window.innerHeight/3,
-        vx: Math.cos(a)*s, vy: Math.sin(a)*s - 2,
-        sz: Math.random()*6 + 3,
-        c: colors[Math.floor(Math.random()*colors.length)],
-        a: 1, decay: Math.random()*0.02 + 0.02
-      });
-    }
-    if (!anim) loop();
-  }
-
-  function loop() {
-    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.a -= p.decay;
-      if (p.a <= 0) { particles.splice(i, 1); continue; }
-      ctx.save(); ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-      ctx.fillRect(p.x, p.y, p.sz, p.sz);
-      ctx.restore();
-    }
-    if (particles.length > 0) anim = requestAnimationFrame(loop);
-    else { cancelAnimationFrame(anim); anim = null; }
-  }
-
-  return { burst };
-})();
-
-// ══════════════════════════════════════════════════════════════════════════
-//  3. PERSISTENT PIN & AUTHENTICATION (SERVER-HASHED)
-// ══════════════════════════════════════════════════════════════════════════
+// ── PIN AUTHENTICATION ──
 let pinBuffer = '';
-
 function pressPin(k) {
   Sound.click();
   if (k === 'clear') { pinBuffer = ''; updateDots(); return; }
   if (k === 'del') { if (pinBuffer.length) pinBuffer = pinBuffer.slice(0, -1); updateDots(); return; }
   if (pinBuffer.length >= 6) return;
-  pinBuffer += k;
-  updateDots();
+  pinBuffer += k; updateDots();
   if (pinBuffer.length === 6) setTimeout(verifyPinWithServer, 100);
 }
-
 function updateDots() {
   for (let i = 0; i < 6; i++) {
     const d = document.getElementById('dot' + i);
     if (d) d.className = 'pin-dot' + (i < pinBuffer.length ? ' filled' : '');
   }
 }
-
 function verifyPinWithServer() {
   const entered = pinBuffer;
-  
-  // Try server verification first
   fetch('/api/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1114,16 +1376,11 @@ function verifyPinWithServer() {
       }
     })
     .catch(() => {
-      // Offline fallback: if server is unreachable, check against local cached PIN
       const localPin = localStorage.getItem('commander_custom_pin') || '123456';
-      if (entered === localPin) {
-        unlockDeckSuccess();
-      } else {
-        unlockDeckFailure('Incorrect PIN.');
-      }
+      if (entered === localPin) unlockDeckSuccess();
+      else unlockDeckFailure('Incorrect PIN.');
     });
 }
-
 function unlockDeckSuccess() {
   Sound.chime();
   document.getElementById('lockScreen').style.display = 'none';
@@ -1132,179 +1389,45 @@ function unlockDeckSuccess() {
   pinBuffer = ''; updateDots();
   initApp();
 }
-
 function unlockDeckFailure(msg) {
-  for (let i = 0; i < 6; i++) {
-    const d = document.getElementById('dot' + i);
-    if (d) d.className = 'pin-dot error';
-  }
-  document.getElementById('pinError').textContent = msg;
-  setTimeout(() => {
-    pinBuffer = ''; updateDots();
-    document.getElementById('pinError').textContent = '';
-  }, 600);
-}
-
-function lockDeck() {
-  sessionStorage.removeItem('commander_unlocked');
-  document.getElementById('mainApp').style.visibility = 'hidden';
-  document.getElementById('lockScreen').style.display = 'flex';
+  document.getElementById('pinError').textContent = msg || 'Incorrect PIN';
   pinBuffer = ''; updateDots();
+  setTimeout(() => { document.getElementById('pinError').textContent = ''; }, 2500);
 }
-
-function focusHiddenInput() {
-  const inp = document.getElementById('hiddenPinInput');
-  if (inp) inp.focus();
-}
-
-document.addEventListener('keydown', (e) => {
-  if (document.getElementById('lockScreen').style.display === 'none') return;
-  if (/^[0-9]$/.test(e.key)) pressPin(e.key);
-  if (e.key === 'Backspace') pressPin('del');
-  if (e.key === 'Escape') pressPin('clear');
-});
 
 if (sessionStorage.getItem('commander_unlocked') === '1') {
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('mainApp').style.visibility = 'visible';
+  setTimeout(initApp, 50);
 }
 
-function saveCustomPin() {
-  const cur = document.getElementById('currentPinInput').value.trim();
-  const n1 = document.getElementById('newPinInput').value.trim();
-  const n2 = document.getElementById('confirmPinInput').value.trim();
-  const st = document.getElementById('pinChangeStatus');
-
-  if (!/^\d{6}$/.test(n1)) {
-    st.textContent = '❌ New PIN must be exactly 6 digits.';
-    st.style.color = 'var(--danger)';
-    return;
-  }
-  if (n1 !== n2) {
-    st.textContent = '❌ New PIN and confirmation do not match.';
-    st.style.color = 'var(--danger)';
-    return;
-  }
-
-  st.textContent = 'Updating PIN on server...';
-  st.style.color = 'var(--acc)';
-
-  fetch('/api/auth/change-pin', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ currentPin: cur, newPin: n1 })
-  })
-    .then(r => r.json().then(data => ({ status: r.status, data })))
-    .then(({ status, data }) => {
-      if (status === 200 && data.ok) {
-        localStorage.setItem('commander_custom_pin', n1);
-        st.textContent = '✅ PIN updated permanently on VPS! It will never reset.';
-        st.style.color = 'var(--ok)';
-        Sound.chime();
-        Confetti.burst();
-        document.getElementById('currentPinInput').value = '';
-        document.getElementById('newPinInput').value = '';
-        document.getElementById('confirmPinInput').value = '';
-        setTimeout(() => closeSettingsModal(), 2000);
-      } else {
-        st.textContent = '❌ ' + (data.error || 'Failed to update PIN.');
-        st.style.color = 'var(--danger)';
-      }
-    })
-    .catch(() => {
-      st.textContent = '❌ Network error connecting to VPS.';
-      st.style.color = 'var(--danger)';
-    });
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-//  4. DEFAULT SCHEDULE DEFINITIONS (BASE BLUEPRINT)
-// ══════════════════════════════════════════════════════════════════════════
+// ── DEFAULT BLUEPRINTS ──
 const DEFAULT_SCHEDULES = {
   1: [
-    { id:'m_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, workout, fresh air' },
-    { id:'m_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
-    { id:'m_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
-    { id:'m_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
-    { id:'m_resttv', s:'10:00', e:'12:00', title:'Rest TV: 10 Viral Clips', cat:'ops', desc:'Cut 10 clips, format vertical, schedule across channels' },
-    { id:'m_lunch', s:'12:00', e:'13:00', title:'Lunch & Walk Break', cat:'health', desc:'Lunch, outdoor sunlight, step away from screens' },
-    { id:'m_flixon', s:'13:00', e:'14:30', title:'Flixon: 4 Movies Upload', cat:'ops', desc:'Curate, tag, upload 4 new movie titles' },
-    { id:'m_tiktok', s:'14:30', e:'15:30', title:'TikTok Content Sprint', cat:'content', desc:'Film, edit & post 1 short-form video' },
-    { id:'m_aisup', s:'15:30', e:'16:30', title:'AI Community Support', cat:'ops', desc:'Student Q&A, reviews, direct message support' },
-    { id:'m_destiny', s:'16:30', e:'17:30', title:'Destiny Matters (Mon Only)', cat:'content', desc:'Create and publish weekly Destiny Matters piece' },
-    { id:'m_shut', s:'17:30', e:'18:00', title:'Daily Shutdown & Log Numbers', cat:'admin', desc:'Log completed targets, earnings, prep tomorrow' },
-    { id:'m_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
-    { id:'m_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
+    { id:'m_ignite', s:'05:30', e:'06:30', title:'Morning Ignition: Workout & Hydration', cat:'health', desc:'Full movement, 500ml water, mental priming for the day' },
+    { id:'m_flixon1', s:'06:30', e:'09:30', title:'Flixon Sprint: Ingestion & Metadata', cat:'content', desc:'Download, inspect, encode and queue 4-6 high quality movies' },
+    { id:'m_break1', s:'09:30', e:'10:00', title:'Healthy Breakfast & Rest Recharge', cat:'health', desc:'Protein breakfast, step away from screens, eye rest' },
+    { id:'m_flixon2', s:'10:00', e:'12:30', title:'Flixon Sprint 2: Subtitles & Publishing', cat:'ops', desc:'Audit subtitles, sync artwork, publish live to Flixon catalog' },
+    { id:'m_lunch', s:'12:30', e:'14:00', title:'Lunch, Rest & Mental Reset', cat:'health', desc:'Complete disconnect, nourish body, walk outside' },
+    { id:'m_youtube', s:'14:00', e:'17:00', title:'YouTube Production: Script, Film & Edit', cat:'content', desc:'High retention video scripting, recording and final cut export' },
+    { id:'m_resttv', s:'17:00', e:'19:00', title:'Rest TV & Short-Form Clip Factory', cat:'content', desc:'Slice 10 vertical clips for TikTok, Shorts and Rest TV channel' },
+    { id:'m_dinner', s:'19:00', e:'20:30', title:'Dinner & Family Leisure', cat:'health', desc:'Unwind, family dinner, step away from work' },
+    { id:'m_audit', s:'20:30', e:'21:30', title:'Daily Audit, Earnings Log & Next Day Prep', cat:'admin', desc:'Log revenue, score habits, lock tomorrow Top 3 priorities' },
+    { id:'m_shutdown', s:'21:30', e:'22:00', title:'Digital Shutdown & Sleep Preparation', cat:'health', desc:'All blue light off, blackout room, prime for 8 hours sleep' }
   ],
-  2: [
-    { id:'t_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
-    { id:'t_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
-    { id:'t_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
-    { id:'t_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
-    { id:'t_resttv', s:'10:00', e:'12:00', title:'Rest TV: 10 Viral Clips', cat:'ops', desc:'Cut 10 clips, format vertical, schedule across channels' },
-    { id:'t_lunch', s:'12:00', e:'13:00', title:'Lunch & Walk Break', cat:'health', desc:'Lunch, outdoor sunlight, step away from screens' },
-    { id:'t_flixon', s:'13:00', e:'14:30', title:'Flixon: 4 Movies Upload', cat:'ops', desc:'Curate, tag, upload 4 new movie titles' },
-    { id:'t_tiktok', s:'14:30', e:'15:30', title:'TikTok Content Sprint', cat:'content', desc:'Film, edit & post 1 short-form video' },
-    { id:'t_aicreate', s:'15:30', e:'16:30', title:'AI Lessons Creation (Tue/Thu)', cat:'content', desc:'Record new AI training lesson & resources' },
-    { id:'t_buffer', s:'16:30', e:'17:30', title:'Operations & Growth Buffer', cat:'ops', desc:'Thumbnails A/B test, marketing, platform checks' },
-    { id:'t_shut', s:'17:30', e:'18:00', title:'Daily Shutdown & Log Numbers', cat:'admin', desc:'Log completed targets, earnings, prep tomorrow' },
-    { id:'t_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
-    { id:'t_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
-  ],
-  3: [
-    { id:'w_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
-    { id:'w_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
-    { id:'w_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
-    { id:'w_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
-    { id:'w_resttv', s:'10:00', e:'12:00', title:'Rest TV: 10 Viral Clips', cat:'ops', desc:'Cut 10 clips, format vertical, schedule across channels' },
-    { id:'w_lunch', s:'12:00', e:'13:00', title:'Lunch & Walk Break', cat:'health', desc:'Lunch, outdoor sunlight, step away from screens' },
-    { id:'w_flixon', s:'13:00', e:'14:30', title:'Flixon: 4 Movies Upload', cat:'ops', desc:'Curate, tag, upload 4 new movie titles' },
-    { id:'w_tiktok', s:'14:30', e:'15:30', title:'TikTok Content Sprint', cat:'content', desc:'Film, edit & post 1 short-form video' },
-    { id:'w_aisup', s:'15:30', e:'16:30', title:'AI Community Support', cat:'ops', desc:'Student Q&A, reviews, direct message support' },
-    { id:'w_buffer', s:'16:30', e:'17:30', title:'Mid-Week Review & Growth', cat:'ops', desc:'Review YouTube stats, Flixon traffic' },
-    { id:'w_shut', s:'17:30', e:'18:00', title:'Daily Shutdown & Log Numbers', cat:'admin', desc:'Log completed targets, earnings, prep tomorrow' },
-    { id:'w_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
-    { id:'w_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
-  ],
-  4: [
-    { id:'th_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
-    { id:'th_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
-    { id:'th_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
-    { id:'th_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
-    { id:'th_resttv', s:'10:00', e:'12:00', title:'Rest TV: 10 Viral Clips', cat:'ops', desc:'Cut 10 clips, format vertical, schedule across channels' },
-    { id:'th_lunch', s:'12:00', e:'13:00', title:'Lunch & Walk Break', cat:'health', desc:'Lunch, outdoor sunlight, step away from screens' },
-    { id:'th_flixon', s:'13:00', e:'14:30', title:'Flixon: 4 Movies Upload', cat:'ops', desc:'Curate, tag, upload 4 new movie titles' },
-    { id:'th_tiktok', s:'14:30', e:'15:30', title:'TikTok Content Sprint', cat:'content', desc:'Film, edit & post 1 short-form video' },
-    { id:'th_aicreate', s:'15:30', e:'16:30', title:'AI Lessons Creation (Tue/Thu)', cat:'content', desc:'Record new AI training lesson & resources' },
-    { id:'th_buffer', s:'16:30', e:'17:30', title:'Operations & Growth Buffer', cat:'ops', desc:'Thumbnails A/B test, marketing, platform checks' },
-    { id:'th_shut', s:'17:30', e:'18:00', title:'Daily Shutdown & Log Numbers', cat:'admin', desc:'Log completed targets, earnings, prep tomorrow' },
-    { id:'th_free', s:'18:00', e:'21:30', title:'Evening Leisure & Family', cat:'health', desc:'Dinner, relax, disconnect from work' },
-    { id:'th_sleep', s:'21:30', e:'23:59', title:'Wind Down & Sleep Protocol', cat:'health', desc:'Recovery sleep for 5:30 AM tomorrow' }
-  ],
-  5: [
-    { id:'f_ignite', s:'05:30', e:'06:15', title:'Morning Ignition & Workout', cat:'health', desc:'Hydrate, movement, core workout, fresh air' },
-    { id:'f_top3', s:'06:15', e:'06:30', title:'Lock Top 3 Priorities', cat:'admin', desc:'Lock 3 high-impact needle movers for today' },
-    { id:'f_yt', s:'06:30', e:'09:30', title:'YouTube Money Sprint', cat:'content', desc:'Script, film, edit & upload 1 high-leverage video' },
-    { id:'f_bkfst', s:'09:30', e:'10:00', title:'Breakfast & Mind Reset', cat:'health', desc:'Nutritious meal, true screen-off rest' },
-    { id:'f_resttv', s:'10:00', e:'12:00', title:'Rest TV: 10 Viral Clips', cat:'ops', desc:'Cut 10 clips, format vertical, schedule across channels' },
-    { id:'f_lunch', s:'12:00', e:'13:00', title:'Lunch & Walk Break', cat:'health', desc:'Lunch, outdoor sunlight, step away from screens' },
-    { id:'f_flixon', s:'13:00', e:'14:30', title:'Flixon: 4 Movies Upload', cat:'ops', desc:'Curate, tag, upload 4 new movie titles' },
-    { id:'f_tiktok', s:'14:30', e:'15:30', title:'TikTok Content Sprint', cat:'content', desc:'Film, edit & post 1 short-form video' },
-    { id:'f_aisup', s:'15:30', e:'16:30', title:'AI Community Support', cat:'ops', desc:'Student Q&A, reviews, direct message support' },
-    { id:'f_money', s:'16:30', e:'17:00', title:'Weekly Money Reckoning (Fri Only)', cat:'admin', desc:'Audit weekly revenue, payouts, bank balance' },
-    { id:'f_shut', s:'17:00', e:'18:00', title:'Weekly Wrap & Shutdown', cat:'admin', desc:'Full weekly summary, bank numbers, victory check' },
-    { id:'f_free', s:'18:00', e:'22:00', title:'Friday Night Celebration & Rest', cat:'health', desc:'Movie night, unwind with family' }
-  ],
+  2: null, 3: null, 4: null, 5: null,
   6: [
-    { id:'s_stretch', s:'07:30', e:'08:30', title:'Morning Walk & Recharge', cat:'health', desc:'Relaxed start, coffee, hydration' },
+    { id:'s_ignite', s:'07:00', e:'08:30', title:'Weekend Morning Movement & Walk', cat:'health', desc:'Outdoor light cardio, hydration' },
     { id:'s_buffer', s:'08:30', e:'11:30', title:'Weekly Catch-up Buffer', cat:'ops', desc:'Finish any remaining video, clip, or movie targets' },
-    { id:'s_plan', s:'11:30', e:'13:00', title:'Weekly Review & Next Week Plan', cat:'admin', desc:'Review total earnings, plan 5 YouTube topics' },
+    { id:'s_plan', s:'11:30', e:'13:00', title:'Weekly Review & Next Week Strategic Plan', cat:'admin', desc:'Review total earnings, plan 5 YouTube topics' },
     { id:'s_free', s:'13:00', e:'22:00', title:'Weekend Leisure & Social Time', cat:'health', desc:'Full free time, disconnect from work' }
   ],
   0: [
     { id:'su_rest', s:'08:00', e:'22:00', title:'Full Rest & Recharge Day 🛌', cat:'health', desc:'Church, family, recovery. Zero work pressure.' }
   ]
 };
+// Copy Mon to Tue-Fri
+for (let d = 2; d <= 5; d++) DEFAULT_SCHEDULES[d] = DEFAULT_SCHEDULES[1];
 
 const DEFAULT_TARGETS = [
   { id: 'flixon', title: 'Flixon Movies', goal: 20 },
@@ -1321,43 +1444,56 @@ const DEFAULT_HABITS = [
   { id: 'shutdown', name: 'Nightly Shutdown', icon: '🌙' },
 ];
 
-// ══════════════════════════════════════════════════════════════════════════
-//  5. APP CORE ENGINE & DYNAMIC EDITORS
-// ══════════════════════════════════════════════════════════════════════════
+const DEFAULT_GOALS = [
+  { id: 'g_flixon', title: 'Flixon Active Subscribers', cat: 'business', current: 150, target: 1000, unit: 'Subs', deadline: '2026-12-31' },
+  { id: 'g_yt', title: 'YouTube Channel Subscribers', cat: 'creator', current: 15800, target: 50000, unit: 'Subs', deadline: '2026-12-31' },
+  { id: 'g_rev', title: 'Monthly Gross Platform Revenue', cat: 'finance', current: 1500000, target: 10000000, unit: 'UGX', deadline: '2026-12-31' },
+  { id: 'g_cat', title: 'Flixon Catalog Library', cat: 'business', current: 85, target: 300, unit: 'Movies', deadline: '2026-12-31' },
+  { id: 'g_health', title: 'Consistent Training Days', cat: 'health', current: 18, target: 30, unit: 'Days', deadline: '2026-12-31' }
+];
+
+// ── STATE ──
 let activeDay = new Date().getDay(); // 0-6 (Sun-Sat)
 let historyDate = ymd();
 let currentView = 'live';
+let goalFilter = 'all';
 
 let mem = {
   tasks: {},        // 'YYYY-MM-DD:block_id' -> 1
   targets: {},      // 'target_id' -> number
-  money: [],        // [{ id, day_key, source, amount, curr, date }]
+  money: [],        // [{ id, source, curr, amount, date }]
   top3: {},         // 'YYYY-MM-DD' -> [t1, t2, t3]
-  habits: {},       // 'YYYY-MM-DD' -> { workout:1, ... }
+  habits: {},       // 'YYYY-MM-DD' -> { habit_id: 1 }
   customSchedules: null,
   customTargets: null,
   customHabits: null,
-  journals: {}      // 'YYYY-MM-DD' -> text
+  goals: null,
+  health: {},       // 'YYYY-MM-DD' -> { water, sleepHrs, sleepQuality, workout, workoutMins, energy, notes }
+  journals: {}      // 'YYYY-MM-DD' -> { text, rating }
 };
 
 function ymd(d) {
   d = d || new Date();
-  const pad = n => (n<10?'0':'')+n;
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const pad = n => (n < 10 ? '0' : '') + n;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function getSchedules() {
-  return mem.customSchedules || DEFAULT_SCHEDULES;
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function getActiveDateKey() {
+  const now = new Date();
+  const currentDow = now.getDay();
+  const diff = activeDay - currentDow;
+  const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  return ymd(targetDate);
 }
 
-function getTargets() {
-  return mem.customTargets || DEFAULT_TARGETS;
-}
+function getSchedules() { return mem.customSchedules || DEFAULT_SCHEDULES; }
+function getTargets() { return mem.customTargets || DEFAULT_TARGETS; }
+function getHabits() { return mem.customHabits || DEFAULT_HABITS; }
+function getGoals() { return (mem.goals && mem.goals.length) ? mem.goals : DEFAULT_GOALS; }
 
-function getHabits() {
-  return mem.customHabits || DEFAULT_HABITS;
-}
-
+// ── INIT ──
 function initApp() {
   loadData();
   renderDaySelector();
@@ -1366,16 +1502,18 @@ function initApp() {
   renderMoney();
   renderTop3();
   renderHabits();
+  renderGoals();
+  renderHealth();
+  renderHeatmap();
   startClockAndNowNext();
   initBeam();
-  initHistoryView();
 }
 
 function loadData() {
   try {
-    const raw = localStorage.getItem('commander_deck_v4');
+    const raw = localStorage.getItem('commander_deck_v5');
     if (raw) mem = Object.assign(mem, JSON.parse(raw));
-  } catch(e){}
+  } catch(e) {}
 
   fetch('/api/sync').then(r => r.json()).then(d => {
     if (d && d.mem) {
@@ -1383,25 +1521,17 @@ function loadData() {
       saveData(false);
       renderAll();
     }
-  }).catch(()=>{});
-
-  // Also load journals
-  fetch('/api/journal').then(r => r.json()).then(d => {
-    if (d && d.all) {
-      mem.journals = Object.assign(mem.journals || {}, d.all);
-      renderHistoryDetails();
-    }
-  }).catch(()=>{});
+  }).catch(() => {});
 }
 
 function saveData(sync = true) {
-  try { localStorage.setItem('commander_deck_v4', JSON.stringify(mem)); } catch(e){}
+  try { localStorage.setItem('commander_deck_v5', JSON.stringify(mem)); } catch(e) {}
   if (sync) {
     fetch('/api/sync', {
       method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ mem: mem })
-    }).catch(()=>{});
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mem })
+    }).catch(() => {});
   }
 }
 
@@ -1412,24 +1542,33 @@ function renderAll() {
   renderMoney();
   renderTop3();
   renderHabits();
-  updateNowNext();
+  renderGoals();
+  renderHealth();
+  renderHeatmap();
+  updateMathematicalPace();
   renderHistoryDetails();
 }
 
 function switchView(v) {
   currentView = v;
   document.getElementById('viewLive').style.display = v === 'live' ? 'block' : 'none';
+  document.getElementById('viewGoals').style.display = v === 'goals' ? 'block' : 'none';
+  document.getElementById('viewHealth').style.display = v === 'health' ? 'block' : 'none';
   document.getElementById('viewHistory').style.display = v === 'history' ? 'block' : 'none';
-  document.getElementById('vTabLive').className = 'v-tab' + (v === 'live' ? ' active' : '');
-  document.getElementById('vTabHistory').className = 'v-tab' + (v === 'history' ? ' active' : '');
+
+  ['Live', 'Goals', 'Health', 'History'].forEach(name => {
+    const btn = document.getElementById('vTab' + name);
+    if (btn) btn.className = 'v-tab' + (v === name.toLowerCase() ? ' active' : '');
+  });
+
   Sound.click();
-  if (v === 'history') {
-    renderHistoryDetails();
-  }
+  if (v === 'goals') renderGoals();
+  if (v === 'health') renderHealth();
+  if (v === 'history') { renderHeatmap(); renderHistoryDetails(); }
+  if (v === 'live') { renderTimeline(); updateNowNext(); updateMathematicalPace(); }
 }
 
-// ── 7-DAY SELECTOR ──
-const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+// ── 7-DAY SELECTOR BAR ──
 function renderDaySelector() {
   const container = document.getElementById('daySelector');
   const todayDow = new Date().getDay();
@@ -1439,12 +1578,11 @@ function renderDaySelector() {
     const dow = d === 7 ? 0 : d;
     const isToday = dow === todayDow;
     const isActive = dow === activeDay;
-    
+
     html += `
       <button class="day-btn ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''}" onclick="selectDay(${dow})">
-        ${isToday ? '<span class="day-today-tag">TODAY</span>' : ''}
         <span class="day-name">${DAY_NAMES[dow]}</span>
-        <span class="day-date">${dow === 0 ? '🛌' : '⚡'}</span>
+        <span>${dow === 0 ? '🛌' : '⚡'}</span>
       </button>
     `;
   }
@@ -1456,19 +1594,20 @@ function selectDay(dow) {
   activeDay = dow;
   renderDaySelector();
   renderTimeline();
+  updateMathematicalPace();
 }
 
-// ── TIMELINE RENDER WITH EDIT CONTROLS ──
+// ── TIMELINE RENDER (100% RELIABLE CARD CLICKING) ──
 function renderTimeline() {
   const list = document.getElementById('timelineList');
   const scheds = getSchedules();
   const blocks = scheds[activeDay] || scheds[1] || [];
-  const todayKey = ymd();
+  const activeDate = getActiveDateKey();
   const now = new Date();
   const currentMin = now.getHours() * 60 + now.getMinutes();
   const isViewingToday = activeDay === now.getDay();
 
-  document.getElementById('timelineDayTitle').textContent = `${DAY_NAMES[activeDay]}'s Schedule`;
+  document.getElementById('timelineDayTitle').textContent = `${DAY_NAMES[activeDay]}'s Schedule (${activeDate})`;
 
   let doneCount = 0;
   let html = '';
@@ -1479,215 +1618,211 @@ function renderTimeline() {
     const sMin = sh * 60 + sm;
     const eMin = eh * 60 + em;
 
-    const taskKey = `${todayKey}:${b.id}`;
+    const taskKey = `${activeDate}:${b.id}`;
     const isDone = !!mem.tasks[taskKey];
     if (isDone) doneCount++;
 
     const isActive = isViewingToday && currentMin >= sMin && currentMin < eMin;
 
-    const catLabels = {
-      content: 'Content',
-      ops: 'Operations',
-      health: 'Health',
-      admin: 'Admin'
+    const catColors = {
+      content: { bg: 'var(--cat-content-subtle)', fg: 'var(--cat-content)' },
+      ops: { bg: 'var(--cat-ops-subtle)', fg: 'var(--cat-ops)' },
+      health: { bg: 'var(--cat-health-subtle)', fg: 'var(--cat-health)' },
+      admin: { bg: 'var(--cat-admin-subtle)', fg: 'var(--cat-admin)' },
     };
+    const c = catColors[b.cat] || catColors.content;
 
     html += `
       <li class="time-item ${isDone ? 'is-done' : ''} ${isActive ? 'is-active' : ''}">
-        <div class="t-time">
+        <div class="t-time-col">
           <div>${b.s}</div>
           <div style="font-size:0.75rem;opacity:0.6">${b.e}</div>
         </div>
-        <div class="t-node">
-          <div class="t-dot"></div>
-          <div class="t-line"></div>
-        </div>
-        <div class="t-card">
-          <div class="t-header">
-            <span class="cat-tag" style="background:var(--cat-${b.cat}-subtle);color:var(--cat-${b.cat})">${catLabels[b.cat] || b.cat}</span>
-            ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
+        <div class="t-card-box" onclick="toggleTask('${b.id}', '${activeDate}', event)">
+          <div class="t-info">
+            <div class="t-meta-row">
+              <span class="t-cat-tag" style="background:${c.bg};color:${c.fg}">${b.cat}</span>
+              ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
+              ${isDone ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">✓ DONE</span>' : ''}
+            </div>
+            <h3 class="t-task-title">${b.title}</h3>
+            <p class="t-task-desc">${b.desc || ''}</p>
           </div>
-          <h3 class="t-title">${b.title}</h3>
-          <p class="t-desc">${b.desc || ''}</p>
-          
-          <div class="t-actions">
-            <button class="btn-edit-block" onclick="openEditBlockModal('${b.id}')" title="Edit this block">✏️</button>
-            <button class="chk-btn" onclick="toggleTask('${b.id}', event)" aria-label="Toggle completed">
-              <div class="chk-box"></div>
-            </button>
+          <div class="t-right-controls">
+            <button class="btn-edit-t" onclick="event.stopPropagation(); openEditBlockModal('${b.id}')" title="Edit block">✏️</button>
+            <div class="chk-circle"></div>
           </div>
         </div>
       </li>
     `;
   });
 
-  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:20px">No blocks for this day. Click "➕ Add Timeblock" to create one.</div>';
+  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:24px">No blocks configured for this day. Click "➕ Add Timeblock".</div>';
   document.getElementById('timelineProgress').textContent = `${doneCount} / ${blocks.length} Done`;
 }
 
-function toggleTask(blockId, evt) {
-  const todayKey = ymd();
-  const taskKey = `${todayKey}:${blockId}`;
+function toggleTask(blockId, dateKey, evt) {
+  dateKey = dateKey || getActiveDateKey();
+  const taskKey = `${dateKey}:${blockId}`;
   const willBeDone = !mem.tasks[taskKey];
 
   if (willBeDone) {
     mem.tasks[taskKey] = 1;
     Sound.chime();
-    if (evt) Confetti.burst(evt.clientX, evt.clientY);
+    Confetti.burst(evt ? evt.clientX : undefined, evt ? evt.clientY : undefined);
+    showToast('✓ Task marked complete!');
   } else {
     delete mem.tasks[taskKey];
     Sound.click();
+    showToast('Task marked incomplete');
   }
 
   saveData();
   renderTimeline();
   updateNowNext();
+  updateMathematicalPace();
+  renderHeatmap();
   renderHistoryDetails();
 }
 
-// ── TIMEBLOCK DYNAMIC EDITOR ──
-function openAddBlockModal() {
-  document.getElementById('blockModalTitle').textContent = '➕ Add New Timeblock';
-  document.getElementById('editBlockId').value = '';
-  document.getElementById('editBlockTitle').value = '';
-  document.getElementById('editBlockStart').value = '10:00';
-  document.getElementById('editBlockEnd').value = '11:00';
-  document.getElementById('editBlockCat').value = 'content';
-  document.getElementById('editBlockDesc').value = '';
-  document.getElementById('btnDeleteBlock').style.display = 'none';
-
-  for (let d = 0; d < 7; d++) {
-    document.getElementById('chkDay' + d).checked = (d === activeDay);
-  }
-
-  document.getElementById('blockEditorModal').style.display = 'flex';
-  Sound.click();
-}
-
-function openEditBlockModal(blockId) {
+// ── MATHEMATICAL PACE & DEFICIT ENGINE ──
+function updateMathematicalPace() {
+  const now = new Date();
+  const todayKey = ymd(now);
+  const dow = now.getDay();
   const scheds = getSchedules();
-  let found = null;
-  let inDays = [];
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
 
-  for (let d = 0; d < 7; d++) {
-    const arr = scheds[d] || [];
-    const b = arr.find(x => x.id === blockId);
-    if (b) {
-      found = b;
-      inDays.push(d);
+  // 1. Calculate Expected vs Actual Blocks
+  let expectedBlocks = 0;
+  let actualDone = 0;
+  let focusMins = 0;
+
+  blocks.forEach(b => {
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    const sMin = sh * 60 + sm;
+    const eMin = eh * 60 + em;
+
+    if (eMin <= currentMin) {
+      expectedBlocks += 1.0;
+    } else if (sMin <= currentMin && currentMin < eMin) {
+      expectedBlocks += 0.5;
+    }
+
+    if (mem.tasks[`${todayKey}:${b.id}`]) {
+      actualDone++;
+      focusMins += (eMin - sMin);
+    }
+  });
+
+  // 2. Pace Deficit Delta (Δ)
+  const deficit = Math.round((actualDone - expectedBlocks) * 10) / 10;
+  const badge = document.getElementById('paceBadge');
+  const advisory = document.getElementById('paceAdvisory');
+
+  if (deficit >= 0.5) {
+    badge.className = 'pace-badge ahead';
+    badge.textContent = `🔥 Ahead (+${deficit} blocks)`;
+    advisory.textContent = `Velocity is high! Operating ahead of scheduled pace.`;
+  } else if (deficit >= -0.5) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🟢 On Track (${deficit >= 0 ? '+' : ''}${deficit})`;
+    advisory.textContent = `On schedule pace. Keep executing the active block.`;
+  } else {
+    badge.className = 'pace-badge lagging';
+    const lagHours = Math.round(Math.abs(deficit) * 1.5 * 10) / 10;
+    badge.textContent = `⚠️ Lagging Behind (${deficit} blocks)`;
+    advisory.textContent = `Pace is lagging by ~${lagHours} hours. Complete active block to catch up!`;
+  }
+
+  // 3. Day Execution %
+  const dayPct = blocks.length ? Math.round((actualDone / blocks.length) * 100) : 0;
+  document.getElementById('paceDayPct').textContent = `${dayPct}%`;
+  document.getElementById('paceDaySub').textContent = `${actualDone}/${blocks.length} Blocks`;
+
+  document.getElementById('paceDeficitVal').textContent = (deficit > 0 ? '+' : '') + deficit;
+  document.getElementById('paceDeficitSub').textContent = deficit >= 0 ? 'Surplus / On Pace' : 'Deficit to recover';
+
+  // 4. Focus Hours
+  const fHrs = Math.floor(focusMins / 60);
+  const fMins = focusMins % 60;
+  document.getElementById('paceFocusHrs').textContent = `${fHrs}h ${fMins}m`;
+
+  // 5. Month Velocity %
+  const daysInMonth = now.getDate();
+  let monthScheduled = 0;
+  let monthCompleted = 0;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const testDate = new Date(now.getFullYear(), now.getMonth(), d);
+    const key = ymd(testDate);
+    const dDow = testDate.getDay();
+    const dBlocks = scheds[dDow] || scheds[1] || [];
+    monthScheduled += dBlocks.length;
+    dBlocks.forEach(b => {
+      if (mem.tasks[`${key}:${b.id}`]) monthCompleted++;
+    });
+  }
+
+  const monthPct = monthScheduled ? Math.round((monthCompleted / monthScheduled) * 100) : 0;
+  document.getElementById('paceMonthPct').textContent = `${monthPct}%`;
+  document.getElementById('paceMonthSub').textContent = `${monthCompleted}/${monthScheduled} MTD`;
+
+  // 6. Bar Fill
+  document.getElementById('paceBarFill').style.width = `${dayPct}%`;
+  document.getElementById('paceBarText').textContent = `${dayPct}% (${actualDone}/${blocks.length})`;
+}
+
+// ── HERO SPRINT COMPLETE BUTTON (SMART FALLBACK) ──
+function completeCurrentOrNearestBlock() {
+  const now = new Date();
+  const todayKey = ymd(now);
+  const dow = now.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+
+  // 1. Try finding active block
+  for (const b of blocks) {
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    if (currentMin >= sh * 60 + sm && currentMin < eh * 60 + em) {
+      toggleTask(b.id, todayKey);
+      return;
     }
   }
 
-  if (!found) return;
-
-  document.getElementById('blockModalTitle').textContent = '✏️ Edit Timeblock';
-  document.getElementById('editBlockId').value = found.id;
-  document.getElementById('editBlockTitle').value = found.title;
-  document.getElementById('editBlockStart').value = found.s;
-  document.getElementById('editBlockEnd').value = found.e;
-  document.getElementById('editBlockCat').value = found.cat;
-  document.getElementById('editBlockDesc').value = found.desc || '';
-  document.getElementById('btnDeleteBlock').style.display = 'inline-block';
-
-  for (let d = 0; d < 7; d++) {
-    document.getElementById('chkDay' + d).checked = inDays.includes(d);
-  }
-
-  document.getElementById('blockEditorModal').style.display = 'flex';
-  Sound.click();
-}
-
-function closeBlockModal() {
-  document.getElementById('blockEditorModal').style.display = 'none';
-}
-
-function saveBlockForm() {
-  const id = document.getElementById('editBlockId').value || ('block_' + Date.now());
-  const title = document.getElementById('editBlockTitle').value.trim();
-  const s = document.getElementById('editBlockStart').value;
-  const e = document.getElementById('editBlockEnd').value;
-  const cat = document.getElementById('editBlockCat').value;
-  const desc = document.getElementById('editBlockDesc').value.trim();
-
-  if (!title) { alert('Please enter a block title'); return; }
-
-  // Deep clone schedules
-  const scheds = JSON.parse(JSON.stringify(getSchedules()));
-
-  // Remove existing occurrence
-  for (let d = 0; d < 7; d++) {
-    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
-  }
-
-  // Add to selected days
-  for (let d = 0; d < 7; d++) {
-    const chk = document.getElementById('chkDay' + d);
-    if (chk && chk.checked) {
-      if (!scheds[d]) scheds[d] = [];
-      scheds[d].push({ id, s, e, title, cat, desc });
-      // Sort by start time
-      scheds[d].sort((a,b) => a.s.localeCompare(b.s));
+  // 2. Fallback: complete the latest uncompleted past block
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i];
+    const [sh, sm] = b.s.split(':').map(Number);
+    if (sh * 60 + sm <= currentMin && !mem.tasks[`${todayKey}:${b.id}`]) {
+      toggleTask(b.id, todayKey);
+      return;
     }
   }
 
-  mem.customSchedules = scheds;
-  saveData();
-  fetch('/api/schedule', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ schedules: scheds })
-  }).catch(()=>{});
-
-  Sound.chime();
-  closeBlockModal();
-  renderTimeline();
-  updateNowNext();
-}
-
-function deleteActiveBlock() {
-  const id = document.getElementById('editBlockId').value;
-  if (!id) return;
-  if (!confirm('Are you sure you want to delete this timeblock?')) return;
-
-  const scheds = JSON.parse(JSON.stringify(getSchedules()));
-  for (let d = 0; d < 7; d++) {
-    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  // 3. Fallback: complete the next upcoming block
+  for (const b of blocks) {
+    if (!mem.tasks[`${todayKey}:${b.id}`]) {
+      toggleTask(b.id, todayKey);
+      return;
+    }
   }
 
-  mem.customSchedules = scheds;
-  saveData();
-  fetch('/api/schedule', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ schedules: scheds })
-  }).catch(()=>{});
-
-  Sound.click();
-  closeBlockModal();
-  renderTimeline();
-  updateNowNext();
+  showToast('All blocks already completed for today! 🎉');
 }
 
-function resetScheduleDefaults() {
-  if (!confirm('Reset schedule to recommended defaults? Your customized blocks for all 7 days will be reset.')) return;
-  mem.customSchedules = null;
-  saveData();
-  fetch('/api/schedule', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ schedules: null })
-  }).catch(()=>{});
-  Sound.chime();
-  renderTimeline();
-  updateNowNext();
-}
-
-// ── NOW & NEXT ENGINE ──
+// ── CLOCK & NOW/NEXT ENGINE ──
 function startClockAndNowNext() {
   function tick() {
     const now = new Date();
-    document.getElementById('clockEl').textContent = now.toLocaleTimeString('en-US', {hour12:false});
-    document.getElementById('dateStr').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric', year:'numeric'});
+    document.getElementById('clockEl').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+    document.getElementById('dateStr').textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+    });
     updateNowNext();
   }
   tick();
@@ -1724,11 +1859,9 @@ function updateNowNext() {
 
   if (activeBlock) {
     document.getElementById('heroTitle').textContent = activeBlock.title;
-    document.getElementById('heroSub').textContent = activeBlock.desc || 'Active timeblock focus.';
+    document.getElementById('heroSub').textContent = activeBlock.desc || 'High focus executive sprint.';
     document.getElementById('heroTimeRange').textContent = `${activeBlock.s} – ${activeBlock.e}`;
     document.getElementById('heroCatTag').textContent = activeBlock.cat.toUpperCase();
-    document.getElementById('heroCatTag').style.background = `var(--cat-${activeBlock.cat}-subtle)`;
-    document.getElementById('heroCatTag').style.color = `var(--cat-${activeBlock.cat})`;
 
     const totalSec = (activeBlock.eMin - activeBlock.sMin) * 60;
     const elapsedSec = (currentMin - activeBlock.sMin) * 60 + currentSec;
@@ -1738,8 +1871,8 @@ function updateNowNext() {
     const remS = remainSec % 60;
     document.getElementById('countdownVal').textContent = `${remMin}:${remS < 10 ? '0' : ''}${remS}`;
 
-    const pct = Math.min(100, Math.max(0, (elapsedSec / totalSec) * 100));
-    document.getElementById('heroProgressFill').style.width = `${pct}%`;
+    const pct = Math.min(100, Math.max(0, Math.round((elapsedSec / totalSec) * 100)));
+    document.getElementById('heroProgressText').textContent = `${pct}% elapsed`;
 
     const todayKey = ymd();
     const isDone = !!mem.tasks[`${todayKey}:${activeBlock.id}`];
@@ -1749,174 +1882,526 @@ function updateNowNext() {
       btn.innerHTML = '<span>✓</span> Completed';
     } else {
       btn.style.background = 'linear-gradient(135deg,var(--ok),#059669)';
-      btn.innerHTML = '<span>✓</span> Complete Block';
+      btn.innerHTML = '<span>✓</span> Complete Sprint';
     }
 
-    if (nextBlock) {
-      document.getElementById('nextTitle').textContent = `${nextBlock.title} (${nextBlock.s})`;
-    } else {
-      document.getElementById('nextTitle').textContent = 'Nightly Shutdown & Rest';
-    }
+    document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : 'Nightly Shutdown';
   } else {
-    document.getElementById('heroTitle').textContent = 'Rest, Recovery & Recharge';
-    document.getElementById('heroSub').textContent = 'No active sprint right now. Rest well to launch with maximum power tomorrow at 5:30 AM.';
+    document.getElementById('heroTitle').textContent = 'Rest, Recovery & Strategic Recharging';
+    document.getElementById('heroSub').textContent = 'No sprint active. Protect sleep and mental energy to launch tomorrow at 5:30 AM.';
     document.getElementById('heroTimeRange').textContent = 'Off-Hours';
-    document.getElementById('heroCatTag').textContent = 'REST';
+    document.getElementById('heroCatTag').textContent = 'RECOVERY';
     document.getElementById('countdownVal').textContent = '00:00';
-    document.getElementById('heroProgressFill').style.width = '100%';
-    document.getElementById('nextTitle').textContent = '5:30 AM: Morning Ignition & Workout';
+    document.getElementById('heroProgressText').textContent = '100%';
+    document.getElementById('heroCompleteBtn').innerHTML = '<span>✓</span> Complete Next Task';
+    document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : '5:30 AM Ignition';
   }
 }
 
-function completeCurrentBlock() {
+// ── 🎯 STRATEGIC GOALS ENGINE ──
+function renderGoals() {
+  const container = document.getElementById('goalsGrid');
+  const goals = getGoals();
+  let filtered = goals;
+  if (goalFilter !== 'all') filtered = goals.filter(g => g.cat === goalFilter);
+
+  const catColors = {
+    business: 'var(--cat-ops)',
+    creator: 'var(--cat-content)',
+    finance: 'var(--ok)',
+    health: 'var(--cat-health)',
+  };
+
+  let html = '';
+  filtered.forEach(g => {
+    const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+    const c = catColors[g.cat] || 'var(--acc)';
+
+    html += `
+      <div class="goal-card">
+        <div class="goal-top">
+          <span class="goal-cat-tag" style="background:rgba(255,255,255,0.08);color:${c}">${g.cat}</span>
+          <button class="btn-edit-t" onclick="openEditGoalModal('${g.id}')">✏️</button>
+        </div>
+        <h3 class="goal-title">${g.title}</h3>
+        <div class="goal-deadline">Deadline: <b>${g.deadline || 'Ongoing'}</b></div>
+        
+        <div class="goal-numbers">
+          <span class="goal-cur">${Number(g.current).toLocaleString()} <span style="font-size:0.85rem;color:var(--mut)">${g.unit || ''}</span></span>
+          <span class="goal-target">Goal: ${Number(g.target).toLocaleString()}</span>
+        </div>
+
+        <div class="goal-bar-wrap">
+          <div class="goal-bar-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--ok)' : c}"></div>
+        </div>
+
+        <div class="goal-steppers-row">
+          <span style="font-size:0.85rem;font-weight:800;color:${pct>=100?'var(--ok)':'var(--ink)'}">${pct}% Completed</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn-step" onclick="stepGoal('${g.id}', -1)">-1</button>
+            <button class="btn-step" onclick="stepGoal('${g.id}', 1)">+1</button>
+            <button class="btn-step" style="width:auto;padding:0 8px" onclick="stepGoal('${g.id}', 10)">+10</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html || '<div style="color:var(--mut);text-align:center;padding:24px">No goals in this category. Click "➕ Add Strategic Goal".</div>';
+}
+
+function filterGoals(cat) {
+  goalFilter = cat;
+  renderGoals();
+}
+
+function stepGoal(id, delta) {
+  Sound.click();
+  const goals = JSON.parse(JSON.stringify(getGoals()));
+  const g = goals.find(x => x.id === id);
+  if (!g) return;
+  g.current = Math.max(0, Number(g.current) + delta);
+  if (delta > 0 && g.current >= g.target) {
+    Confetti.burst();
+    showToast(`🏆 Milestone achieved for ${g.title}!`);
+  }
+  mem.goals = goals;
+  saveData();
+  renderGoals();
+}
+
+function openAddGoalModal() {
+  document.getElementById('goalModalTitle').textContent = '➕ Add Strategic Goal';
+  document.getElementById('editGoalId').value = '';
+  document.getElementById('goalTitleInput').value = '';
+  document.getElementById('goalCatSelect').value = 'business';
+  document.getElementById('goalCurrentInput').value = '0';
+  document.getElementById('goalTargetInput').value = '1000';
+  document.getElementById('goalUnitInput').value = 'Subs';
+  document.getElementById('goalDeadlineInput').value = '2026-12-31';
+  document.getElementById('btnDeleteGoal').style.display = 'none';
+  document.getElementById('goalModal').style.display = 'flex';
+  Sound.click();
+}
+
+function openEditGoalModal(id) {
+  const goals = getGoals();
+  const g = goals.find(x => x.id === id);
+  if (!g) return;
+
+  document.getElementById('goalModalTitle').textContent = '✏️ Edit Strategic Goal';
+  document.getElementById('editGoalId').value = g.id;
+  document.getElementById('goalTitleInput').value = g.title;
+  document.getElementById('goalCatSelect').value = g.cat || 'business';
+  document.getElementById('goalCurrentInput').value = g.current;
+  document.getElementById('goalTargetInput').value = g.target;
+  document.getElementById('goalUnitInput').value = g.unit || '';
+  document.getElementById('goalDeadlineInput').value = g.deadline || '';
+  document.getElementById('btnDeleteGoal').style.display = 'inline-block';
+  document.getElementById('goalModal').style.display = 'flex';
+  Sound.click();
+}
+
+function closeGoalModal() { document.getElementById('goalModal').style.display = 'none'; }
+
+function saveGoalForm() {
+  const id = document.getElementById('editGoalId').value || ('g_' + Date.now());
+  const title = document.getElementById('goalTitleInput').value.trim();
+  const cat = document.getElementById('goalCatSelect').value;
+  const current = Number(document.getElementById('goalCurrentInput').value) || 0;
+  const target = Number(document.getElementById('goalTargetInput').value) || 1;
+  const unit = document.getElementById('goalUnitInput').value.trim();
+  const deadline = document.getElementById('goalDeadlineInput').value;
+
+  if (!title) { alert('Please enter a goal title'); return; }
+
+  const goals = JSON.parse(JSON.stringify(getGoals()));
+  const idx = goals.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    goals[idx] = { id, title, cat, current, target, unit, deadline };
+  } else {
+    goals.push({ id, title, cat, current, target, unit, deadline });
+  }
+
+  mem.goals = goals;
+  saveData();
+  Sound.chime();
+  closeGoalModal();
+  renderGoals();
+  showToast('Strategic goal saved ✓');
+}
+
+function deleteActiveGoal() {
+  const id = document.getElementById('editGoalId').value;
+  if (!id) return;
+  if (!confirm('Are you sure you want to delete this strategic goal?')) return;
+  mem.goals = getGoals().filter(x => x.id !== id);
+  saveData();
+  closeGoalModal();
+  renderGoals();
+  showToast('Goal deleted');
+}
+
+// ── 🌿 HEALTH & BIO-DECK ENGINE ──
+function renderHealth() {
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  const h = mem.health[todayKey] || {};
+
+  // Water
+  const water = h.water || 0;
+  const pct = Math.min(100, Math.round((water / 3000) * 100));
+  document.getElementById('waterFillEl').style.height = `${pct}%`;
+  document.getElementById('waterAmountText').textContent = `${water} / 3000 ml (${pct}%)`;
+
+  // Sleep
+  document.getElementById('healthSleepInput').value = h.sleepHrs || '';
+  document.getElementById('healthSleepQuality').value = h.sleepQuality || '';
+
+  // Workout
+  document.getElementById('chkWorkoutDone').checked = !!h.workoutDone;
+  document.getElementById('healthWorkoutType').value = h.workoutType || '';
+  document.getElementById('healthWorkoutMins').value = h.workoutMins || '';
+
+  // Energy
+  const energy = h.energy || 5;
+  document.getElementById('energyRatingLabel').textContent = `⚡ ${energy} / 5 Rating`;
+  document.getElementById('healthBioNotes').value = h.notes || '';
+}
+
+function quickAddWater(amount) {
+  Sound.chime();
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  if (!mem.health[todayKey]) mem.health[todayKey] = {};
+  const current = mem.health[todayKey].water || 0;
+  mem.health[todayKey].water = current + amount;
+  if (current + amount >= 3000 && current < 3000) {
+    Confetti.burst();
+    showToast('💧 Daily 3L Hydration Goal Reached!');
+  } else {
+    showToast(`💧 Added +${amount}ml water`);
+  }
+  saveData();
+  renderHealth();
+}
+
+function resetWater() {
+  const todayKey = ymd();
+  if (mem.health && mem.health[todayKey]) mem.health[todayKey].water = 0;
+  saveData();
+  renderHealth();
+}
+
+function quickSetEnergy(level) {
+  Sound.chime();
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  if (!mem.health[todayKey]) mem.health[todayKey] = {};
+  mem.health[todayKey].energy = level;
+  saveData();
+  renderHealth();
+  showToast(`⚡ Energy logged: ${level}/5`);
+}
+
+function setSleepQuality(q) {
+  document.getElementById('healthSleepQuality').value = q;
+  saveHealthData();
+}
+
+function setWorkoutType(t) {
+  document.getElementById('healthWorkoutType').value = t;
+  document.getElementById('chkWorkoutDone').checked = true;
+  saveHealthData();
+}
+
+function saveHealthData() {
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  mem.health[todayKey] = {
+    water: (mem.health[todayKey] && mem.health[todayKey].water) || 0,
+    sleepHrs: parseFloat(document.getElementById('healthSleepInput').value) || 0,
+    sleepQuality: document.getElementById('healthSleepQuality').value,
+    workoutDone: document.getElementById('chkWorkoutDone').checked ? 1 : 0,
+    workoutType: document.getElementById('healthWorkoutType').value,
+    workoutMins: parseInt(document.getElementById('healthWorkoutMins').value, 10) || 0,
+    energy: (mem.health[todayKey] && mem.health[todayKey].energy) || 5,
+    notes: document.getElementById('healthBioNotes').value
+  };
+  saveData();
+  renderHealth();
+  showToast('Bio data saved ✓');
+}
+
+// ── 📊 30-DAY MONTHLY HEATMAP MATRIX ──
+function renderHeatmap() {
+  const container = document.getElementById('heatmapGrid');
   const now = new Date();
-  const dow = now.getDay();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const scheds = getSchedules();
+
+  let html = '';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const curDate = new Date(year, month, d);
+    const key = ymd(curDate);
+    const dow = curDate.getDay();
+    const blocks = scheds[dow] || scheds[1] || [];
+
+    let done = 0;
+    blocks.forEach(b => {
+      if (mem.tasks[`${key}:${b.id}`]) done++;
+    });
+
+    const pct = blocks.length ? Math.round((done / blocks.length) * 100) : 0;
+    let tierClass = 'low';
+    if (pct >= 80) tierClass = 'elite';
+    else if (pct >= 60) tierClass = 'solid';
+    else if (pct >= 40) tierClass = 'mod';
+
+    const isSelected = key === historyDate;
+
+    html += `
+      <div class="hm-cell ${tierClass} ${isSelected ? 'active-sel' : ''}" onclick="selectHistoryDate('${key}')">
+        <span>${d}</span>
+        <span style="font-size:0.6rem;opacity:0.8">${pct}%</span>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// ── HISTORICAL AUDIT & SCORECARD ──
+function selectHistoryDate(dStr) {
+  historyDate = dStr || ymd();
+  document.getElementById('historyDatePicker').value = historyDate;
+  renderHeatmap();
+  renderHistoryDetails();
+}
+
+function stepHistoryDate(delta) {
+  const parts = historyDate.split('-').map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+  selectHistoryDate(ymd(d));
+}
+
+function renderHistoryDetails() {
+  const d = new Date(historyDate + 'T00:00:00');
+  const dow = d.getDay();
   const scheds = getSchedules();
   const blocks = scheds[dow] || scheds[1] || [];
-  const currentMin = now.getHours() * 60 + now.getMinutes();
+  const habits = getHabits();
 
-  for (const b of blocks) {
-    const [sh, sm] = b.s.split(':').map(Number);
-    const [eh, em] = b.e.split(':').map(Number);
-    if (currentMin >= sh*60+sm && currentMin < eh*60+em) {
-      toggleTask(b.id);
-      Confetti.burst();
-      return;
+  document.getElementById('histDateTitle').textContent = `${DAY_NAMES[dow]}, ${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+
+  // 1. Block Execution
+  let doneBlocks = 0;
+  blocks.forEach(b => {
+    if (mem.tasks[`${historyDate}:${b.id}`]) doneBlocks++;
+  });
+  const blockPct = blocks.length ? Math.round((doneBlocks / blocks.length) * 100) : 0;
+  document.getElementById('histBlockRate').textContent = `${blockPct}%`;
+  document.getElementById('histBlockSub').textContent = `${doneBlocks}/${blocks.length} blocks done`;
+
+  // 2. Habits
+  const dayHabits = (mem.habits && mem.habits[historyDate]) || {};
+  let doneHabits = 0;
+  habits.forEach(h => {
+    if (dayHabits[h.id]) doneHabits++;
+  });
+  const habitPct = habits.length ? Math.round((doneHabits / habits.length) * 100) : 0;
+  document.getElementById('histHabitsRate').textContent = `${habitPct}%`;
+  document.getElementById('histHabitsSub').textContent = `${doneHabits}/${habits.length} habits done`;
+
+  // 3. Top 3
+  const t3 = (mem.top3 && mem.top3[historyDate]) || [];
+  const validTop3 = t3.filter(x => x && x.trim()).length;
+  document.getElementById('histTop3Done').textContent = `${validTop3} / 3`;
+
+  // 4. Revenue
+  let dayRev = 0;
+  (mem.money || []).forEach(m => {
+    if (m.date === historyDate) {
+      dayRev += m.curr === 'USD' ? m.amount * 3750 : m.amount;
     }
+  });
+  document.getElementById('histRevenue').textContent = `UGX ${dayRev.toLocaleString()}`;
+
+  // 5. Badge
+  const combined = Math.round((blockPct * 0.7) + (habitPct * 0.3));
+  const badge = document.getElementById('histScoreBadge');
+  if (combined >= 80) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🔥 Elite Execution (${combined}%)`;
+  } else if (combined >= 60) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🟢 Solid Output (${combined}%)`;
+  } else if (combined >= 35) {
+    badge.className = 'pace-badge ahead';
+    badge.textContent = `⚠️ Moderate Focus (${combined}%)`;
+  } else {
+    badge.className = 'pace-badge lagging';
+    badge.textContent = `🛌 Recovery Day (${combined}%)`;
   }
+
+  // 6. Journal
+  const jText = (mem.journals && mem.journals[historyDate] && mem.journals[historyDate].text) || (typeof mem.journals[historyDate] === 'string' ? mem.journals[historyDate] : '');
+  document.getElementById('journalText').value = jText || '';
+}
+
+// Journal auto-save
+let jTimeout = null;
+document.getElementById('journalText').addEventListener('input', function() {
+  clearTimeout(jTimeout);
+  document.getElementById('journalSaveStatus').textContent = 'Saving...';
+  jTimeout = setTimeout(() => {
+    const text = document.getElementById('journalText').value;
+    if (!mem.journals) mem.journals = {};
+    mem.journals[historyDate] = { text, updated_at: Date.now() };
+    saveData();
+    document.getElementById('journalSaveStatus').textContent = 'Auto-saved ✓';
+  }, 600);
+});
+
+// ── REVENUE TRACKER ──
+function renderMoney() {
+  const list = document.getElementById('moneyList');
+  const items = mem.money || [];
+  const todayKey = ymd();
+
+  let todayUgx = 0;
+  let weekUgx = 0;
+  let totalUgx = 0;
+
+  let html = '';
+  items.slice(0, 15).forEach((item, idx) => {
+    const ugxVal = item.curr === 'USD' ? item.amount * 3750 : item.amount;
+    totalUgx += ugxVal;
+    if (item.date === todayKey) todayUgx += ugxVal;
+
+    html += `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surf-elevated);border-radius:8px;border:1px solid var(--line)">
+        <div>
+          <span style="font-weight:700;font-size:0.85rem">${item.source}</span>
+          <span style="font-size:0.75rem;color:var(--mut);margin-left:6px">${item.date}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-weight:800;color:var(--ok);font-size:0.85rem">${item.curr} ${Number(item.amount).toLocaleString()}</span>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteMoneyEntry(${idx})">✕</button>
+        </div>
+      </div>
+    `;
+  });
+
+  list.innerHTML = html || '<div style="font-size:0.8rem;color:var(--mut);text-align:center;padding:10px">No transactions logged yet.</div>';
+  document.getElementById('mToday').textContent = `UGX ${todayUgx.toLocaleString()}`;
+  document.getElementById('mWeek').textContent = `UGX ${weekUgx.toLocaleString()}`;
+  document.getElementById('mTotal').textContent = `UGX ${totalUgx.toLocaleString()}`;
+}
+
+function addMoneyEntry() {
+  const src = document.getElementById('mSource').value.trim();
+  const curr = document.getElementById('mCurr').value;
+  const amt = parseFloat(document.getElementById('mAmt').value);
+  if (!amt || isNaN(amt) || amt <= 0 || !src) return;
+
+  Sound.chime();
+  Confetti.burst();
+  if (!mem.money) mem.money = [];
+  mem.money.unshift({ id: Date.now(), source: src, curr, amount: amt, date: ymd() });
+  document.getElementById('mAmt').value = '';
+  document.getElementById('mSource').value = '';
+  saveData();
+  renderMoney();
+  renderHistoryDetails();
+  showToast('💰 Income logged!');
+}
+
+function deleteMoneyEntry(idx) {
+  mem.money.splice(idx, 1);
+  saveData();
+  renderMoney();
+  renderHistoryDetails();
 }
 
 // ── TOP 3 PRIORITIES ──
 function renderTop3() {
   const todayKey = ymd();
-  const list = mem.top3[todayKey] || ['', '', ''];
-  document.getElementById('top3_1').value = list[0] || '';
-  document.getElementById('top3_2').value = list[1] || '';
-  document.getElementById('top3_3').value = list[2] || '';
+  const t3 = (mem.top3 && mem.top3[todayKey]) || ['', '', ''];
+  document.getElementById('top3_0').value = t3[0] || '';
+  document.getElementById('top3_1').value = t3[1] || '';
+  document.getElementById('top3_2').value = t3[2] || '';
 }
 
 function saveTop3() {
   const todayKey = ymd();
+  if (!mem.top3) mem.top3 = {};
   mem.top3[todayKey] = [
+    document.getElementById('top3_0').value.trim(),
     document.getElementById('top3_1').value.trim(),
-    document.getElementById('top3_2').value.trim(),
-    document.getElementById('top3_3').value.trim(),
+    document.getElementById('top3_2').value.trim()
   ];
   saveData();
-  Sound.click();
+  showToast('Top 3 locked ✓');
 }
 
-// ── KEYSTONE HABITS & STREAK (DYNAMIC) ──
+// ── KEYSTONE HABITS ──
 function renderHabits() {
-  const todayKey = ymd();
-  const todayHabits = mem.habits[todayKey] || {};
+  const container = document.getElementById('habitsGrid');
   const habits = getHabits();
-  const container = document.getElementById('habitsListContainer');
+  const todayKey = ymd();
+  if (!mem.habits) mem.habits = {};
+  const dayHabits = mem.habits[todayKey] || {};
 
   let html = '';
   habits.forEach(h => {
-    const isDone = !!todayHabits[h.id];
+    const isDone = !!dayHabits[h.id];
     html += `
-      <div class="habit-card" onclick="toggleHabit('${h.id}')">
-        <div class="habit-left">
-          <span class="habit-icon">${h.icon || '⚡'}</span>
-          <span class="habit-name">${h.name}</span>
-        </div>
-        <input type="checkbox" ${isDone ? 'checked' : ''} style="pointer-events:none">
+      <div class="habit-tile ${isDone ? 'is-done' : ''}" onclick="toggleHabit('${h.id}')">
+        <span class="habit-icon">${h.icon}</span>
+        <span class="habit-name">${h.name}</span>
       </div>
     `;
   });
   container.innerHTML = html;
-
-  calculateStreak();
 }
 
-function toggleHabit(k) {
+function toggleHabit(id) {
   const todayKey = ymd();
+  if (!mem.habits) mem.habits = {};
   if (!mem.habits[todayKey]) mem.habits[todayKey] = {};
-  const current = !!mem.habits[todayKey][k];
-  mem.habits[todayKey][k] = current ? 0 : 1;
-
-  if (!current) {
-    Sound.chime();
-    Confetti.burst();
-  } else {
-    Sound.click();
-  }
-
+  const current = !!mem.habits[todayKey][id];
+  mem.habits[todayKey][id] = current ? 0 : 1;
+  if (!current) { Sound.chime(); Confetti.burst(); }
+  else Sound.click();
   saveData();
   renderHabits();
+  updateMathematicalPace();
   renderHistoryDetails();
 }
 
-function calculateStreak() {
-  let streak = 0;
-  let d = new Date();
-  const habits = getHabits();
-  const reqCount = Math.max(1, Math.floor(habits.length / 2));
-  
-  while (true) {
-    const k = ymd(d);
-    const dayHabits = mem.habits[k] || {};
-    const count = habits.filter(h => dayHabits[h.id]).length;
-    
-    if (count >= reqCount) {
-      streak++;
-      d.setDate(d.getDate() - 1);
-    } else {
-      if (k === ymd(new Date()) && streak === 0) {
-        d.setDate(d.getDate() - 1);
-        const yk = ymd(d);
-        const yHabits = mem.habits[yk] || {};
-        if (habits.filter(h => yHabits[h.id]).length >= reqCount) {
-          streak = 1;
-          d.setDate(d.getDate() - 1);
-          continue;
-        }
-      }
-      break;
-    }
-  }
-
-  document.getElementById('streakPill').textContent = `🔥 ${streak} Days`;
-}
-
 function openHabitConfigModal() {
-  const container = document.getElementById('habitEditList');
+  const list = document.getElementById('habitConfigList');
   const habits = getHabits();
-
-  container.innerHTML = habits.map((h, i) => `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;background:var(--bg);border-radius:8px">
-      <span>${h.icon} <b>${h.name}</b></span>
-      <button class="btn-copy" style="color:var(--danger)" onclick="deleteHabit(${i})">✕</button>
+  list.innerHTML = habits.map((h, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf-elevated);padding:8px 12px;border-radius:8px">
+      <span>${h.icon} ${h.name}</span>
+      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteHabit(${i})">🗑️</button>
     </div>
   `).join('');
-
   document.getElementById('habitConfigModal').style.display = 'flex';
-  Sound.click();
 }
-
-function closeHabitConfigModal() {
-  document.getElementById('habitConfigModal').style.display = 'none';
-}
+function closeHabitConfigModal() { document.getElementById('habitConfigModal').style.display = 'none'; }
 
 function addNewHabit() {
   const name = document.getElementById('newHabitName').value.trim();
   const icon = document.getElementById('newHabitIcon').value.trim() || '⚡';
   if (!name) return;
-
   const habits = JSON.parse(JSON.stringify(getHabits()));
-  const id = 'h_' + Date.now();
-  habits.push({ id, name, icon });
-
+  habits.push({ id: 'h_' + Date.now(), name, icon });
   mem.customHabits = habits;
   saveData();
-  fetch('/api/habits/config', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ habits })
-  }).catch(()=>{});
-
   document.getElementById('newHabitName').value = '';
   openHabitConfigModal();
   renderHabits();
@@ -1927,45 +2412,37 @@ function deleteHabit(idx) {
   habits.splice(idx, 1);
   mem.customHabits = habits;
   saveData();
-  fetch('/api/habits/config', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ habits })
-  }).catch(()=>{});
   openHabitConfigModal();
   renderHabits();
 }
 
-// ── WEEKLY TARGETS STEPPERS & CUSTOM TARGETS ──
+// ── WEEKLY TARGETS ──
 function renderTargets() {
   const grid = document.getElementById('targetsGrid');
   const targets = getTargets();
   let html = '';
-
   targets.forEach(t => {
     const count = mem.targets[t.id] || 0;
     const pct = Math.min(100, Math.round((count / t.goal) * 100));
-
     html += `
-      <div class="target-card">
-        <div class="target-top">
-          <div style="display:flex;align-items:center;gap:4px">
-            <span class="target-title">${t.title}</span>
-            <button class="btn-target-edit" onclick="openEditTargetModal('${t.id}')">✏️</button>
+      <div class="target-row">
+        <div class="target-info">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="target-name">${t.title}</span>
+            <span style="font-size:0.8rem;font-weight:800;color:var(--ink)">${count} / ${t.goal}</span>
           </div>
-          <span class="target-count">${count} <span style="font-size:0.8rem;color:var(--mut)">/ ${t.goal}</span></span>
-        </div>
-        <div class="target-bar">
-          <div class="target-bar-fill" style="width:${pct}%"></div>
+          <div class="target-progress-bar">
+            <div class="target-progress-fill" style="width:${pct}%;background:${pct>=100?'var(--ok)':'var(--acc)'}"></div>
+          </div>
         </div>
         <div class="target-steppers">
-          <button class="step-btn" onclick="stepTarget('${t.id}', -1)">-</button>
-          <button class="step-btn" onclick="stepTarget('${t.id}', 1)">+</button>
+          <button class="btn-step" onclick="stepTarget('${t.id}', -1)">-</button>
+          <button class="btn-step" onclick="stepTarget('${t.id}', 1)">+</button>
+          <button class="btn-step" onclick="openEditTargetModal('${t.id}')">✏️</button>
         </div>
       </div>
     `;
   });
-
   grid.innerHTML = html;
 }
 
@@ -1985,151 +2462,152 @@ function openAddTargetModal() {
   document.getElementById('targetGoalInput').value = '5';
   document.getElementById('btnDeleteTarget').style.display = 'none';
   document.getElementById('targetModal').style.display = 'flex';
-  Sound.click();
 }
 
 function openEditTargetModal(id) {
   const targets = getTargets();
   const t = targets.find(x => x.id === id);
   if (!t) return;
-
   document.getElementById('targetModalTitle').textContent = '✏️ Edit Weekly Target';
   document.getElementById('editTargetId').value = t.id;
   document.getElementById('targetNameInput').value = t.title;
   document.getElementById('targetGoalInput').value = t.goal;
   document.getElementById('btnDeleteTarget').style.display = 'inline-block';
   document.getElementById('targetModal').style.display = 'flex';
-  Sound.click();
 }
-
-function closeTargetModal() {
-  document.getElementById('targetModal').style.display = 'none';
-}
+function closeTargetModal() { document.getElementById('targetModal').style.display = 'none'; }
 
 function saveTargetForm() {
   const id = document.getElementById('editTargetId').value || ('t_' + Date.now());
   const title = document.getElementById('targetNameInput').value.trim();
   const goal = parseInt(document.getElementById('targetGoalInput').value, 10);
-
-  if (!title || !goal || goal <= 0) { alert('Please enter target title and valid goal number'); return; }
+  if (!title || !goal) return;
 
   const targets = JSON.parse(JSON.stringify(getTargets()));
   const idx = targets.findIndex(x => x.id === id);
-
   if (idx >= 0) {
-    targets[idx].title = title;
-    targets[idx].goal = goal;
+    targets[idx].title = title; targets[idx].goal = goal;
   } else {
     targets.push({ id, title, goal });
   }
-
   mem.customTargets = targets;
   saveData();
-  fetch('/api/targets/config', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ targets })
-  }).catch(()=>{});
-
-  Sound.chime();
   closeTargetModal();
   renderTargets();
 }
 
 function deleteActiveTarget() {
   const id = document.getElementById('editTargetId').value;
-  if (!id) return;
-  if (!confirm('Delete this target?')) return;
-
-  let targets = JSON.parse(JSON.stringify(getTargets()));
-  targets = targets.filter(x => x.id !== id);
-
-  mem.customTargets = targets;
+  mem.customTargets = getTargets().filter(x => x.id !== id);
   saveData();
-  fetch('/api/targets/config', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ targets })
-  }).catch(()=>{});
-
-  Sound.click();
   closeTargetModal();
   renderTargets();
 }
 
-// ── REVENUE & MONEY TRACKER ──
-function renderMoney() {
-  const list = document.getElementById('moneyList');
-  const items = mem.money || [];
-  const todayKey = ymd();
+// ── TIMEBLOCK DYNAMIC CRUD ──
+function openAddBlockModal() {
+  document.getElementById('blockModalTitle').textContent = '➕ Add New Timeblock';
+  document.getElementById('editBlockId').value = '';
+  document.getElementById('editBlockTitle').value = '';
+  document.getElementById('editBlockStart').value = '10:00';
+  document.getElementById('editBlockEnd').value = '11:00';
+  document.getElementById('editBlockCat').value = 'content';
+  document.getElementById('editBlockDesc').value = '';
+  document.getElementById('btnDeleteBlock').style.display = 'none';
 
-  let todayUgx = 0;
-  let weekUgx = 0;
-  let totalUgx = 0;
-
-  let html = '';
-  items.slice(0, 15).forEach((item, idx) => {
-    const ugxVal = item.curr === 'USD' ? item.amount * 3750 : item.amount;
-    totalUgx += ugxVal;
-    if (item.date === todayKey) todayUgx += ugxVal;
-    weekUgx += ugxVal;
-
-    html += `
-      <li class="money-item">
-        <div>
-          <b>${item.source}</b>
-          <span style="font-size:0.75rem;color:var(--mut);margin-left:6px">${item.date}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-weight:700;color:var(--ok)">${item.curr} ${Number(item.amount).toLocaleString()}</span>
-          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-weight:700" onclick="deleteMoneyEntry(${idx})">×</button>
-        </div>
-      </li>
-    `;
-  });
-
-  list.innerHTML = html || '<div style="font-size:0.82rem;color:var(--mut);text-align:center;padding:12px">No transactions recorded yet.</div>';
-
-  document.getElementById('mToday').textContent = `UGX ${todayUgx.toLocaleString()}`;
-  document.getElementById('mWeek').textContent = `UGX ${weekUgx.toLocaleString()}`;
-  document.getElementById('mTotal').textContent = `UGX ${totalUgx.toLocaleString()}`;
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = (d === activeDay);
+  }
+  document.getElementById('blockEditorModal').style.display = 'flex';
 }
 
-function addMoneyEntry() {
-  const src = document.getElementById('mSource').value;
-  const curr = document.getElementById('mCurr').value;
-  const amt = parseFloat(document.getElementById('mAmt').value);
+function openEditBlockModal(blockId) {
+  const scheds = getSchedules();
+  let found = null;
+  let inDays = [];
 
-  if (!amt || isNaN(amt) || amt <= 0) return;
+  for (let d = 0; d < 7; d++) {
+    const arr = scheds[d] || [];
+    const b = arr.find(x => x.id === blockId);
+    if (b) { found = b; inDays.push(d); }
+  }
+  if (!found) return;
 
-  Sound.chime();
-  Confetti.burst();
+  document.getElementById('blockModalTitle').textContent = '✏️ Edit Timeblock';
+  document.getElementById('editBlockId').value = found.id;
+  document.getElementById('editBlockTitle').value = found.title;
+  document.getElementById('editBlockStart').value = found.s;
+  document.getElementById('editBlockEnd').value = found.e;
+  document.getElementById('editBlockCat').value = found.cat;
+  document.getElementById('editBlockDesc').value = found.desc || '';
+  document.getElementById('btnDeleteBlock').style.display = 'inline-block';
 
-  mem.money.unshift({
-    id: Date.now(),
-    source: src,
-    curr: curr,
-    amount: amt,
-    date: ymd()
-  });
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = inDays.includes(d);
+  }
+  document.getElementById('blockEditorModal').style.display = 'flex';
+}
 
-  document.getElementById('mAmt').value = '';
+function closeBlockModal() { document.getElementById('blockEditorModal').style.display = 'none'; }
+
+function saveBlockForm() {
+  const id = document.getElementById('editBlockId').value || ('block_' + Date.now());
+  const title = document.getElementById('editBlockTitle').value.trim();
+  const s = document.getElementById('editBlockStart').value;
+  const e = document.getElementById('editBlockEnd').value;
+  const cat = document.getElementById('editBlockCat').value;
+  const desc = document.getElementById('editBlockDesc').value.trim();
+  if (!title) { alert('Please enter a title'); return; }
+
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+  for (let d = 0; d < 7; d++) {
+    const chk = document.getElementById('chkDay' + d);
+    if (chk && chk.checked) {
+      if (!scheds[d]) scheds[d] = [];
+      scheds[d].push({ id, s, e, title, cat, desc });
+      scheds[d].sort((a,b) => a.s.localeCompare(b.s));
+    }
+  }
+
+  mem.customSchedules = scheds;
   saveData();
-  renderMoney();
-  renderHistoryDetails();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Timeblock saved ✓');
 }
 
-function deleteMoneyEntry(idx) {
-  Sound.click();
-  mem.money.splice(idx, 1);
+function deleteActiveBlock() {
+  const id = document.getElementById('editBlockId').value;
+  if (!confirm('Delete this timeblock?')) return;
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+  mem.customSchedules = scheds;
   saveData();
-  renderMoney();
-  renderHistoryDetails();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Block deleted');
 }
 
-// ── ⚡ QUICK BEAM (PC ↔ PHONE INSTANT CLIPBOARD SYNC) ──
-let lastBeamId = null;
+function resetScheduleDefaults() {
+  if (!confirm('Reset schedule to recommended defaults?')) return;
+  mem.customSchedules = null;
+  saveData();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Schedule reset to defaults');
+}
 
+// ── ⚡ QUICK BEAM (CLIPBOARD SYNC) ──
 function initBeam() {
   fetchBeams();
   setInterval(fetchBeams, 4000);
@@ -2142,250 +2620,95 @@ function toggleBeamBox() {
 }
 
 function fetchBeams() {
-  fetch('/api/beam')
-    .then(r => r.json())
-    .then(data => {
-      if (!data || !data.beams) return;
-      renderBeams(data.beams);
-
-      if (data.latest && data.latest.id !== lastBeamId) {
-        if (lastBeamId !== null) {
-          Sound.chime();
-          showBeamNotification(data.latest.text);
-        }
-        lastBeamId = data.latest.id;
-      }
-    })
-    .catch(() => {});
-}
-
-function renderBeams(items) {
-  const list = document.getElementById('beamList');
-  if (!items || items.length === 0) {
-    list.innerHTML = '<div style="font-size:0.8rem;color:var(--mut);text-align:center;padding:8px">No shared items. Type above to beam text to your other device.</div>';
-    return;
-  }
-
-  list.innerHTML = items.slice(0, 8).map(b => `
-    <div class="beam-item">
-      <div class="beam-text">${escapeHtml(b.text)}</div>
-      <div class="beam-actions">
-        <button class="btn-copy" onclick="copyBeam('${encodeURIComponent(b.text)}')">Copy</button>
-        <button class="btn-copy" style="color:var(--danger)" onclick="deleteBeam('${b.id}')">✕</button>
+  fetch('/api/beam').then(r => r.json()).then(d => {
+    if (!d || !d.beams) return;
+    const list = document.getElementById('beamList');
+    list.innerHTML = d.beams.slice(0, 10).map(b => `
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:8px 12px;border-radius:8px;border:1px solid var(--line)">
+        <div style="font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px">${escapeHtml(b.text)}</div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="icon-btn" style="height:26px;padding:0 8px;font-size:0.75rem" onclick="copyBeam('${escapeHtml(b.text)}')">📋</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteBeam('${b.id}')">✕</button>
+        </div>
       </div>
-    </div>
-  `).join('');
+    `).join('');
+  }).catch(() => {});
 }
 
 function sendBeam() {
-  const inp = document.getElementById('beamInput');
-  const txt = inp.value.trim();
-  if (!txt) return;
-
-  Sound.click();
-  document.getElementById('beamStatus').textContent = 'Sending...';
-
+  const input = document.getElementById('beamInput');
+  const text = input.value.trim();
+  if (!text) return;
   fetch('/api/beam', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: txt, sender: navigator.userAgent.includes('Mobile') ? 'phone' : 'pc' })
-  })
-    .then(r => r.json())
-    .then(() => {
-      inp.value = '';
-      document.getElementById('beamStatus').textContent = 'Beamed! ⚡';
-      fetchBeams();
-      setTimeout(() => { document.getElementById('beamStatus').textContent = 'Auto-syncing'; }, 2000);
-    })
-    .catch(() => {
-      document.getElementById('beamStatus').textContent = 'Sync error';
-    });
+    body: JSON.stringify({ text, sender: 'web' })
+  }).then(() => {
+    input.value = '';
+    Sound.chime();
+    fetchBeams();
+    showToast('⚡ Beamed to all devices!');
+  });
 }
 
-function copyBeam(encoded) {
-  const txt = decodeURIComponent(encoded);
-  navigator.clipboard.writeText(txt).then(() => {
-    Sound.click();
-    alert('Copied to clipboard!');
-  }).catch(() => {
-    prompt('Copy text:', txt);
-  });
+function copyBeam(text) {
+  navigator.clipboard.writeText(text);
+  Sound.click();
+  showToast('Copied to clipboard ✓');
 }
 
 function deleteBeam(id) {
   fetch('/api/beam/' + id, { method: 'DELETE' }).then(() => fetchBeams());
 }
 
-function showBeamNotification() {
-  const status = document.getElementById('beamStatus');
-  status.textContent = '⚡ New Incoming Beam!';
-  status.style.color = 'var(--ok)';
-  setTimeout(() => {
-    status.textContent = 'Auto-syncing';
-    status.style.color = 'var(--acc)';
-  }, 4000);
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-//  6. HISTORICAL PERFORMANCE & DAILY SCORECARD ENGINE
-// ══════════════════════════════════════════════════════════════════════════
-function initHistoryView() {
-  document.getElementById('historyDatePicker').value = historyDate;
-  
-  // Auto-save journal on input debounce
-  let jTimeout = null;
-  document.getElementById('journalText').addEventListener('input', function() {
-    clearTimeout(jTimeout);
-    document.getElementById('journalSaveStatus').textContent = 'Saving...';
-    jTimeout = setTimeout(() => {
-      saveJournalEntry();
-    }, 600);
-  });
-}
+// ── SETTINGS & PIN MODAL ──
+function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; }
+function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
 
-function selectHistoryDate(dStr) {
-  historyDate = dStr || ymd();
-  document.getElementById('historyDatePicker').value = historyDate;
-  renderHistoryDetails();
-}
+function saveCustomPin() {
+  const cur = document.getElementById('currentPinInput').value;
+  const n1 = document.getElementById('newPinInput').value;
+  const n2 = document.getElementById('confirmPinInput').value;
+  const st = document.getElementById('pinChangeStatus');
 
-function stepHistoryDate(delta) {
-  const parts = historyDate.split('-').map(Number);
-  const d = new Date(parts[0], parts[1]-1, parts[2] + delta);
-  selectHistoryDate(ymd(d));
-}
-
-function renderHistoryDetails() {
-  if (currentView !== 'history') return;
-
-  const d = new Date(historyDate + 'T00:00:00');
-  const dow = d.getDay();
-  const scheds = getSchedules();
-  const blocks = scheds[dow] || scheds[1] || [];
-  const habits = getHabits();
-
-  document.getElementById('histDateTitle').textContent = `${DAY_NAMES[dow]}, ${d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'})}`;
-
-  // 1. Calculate Block Execution Rate
-  let doneBlocks = 0;
-  blocks.forEach(b => {
-    if (mem.tasks[`${historyDate}:${b.id}`]) doneBlocks++;
-  });
-  const blockPct = blocks.length ? Math.round((doneBlocks / blocks.length) * 100) : 0;
-  document.getElementById('histBlockRate').textContent = `${blockPct}%`;
-  document.getElementById('histBlockSub').textContent = `${doneBlocks}/${blocks.length} blocks done`;
-
-  // 2. Habits Rate
-  const dayHabits = (mem.habits && mem.habits[historyDate]) || {};
-  let doneHabits = 0;
-  habits.forEach(h => {
-    if (dayHabits[h.id]) doneHabits++;
-  });
-  const habitPct = habits.length ? Math.round((doneHabits / habits.length) * 100) : 0;
-  document.getElementById('histHabitsRate').textContent = `${habitPct}%`;
-  document.getElementById('histHabitsSub').textContent = `${doneHabits}/${habits.length} habits done`;
-
-  // 3. Top 3 Achieved
-  const t3 = (mem.top3 && mem.top3[historyDate]) || [];
-  const validTop3 = t3.filter(x => x && x.trim()).length;
-  document.getElementById('histTop3Done').textContent = `${validTop3} / 3`;
-
-  // 4. Revenue on this date
-  let dayRev = 0;
-  (mem.money || []).forEach(m => {
-    if (m.date === historyDate) {
-      dayRev += m.curr === 'USD' ? m.amount * 3750 : m.amount;
-    }
-  });
-  document.getElementById('histRevenue').textContent = `UGX ${dayRev.toLocaleString()}`;
-
-  // 5. Performance Badge Tier
-  const combinedScore = Math.round((blockPct * 0.7) + (habitPct * 0.3));
-  const badge = document.getElementById('histScoreBadge');
-  if (combinedScore >= 80) {
-    badge.className = 'score-badge score-elite';
-    badge.textContent = `🔥 Elite Execution (${combinedScore}%)`;
-  } else if (combinedScore >= 60) {
-    badge.className = 'score-badge score-solid';
-    badge.textContent = `🟢 Solid Performance (${combinedScore}%)`;
-  } else if (combinedScore >= 35) {
-    badge.className = 'score-badge score-mod';
-    badge.textContent = `⚠️ Moderate Focus (${combinedScore}%)`;
-  } else {
-    badge.className = 'score-badge score-low';
-    badge.textContent = `🛌 Recovery / Low Output (${combinedScore}%)`;
+  if (!/^\d{6}$/.test(n1)) {
+    st.textContent = '❌ New PIN must be exactly 6 digits.';
+    st.style.color = 'var(--danger)';
+    return;
+  }
+  if (n1 !== n2) {
+    st.textContent = '❌ New PIN and confirmation do not match.';
+    st.style.color = 'var(--danger)';
+    return;
   }
 
-  // 6. Journal text
-  const jText = (mem.journals && mem.journals[historyDate] && mem.journals[historyDate].text) || (typeof mem.journals[historyDate] === 'string' ? mem.journals[historyDate] : '');
-  document.getElementById('journalText').value = jText || '';
-  document.getElementById('journalSaveStatus').textContent = 'Saved';
-
-  // 7. Render Weekly Trend Bars
-  renderWeeklyTrendBars();
-}
-
-function saveJournalEntry() {
-  const text = document.getElementById('journalText').value;
-  if (!mem.journals) mem.journals = {};
-  mem.journals[historyDate] = { text, updated_at: Date.now() };
-  saveData();
-
-  fetch('/api/journal', {
+  fetch('/api/auth/change-pin', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ date: historyDate, text: text })
+    body: JSON.stringify({ currentPin: cur, newPin: n1 })
   })
-    .then(() => {
-      document.getElementById('journalSaveStatus').textContent = 'Saved ✓';
+    .then(r => r.json().then(data => ({ status: r.status, data })))
+    .then(({ status, data }) => {
+      if (status === 200 && data.ok) {
+        localStorage.setItem('commander_custom_pin', n1);
+        st.textContent = '✅ PIN updated permanently on VPS! It will never reset.';
+        st.style.color = 'var(--ok)';
+        Sound.chime();
+        Confetti.burst();
+        setTimeout(closeSettingsModal, 2000);
+      } else {
+        st.textContent = '❌ ' + (data.error || 'Failed to update PIN.');
+        st.style.color = 'var(--danger)';
+      }
     })
     .catch(() => {
-      document.getElementById('journalSaveStatus').textContent = 'Saved locally';
+      st.textContent = '❌ Network error connecting to VPS.';
+      st.style.color = 'var(--danger)';
     });
-}
-
-function renderWeeklyTrendBars() {
-  const container = document.getElementById('weeklyTrendBars');
-  const now = new Date();
-  const dow = (now.getDay() + 6) % 7; // Mon = 0
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
-  const scheds = getSchedules();
-
-  let html = '';
-  for (let i = 0; i < 7; i++) {
-    const curD = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
-    const key = ymd(curD);
-    const curDow = curD.getDay();
-    const blocks = scheds[curDow] || scheds[1] || [];
-
-    let done = 0;
-    blocks.forEach(b => {
-      if (mem.tasks[`${key}:${b.id}`]) done++;
-    });
-    const pct = blocks.length ? Math.min(100, Math.round((done / blocks.length) * 100)) : 0;
-    const isSelected = key === historyDate;
-
-    html += `
-      <div class="t-col" onclick="selectHistoryDate('${key}')" style="cursor:pointer">
-        <div class="t-bar-bg" style="${isSelected ? 'border:1px solid var(--acc)' : ''}">
-          <div class="t-bar-fill" style="height:${pct}%;background:${pct>=75?'var(--ok)':pct>=40?'var(--acc)':'var(--danger)'}"></div>
-        </div>
-        <span class="t-lbl" style="${isSelected?'color:var(--acc);font-weight:800':''}">${DAY_NAMES[curDow]}</span>
-      </div>
-    `;
-  }
-  container.innerHTML = html;
-}
-
-// ── SETTINGS MODAL & EXPORT ──
-function openSettingsModal() {
-  document.getElementById('settingsModal').style.display = 'flex';
-  document.getElementById('pinChangeStatus').textContent = '';
-  Sound.click();
-}
-
-function closeSettingsModal() {
-  document.getElementById('settingsModal').style.display = 'none';
 }
 
 function exportDataJson() {
@@ -2397,7 +2720,6 @@ function exportDataJson() {
   Sound.chime();
 }
 
-// ── UTILITIES ──
 function toggleTheme() {
   Sound.click();
   const cur = document.documentElement.getAttribute('data-theme');
@@ -2405,20 +2727,9 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   localStorage.setItem('cmd_theme', next);
 }
-
 const savedTheme = localStorage.getItem('cmd_theme');
 if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
 
-function scrollToElement(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
-
-function escapeHtml(str) {
-  return str.replace(/[&<>'"]/g, tag => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-  }[tag] || tag));
-}
 </script>
 </body>
 </html>
