@@ -1758,7 +1758,7 @@ function renderTimeline() {
             <div class="t-meta-row">
               <span class="t-cat-tag" style="background:${c.bg};color:${c.fg}">${b.cat}</span>
               ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
-              ${isDone ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">✓ DONE</span>' : ''}
+              ${isDone ? (isFutureDay ? '<span style="font-size:0.72rem;font-weight:800;background:rgba(16,185,129,0.2);color:var(--ok);padding:2px 8px;border-radius:4px;border:1px solid var(--ok)">🛡️ TIME BANKED</span>' : '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">✓ DONE</span>') : ''}
             </div>
             <h3 class="t-task-title">${b.title}</h3>
             <p class="t-task-desc">${b.desc || ''}</p>
@@ -1785,7 +1785,11 @@ function toggleTask(blockId, dateKey, evt) {
     mem.tasks[taskKey] = 1;
     Sound.chime();
     Confetti.burst(evt ? evt.clientX : undefined, evt ? evt.clientY : undefined);
-    showToast('✓ Task marked complete!');
+    if (dateKey > ymd()) {
+      showToast('🛡️ Banked in advance! Sleep-in time unlocked for tomorrow!');
+    } else {
+      showToast('✓ Task marked complete!');
+    }
   } else {
     delete mem.tasks[taskKey];
     Sound.click();
