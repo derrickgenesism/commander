@@ -1,7 +1,7 @@
 /* Commander — Service Worker
    Provides offline support and push notification display.
 */
-const CACHE = 'commander-v1';
+const CACHE = 'commander-v2';
 const PRECACHE = [
   '/',
   '/index.html',

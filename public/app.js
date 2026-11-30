@@ -428,12 +428,34 @@
   }
 
   function onPinKey(k) {
-    if (k === 'clear') { pinBuffer = ''; updateDots(0, false); return; }
-    if (k === 'del') { if (pinBuffer.length) pinBuffer = pinBuffer.slice(0, -1); updateDots(pinBuffer.length, false); return; }
+    if (k === 'clear') {
+      pinBuffer = '';
+      updateDots(0, false);
+      const h = document.getElementById('hiddenPin'); if (h) h.value = '';
+      return;
+    }
+    if (k === 'del') {
+      if (pinBuffer.length) pinBuffer = pinBuffer.slice(0, -1);
+      updateDots(pinBuffer.length, false);
+      const h = document.getElementById('hiddenPin'); if (h) h.value = pinBuffer;
+      return;
+    }
     if (pinBuffer.length >= 6) return;
     pinBuffer += k;
     updateDots(pinBuffer.length, false);
+    const h = document.getElementById('hiddenPin'); if (h) h.value = pinBuffer;
     if (pinBuffer.length === 6) setTimeout(submitPin, 120);
+  }
+  window.onPinKey = onPinKey;
+
+  const hPin = document.getElementById('hiddenPin');
+  if (hPin) {
+    hPin.addEventListener('input', () => {
+      const val = hPin.value.replace(/\D/g, '');
+      pinBuffer = val.slice(0, 6);
+      updateDots(pinBuffer.length, false);
+      if (pinBuffer.length === 6) setTimeout(submitPin, 120);
+    });
   }
 
   // Physical keyboard PIN entry
