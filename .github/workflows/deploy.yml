@@ -10,6 +10,8 @@ jobs:
   deploy:
     name: 🚀 Deploy to VPS (cmd.flixon.net)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
@@ -33,8 +35,8 @@ jobs:
             cd /var/www/commander
 
             echo "🔄 Pulling latest code from GitHub..."
-            git fetch origin main
-            git reset --hard origin/main
+            git fetch https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/derrickgenesism/commander.git main
+            git reset --hard FETCH_HEAD
 
             echo "📦 Updating dependencies..."
             npm install --production
