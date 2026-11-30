@@ -2031,7 +2031,6 @@ html, body {
   </div>
 </div>
 
-<!-- MODAL: QUICK LOG IDEA TO VAULT -->
 <!-- MODAL: 📓 LOG IDEA TO VAULT -->
 <div class="modal-overlay" id="vaultModal">
   <div class="modal-box">
@@ -2096,6 +2095,1000 @@ html, body {
     </div>
   </div>
 </div>
+
+<!-- MODAL: TIMEBLOCK EDITOR -->
+<div class="modal-overlay" id="blockEditorModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="blockModalTitle">Edit Timeblock</h3>
+      <button class="btn-close-modal" onclick="closeBlockModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="editBlockId">
+    
+    <div class="form-group">
+      <label class="form-label">Task Title</label>
+      <input type="text" id="editBlockTitle" class="form-input" placeholder="e.g. YouTube: Script & Film">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Start Time (24h)</label>
+        <input type="time" id="editBlockStart" class="form-input" value="06:30">
+      </div>
+      <div class="form-group">
+        <label class="form-label">End Time (24h)</label>
+        <input type="time" id="editBlockEnd" class="form-input" value="09:30">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select id="editBlockCat" class="form-select">
+        <option value="content">Content Creation (Violet)</option>
+        <option value="ops">Platform Operations (Amber)</option>
+        <option value="health">Health & Movement (Emerald)</option>
+        <option value="admin">Admin & Planning (Cobalt)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description / Guidelines</label>
+      <textarea id="editBlockDesc" class="form-input" rows="3" placeholder="Actionable checklist or guidelines..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Apply to Day(s)</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay1" checked> Mon</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay2" checked> Tue</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay3" checked> Wed</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay4" checked> Thu</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay5" checked> Fri</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay6"> Sat</label>
+        <label style="font-size:0.8rem"><input type="checkbox" id="chkDay0"> Sun</label>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteBlock" style="color:var(--danger);border-color:var(--danger)" onclick="deleteActiveBlock()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveBlockForm()">Save Block ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: STRATEGIC GOAL CREATOR / EDITOR -->
+<div class="modal-overlay" id="goalModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="goalModalTitle">Add Strategic Goal</h3>
+      <button class="btn-close-modal" onclick="closeGoalModal()">✕</button>
+    </div>
+
+    <input type="hidden" id="editGoalId">
+    
+    <div class="form-group">
+      <label class="form-label">Goal Title</label>
+      <input type="text" id="goalTitleInput" class="form-input" placeholder="e.g. Flixon Active Subscribers">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select id="goalCatSelect" class="form-select">
+        <option value="business">Business & Platform (Flixon)</option>
+        <option value="creator">Creator & Content (YouTube)</option>
+        <option value="finance">Financial & Wealth (UGX / USD)</option>
+        <option value="health">Health & Physical Conditioning</option>
+      </select>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Current Progress</label>
+        <input type="number" id="goalCurrentInput" class="form-input" value="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Milestone</label>
+        <input type="number" id="goalTargetInput" class="form-input" value="1000">
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Unit of Measure</label>
+        <input type="text" id="goalUnitInput" class="form-input" placeholder="e.g. Subs, Movies, UGX, Days">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Deadline</label>
+        <input type="date" id="goalDeadlineInput" class="form-input">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteGoal" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveGoal()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveGoalForm()">Save Ambition ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: WEEKLY TARGET CREATOR / EDITOR -->
+<div class="modal-overlay" id="targetModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="targetModalTitle">Add Weekly Target</h3>
+      <button class="btn-close-modal" onclick="closeTargetModal()">✕</button>
+    </div>
+    <input type="hidden" id="editTargetId">
+    <div class="form-group">
+      <label class="form-label">Target Name</label>
+      <input type="text" id="targetNameInput" class="form-input" placeholder="e.g. Rest TV Clips">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Weekly Goal Count</label>
+      <input type="number" id="targetGoalInput" class="form-input" value="10">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button class="icon-btn" id="btnDeleteTarget" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveTarget()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveTargetForm()">Save Target ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HABIT CONFIG -->
+<div class="modal-overlay" id="habitConfigModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">⚙️ Keystone Habits</h3>
+      <button class="btn-close-modal" onclick="closeHabitConfigModal()">✕</button>
+    </div>
+    <div id="habitConfigList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="newHabitIcon" class="form-input" style="width:50px;text-align:center" placeholder="⚡">
+      <input type="text" id="newHabitName" class="form-input" style="flex:1" placeholder="New habit name...">
+      <button class="btn-save-modal" onclick="addNewHabit()">+ Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SETTINGS & SECURITY -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">⚙️ Executive Settings & Security</h3>
+      <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
+    </div>
+
+    <!-- Permanent PIN Change -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">🔐 Permanent Custom PIN</h4>
+      <p style="margin:0 0 12px;font-size:0.78rem;color:var(--mut)">
+        Stored permanently in your encrypted VPS database. It will <b>never</b> reset on updates or git pushes.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Current 6-Digit PIN (Default is 123456)</label>
+        <input type="password" id="currentPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Current PIN">
+      </div>
+      <div class="form-group">
+        <label class="form-label">New 6-Digit PIN</label>
+        <input type="password" id="newPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="6-digit new PIN">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm New PIN</label>
+        <input type="password" id="confirmPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Re-type new PIN">
+      </div>
+      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN 🔐</button>
+      <div id="pinChangeStatus" style="font-size:0.8rem;text-align:center;margin-top:8px"></div>
+    </div>
+
+    <!-- Windows Desktop App & Auto-Start -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">💻 Windows Desktop App & Auto-Start</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">
+        Install on this PC or any other laptop. Launches automatically upon boot and requests your PIN immediately.
+      </p>
+      <a href="/Install-Commander-Windows.bat" download="Install-Commander-Windows.bat" class="icon-btn" style="display:block;text-align:center;text-decoration:none;padding:10px;font-weight:700">
+        📥 Download 1-Click Windows Installer (.bat)
+      </a>
+    </div>
+
+    <!-- Data Backup & Export -->
+    <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px">
+      <h4 style="margin:0 0 6px;font-size:0.95rem">📁 Data Backup</h4>
+      <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Export your complete data store (tasks, revenue, targets, health, journals) as JSON.</p>
+      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">📥 Export Data JSON</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT APPLICATION ENGINE                                         -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<script>
+// ── AUDIO CHIME ENGINE (WEB AUDIO API) ──
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+const Sound = {
+  click() {
+    try {
+      const a = getAudio(); if (!a) return;
+      const osc = a.createOscillator(); const g = a.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(600, a.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(300, a.currentTime + 0.04);
+      g.gain.setValueAtTime(0.08, a.currentTime); g.gain.linearRampToValueAtTime(0.001, a.currentTime + 0.04);
+      osc.connect(g); g.connect(a.destination); osc.start(); osc.stop(a.currentTime + 0.04);
+    } catch(e) {}
+  },
+  chime() {
+    try {
+      const a = getAudio(); if (!a) return;
+      const t = a.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = a.createOscillator(); const g = a.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, t + i * 0.06);
+        g.gain.setValueAtTime(0.12, t + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.06 + 0.35);
+        osc.connect(g); g.connect(a.destination);
+        osc.start(t + i * 0.06); osc.stop(t + i * 0.06 + 0.35);
+      });
+    } catch(e) {}
+  }
+};
+
+// ── CONFETTI BURST ENGINE ──
+const Confetti = {
+  canvas: document.getElementById('confettiCanvas'),
+  particles: [],
+  animId: null,
+  burst(x, y) {
+    this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight;
+    const ctx = this.canvas.getContext('2d');
+    const cx = x || window.innerWidth / 2;
+    const cy = y || window.innerHeight / 3;
+    const colors = ['#6366f1', '#10b981', '#fbbf24', '#f43f5e', '#38bdf8', '#c084fc'];
+    for (let i = 0; i < 45; i++) {
+      this.particles.push({
+        x: cx, y: cy,
+        vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12 - 4,
+        size: Math.random() * 6 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1, rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 10
+      });
+    }
+    if (!this.animId) this.loop(ctx);
+  },
+  loop(ctx) {
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.particles = this.particles.filter(p => p.alpha > 0.02);
+    this.particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot; p.alpha *= 0.96;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    });
+    if (this.particles.length > 0) {
+      this.animId = requestAnimationFrame(() => this.loop(ctx));
+    } else {
+      this.animId = null;
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+  }
+};
+
+// ── TOAST MESSAGES ──
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  document.getElementById('toastMsg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+// ── PIN AUTHENTICATION ──
+let pinBuffer = '';
+function pressPin(k) {
+  Sound.click();
+  if (k === 'clear') { pinBuffer = ''; updateDots(); return; }
+  if (k === 'del') { if (pinBuffer.length) pinBuffer = pinBuffer.slice(0, -1); updateDots(); return; }
+  if (pinBuffer.length >= 6) return;
+  pinBuffer += k; updateDots();
+  if (pinBuffer.length === 6) setTimeout(verifyPinWithServer, 100);
+}
+function updateDots() {
+  for (let i = 0; i < 6; i++) {
+    const d = document.getElementById('dot' + i);
+    if (d) d.className = 'pin-dot' + (i < pinBuffer.length ? ' filled' : '');
+  }
+}
+function verifyPinWithServer() {
+  const entered = pinBuffer;
+  fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pin: entered })
+  })
+    .then(r => r.json().then(data => ({ status: r.status, data })))
+    .then(({ status, data }) => {
+      if (status === 200 && data.ok) {
+        unlockDeckSuccess();
+      } else {
+        unlockDeckFailure(data.error || 'Incorrect PIN.');
+      }
+    })
+    .catch(() => {
+      const localPin = localStorage.getItem('commander_custom_pin') || '123456';
+      if (entered === localPin) unlockDeckSuccess();
+      else unlockDeckFailure('Incorrect PIN.');
+    });
+}
+function unlockDeckSuccess() {
+  Sound.chime();
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('mainApp').style.visibility = 'visible';
+  sessionStorage.setItem('commander_unlocked', '1');
+  pinBuffer = ''; updateDots();
+  initApp();
+}
+function unlockDeckFailure(msg) {
+  document.getElementById('pinError').textContent = msg || 'Incorrect PIN';
+  pinBuffer = ''; updateDots();
+  setTimeout(() => { document.getElementById('pinError').textContent = ''; }, 2500);
+}
+
+if (sessionStorage.getItem('commander_unlocked') === '1') {
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('mainApp').style.visibility = 'visible';
+  setTimeout(initApp, 50);
+}
+
+// ── DEFAULT BLUEPRINTS ──
+const DEFAULT_SCHEDULES = {
+  1: [
+    { id:'m_ignite', s:'05:30', e:'06:30', title:'Morning Ignition: Workout & Hydration', cat:'health', desc:'Full movement, 500ml water, mental priming for the day' },
+    { id:'m_flixon1', s:'06:30', e:'09:30', title:'Flixon Sprint: Ingestion & Metadata', cat:'content', desc:'Download, inspect, encode and queue 4-6 high quality movies' },
+    { id:'m_break1', s:'09:30', e:'10:00', title:'Healthy Breakfast & Rest Recharge', cat:'health', desc:'Protein breakfast, step away from screens, eye rest' },
+    { id:'m_flixon2', s:'10:00', e:'12:30', title:'Flixon Sprint 2: Subtitles & Publishing', cat:'ops', desc:'Audit subtitles, sync artwork, publish live to Flixon catalog' },
+    { id:'m_lunch', s:'12:30', e:'14:00', title:'Lunch, Rest & Mental Reset', cat:'health', desc:'Complete disconnect, nourish body, walk outside' },
+    { id:'m_youtube', s:'14:00', e:'17:00', title:'YouTube Production: Script, Film & Edit', cat:'content', desc:'High retention video scripting, recording and final cut export' },
+    { id:'m_resttv', s:'17:00', e:'19:00', title:'Rest TV & Short-Form Clip Factory', cat:'content', desc:'Slice 10 vertical clips for TikTok, Shorts and Rest TV channel' },
+    { id:'m_dinner', s:'19:00', e:'20:30', title:'Dinner & Family Leisure', cat:'health', desc:'Unwind, family dinner, step away from work' },
+    { id:'m_audit', s:'20:30', e:'21:30', title:'Daily Audit, Earnings Log & Next Day Prep', cat:'admin', desc:'Log revenue, score habits, lock tomorrow Top 3 priorities' },
+    { id:'m_shutdown', s:'21:30', e:'22:00', title:'Digital Shutdown & Sleep Preparation', cat:'health', desc:'All blue light off, blackout room, prime for 8 hours sleep' }
+  ],
+  2: null, 3: null, 4: null, 5: null,
+  6: [
+    { id:'s_ignite', s:'07:00', e:'08:30', title:'Weekend Morning Movement & Walk', cat:'health', desc:'Outdoor light cardio, hydration' },
+    { id:'s_buffer', s:'08:30', e:'11:30', title:'Weekly Catch-up Buffer', cat:'ops', desc:'Finish any remaining video, clip, or movie targets' },
+    { id:'s_plan', s:'11:30', e:'13:00', title:'Weekly Review & Next Week Strategic Plan', cat:'admin', desc:'Review total earnings, plan 5 YouTube topics' },
+    { id:'s_free', s:'13:00', e:'22:00', title:'Weekend Leisure & Social Time', cat:'health', desc:'Full free time, disconnect from work' }
+  ],
+  0: [
+    { id:'su_rest', s:'08:00', e:'22:00', title:'Full Rest & Recharge Day 🛌', cat:'health', desc:'Church, family, recovery. Zero work pressure.' }
+  ]
+};
+// Copy Mon to Tue-Fri
+for (let d = 2; d <= 5; d++) DEFAULT_SCHEDULES[d] = DEFAULT_SCHEDULES[1];
+
+const DEFAULT_TARGETS = [
+  { id: 'flixon', title: 'Flixon Movies', goal: 20 },
+  { id: 'youtube', title: 'YouTube Videos', goal: 5 },
+  { id: 'tiktok', title: 'TikTok Videos', goal: 5 },
+  { id: 'resttv', title: 'Rest TV Clips', goal: 50 },
+  { id: 'destiny', title: 'Destiny Matters', goal: 4 },
+];
+
+const DEFAULT_HABITS = [
+  { id: 'workout', name: '5:30 AM Workout', icon: '🏃‍♂️' },
+  { id: 'top3', name: 'Top 3 Locked', icon: '🎯' },
+  { id: 'content', name: 'Content Quota Met', icon: '🎬' },
+  { id: 'shutdown', name: 'Nightly Shutdown', icon: '🌙' },
+];
+
+const DEFAULT_GOALS = [
+  { id: 'g_flixon', title: 'Flixon Active Subscribers', cat: 'business', current: 150, target: 1000, unit: 'Subs', deadline: '2026-12-31' },
+  { id: 'g_yt', title: 'YouTube Channel Subscribers', cat: 'creator', current: 15800, target: 50000, unit: 'Subs', deadline: '2026-12-31' },
+  { id: 'g_rev', title: 'Monthly Gross Platform Revenue', cat: 'finance', current: 1500000, target: 10000000, unit: 'UGX', deadline: '2026-12-31' },
+  { id: 'g_cat', title: 'Flixon Catalog Library', cat: 'business', current: 85, target: 300, unit: 'Movies', deadline: '2026-12-31' },
+  { id: 'g_health', title: 'Consistent Training Days', cat: 'health', current: 18, target: 30, unit: 'Days', deadline: '2026-12-31' }
+];
+
+// ── STATE ──
+let activeDay = new Date().getDay(); // 0-6 (Sun-Sat)
+let selectedScheduleDate = ymd();   // Date key for Live Schedule (default Today)
+let historyDate = ymd();
+let currentView = 'live';
+let goalFilter = 'all';
+
+let mem = {
+  tasks: {},        // 'YYYY-MM-DD:block_id' -> 1
+  targets: {},      // 'target_id' -> number
+  money: [],        // [{ id, source, curr, amount, date }]
+  top3: {},         // 'YYYY-MM-DD' -> [t1, t2, t3]
+  habits: {},       // 'YYYY-MM-DD' -> { habit_id: 1 }
+  customSchedules: null,
+  customTargets: null,
+  customHabits: null,
+  goals: null,
+  health: {},       // 'YYYY-MM-DD' -> { water, sleepHrs, sleepQuality, workout, workoutMins, energy, notes }
+  journals: {}      // 'YYYY-MM-DD' -> { text, rating }
+};
+
+function ymd(d) {
+  d = d || new Date();
+  const pad = n => (n < 10 ? '0' : '') + n;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function getActiveDateKey() {
+  return selectedScheduleDate || ymd();
+}
+
+function getSchedules() { return mem.customSchedules || DEFAULT_SCHEDULES; }
+function getTargets() { return mem.customTargets || DEFAULT_TARGETS; }
+function getHabits() { return mem.customHabits || DEFAULT_HABITS; }
+function getGoals() { return (mem.goals && mem.goals.length) ? mem.goals : DEFAULT_GOALS; }
+
+// ── INIT ──
+function initApp() {
+  loadData();
+  renderDaySelector();
+  renderTimeline();
+  renderTargets();
+  renderMoney();
+  renderTop3();
+  renderHabits();
+  renderGoals();
+  renderHealth();
+  renderHeatmap();
+  startClockAndNowNext();
+  initBeam();
+  renderLives();
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem('commander_deck_v5');
+    if (raw) mem = Object.assign(mem, JSON.parse(raw));
+  } catch(e) {}
+
+  fetch('/api/sync').then(r => r.json()).then(d => {
+    if (d && d.mem) {
+      mem = Object.assign(mem, d.mem);
+      saveData(false);
+      renderAll();
+    }
+  }).catch(() => {});
+}
+
+function saveData(sync = true) {
+  try { localStorage.setItem('commander_deck_v5', JSON.stringify(mem)); } catch(e) {}
+  if (sync) {
+    fetch('/api/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mem })
+    }).catch(() => {});
+  }
+}
+
+function renderAll() {
+  renderDaySelector();
+  renderTimeline();
+  renderTargets();
+  renderMoney();
+  renderTop3();
+  renderHabits();
+  renderGoals();
+  renderHealth();
+  renderHeatmap();
+  updateMathematicalPace();
+  renderHistoryDetails();
+}
+
+function switchView(v) {
+  currentView = v;
+  document.getElementById('viewLive').style.display = v === 'live' ? 'block' : 'none';
+  document.getElementById('viewGoals').style.display = v === 'goals' ? 'block' : 'none';
+  document.getElementById('viewHealth').style.display = v === 'health' ? 'block' : 'none';
+  document.getElementById('viewHistory').style.display = v === 'history' ? 'block' : 'none';
+
+  ['Live', 'Studio', 'Goals', 'Health', 'History'].forEach(name => {
+    const btn = document.getElementById('vTab' + name);
+    if (btn) btn.className = 'v-tab' + (v === name.toLowerCase() ? ' active' : '');
+  });
+  document.getElementById('viewStudio').style.display = v === 'studio' ? 'block' : 'none';
+
+  Sound.click();
+  if (v === 'studio') renderStudio();
+  if (v === 'goals') renderGoals();
+  if (v === 'health') renderHealth();
+  if (v === 'history') { renderHeatmap(); renderHistoryDetails(); }
+  if (v === 'live') { renderTimeline(); updateNowNext(); updateMathematicalPace(); }
+}
+
+// ── 7-DAY SELECTOR BAR ──
+function renderDaySelector() {
+  const container = document.getElementById('daySelector');
+  const now = new Date();
+  const todayKey = ymd(now);
+  let html = '';
+
+  for (let i = 0; i < 7; i++) {
+    const curD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const curKey = ymd(curD);
+    const curDow = curD.getDay();
+    const isToday = i === 0;
+    const isTomorrow = i === 1;
+    const isSelected = curKey === selectedScheduleDate;
+
+    let tag = `${curD.getDate()} ${curD.toLocaleDateString('en-US', {month:'short'})}`;
+    if (isToday) tag = 'TODAY';
+    else if (isTomorrow) tag = '🚀 ADVANCE';
+
+    html += `
+      <button class="day-btn ${isSelected ? 'active' : ''} ${isToday ? 'is-today' : ''}" onclick="selectScheduleDateKey('${curKey}', ${curDow})">
+        <span class="day-name">${DAY_NAMES[curDow]}</span>
+        <span style="font-size:0.68rem;opacity:0.9;font-weight:800;letter-spacing:0.3px">${tag}</span>
+      </button>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function selectScheduleDateKey(dateKey, dow) {
+  Sound.click();
+  selectedScheduleDate = dateKey;
+  activeDay = dow;
+  renderDaySelector();
+  renderTimeline();
+  updateMathematicalPace();
+}
+
+function selectDay(dow) {
+  const now = new Date();
+  const curDow = now.getDay();
+  let diff = dow - curDow;
+  if (diff < 0) diff += 7; // look ahead to upcoming day of week
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  selectScheduleDateKey(ymd(d), dow);
+}
+
+// ── TIMELINE RENDER (100% RELIABLE CARD CLICKING) ──
+function renderTimeline() {
+  const list = document.getElementById('timelineList');
+  const scheds = getSchedules();
+  const blocks = scheds[activeDay] || scheds[1] || [];
+  const activeDate = getActiveDateKey();
+  const now = new Date();
+  const todayKey = ymd(now);
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+  const isViewingToday = activeDate === todayKey;
+  const isFutureDay = activeDate > todayKey;
+
+  // 1. Time Bank Banner & Sleep-in Calculation
+  const banner = document.getElementById('timeBankBanner');
+  if (isFutureDay) {
+    banner.style.display = 'block';
+    const dObj = new Date(activeDate + 'T00:00:00');
+    const isTomorrow = (dObj.getTime() - new Date(todayKey + 'T00:00:00').getTime()) <= 86400000;
+    document.getElementById('tbTitle').textContent = isTomorrow 
+      ? '🚀 Working in Advance for Tomorrow (' + DAY_NAMES[activeDay] + ')'
+      : '🚀 Working in Advance for ' + DAY_NAMES[activeDay] + ', ' + activeDate;
+
+    // Calculate Banked Hours & Sleep-in Wake-up
+    let bankedMins = 0;
+    let sleepInEnd = '05:30';
+    let unbrokenMorning = true;
+
+    blocks.forEach((b, idx) => {
+      const isDone = !!mem.tasks[`${activeDate}:${b.id}`];
+      const [sh, sm] = b.s.split(':').map(Number);
+      const [eh, em] = b.e.split(':').map(Number);
+      const dur = (eh * 60 + em) - (sh * 60 + sm);
+
+      if (isDone) {
+        bankedMins += dur;
+        if (unbrokenMorning) sleepInEnd = b.e;
+      } else {
+        if (idx === 0 || unbrokenMorning) unbrokenMorning = false;
+      }
+    });
+
+    const bHrs = Math.round((bankedMins / 60) * 10) / 10;
+    document.getElementById('tbHoursBadge').textContent = `+${bHrs} Hrs Banked`;
+    document.getElementById('tbLeisureVal').textContent = `+${bHrs} Hours Free`;
+    document.getElementById('tbSleepInVal').textContent = (sleepInEnd !== '05:30') 
+      ? `${sleepInEnd} (Sleep-In Active! 🛌)` 
+      : '05:30 AM (Standard)';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  document.getElementById('timelineDayTitle').textContent = isViewingToday 
+    ? "Today's Schedule (" + activeDate + ")" 
+    : (isFutureDay ? "🚀 Advance Schedule: " + DAY_NAMES[activeDay] + " (" + activeDate + ")" : DAY_NAMES[activeDay] + "'s Schedule (" + activeDate + ")");
+
+  let doneCount = 0;
+  let html = '';
+
+  blocks.forEach(b => {
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    const sMin = sh * 60 + sm;
+    const eMin = eh * 60 + em;
+
+    const taskKey = `${activeDate}:${b.id}`;
+    const isDone = !!mem.tasks[taskKey];
+    if (isDone) doneCount++;
+
+    const isActive = isViewingToday && currentMin >= sMin && currentMin < eMin;
+
+    const catColors = {
+      content: { bg: 'var(--cat-content-subtle)', fg: 'var(--cat-content)' },
+      ops: { bg: 'var(--cat-ops-subtle)', fg: 'var(--cat-ops)' },
+      health: { bg: 'var(--cat-health-subtle)', fg: 'var(--cat-health)' },
+      admin: { bg: 'var(--cat-admin-subtle)', fg: 'var(--cat-admin)' },
+    };
+    const c = catColors[b.cat] || catColors.content;
+
+    html += `
+      <li class="time-item ${isDone ? 'is-done' : ''} ${isActive ? 'is-active' : ''}">
+        <div class="t-time-col">
+          <div>${b.s}</div>
+          <div style="font-size:0.75rem;opacity:0.6">${b.e}</div>
+        </div>
+        <div class="t-card-box" onclick="toggleTask('${b.id}', '${activeDate}', event)">
+          <div class="t-info">
+            <div class="t-meta-row">
+              <span class="t-cat-tag" style="background:${c.bg};color:${c.fg}">${b.cat}</span>
+              ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
+              ${isDone ? (isFutureDay ? '<span style="font-size:0.72rem;font-weight:800;background:rgba(16,185,129,0.2);color:var(--ok);padding:2px 8px;border-radius:4px;border:1px solid var(--ok)">🛡️ TIME BANKED</span>' : '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">✓ DONE</span>') : ''}
+            </div>
+            <h3 class="t-task-title">${b.title}</h3>
+            <p class="t-task-desc">${b.desc || ''}</p>
+          </div>
+          <div class="t-right-controls">
+            <button class="btn-edit-t" onclick="event.stopPropagation(); openEditBlockModal('${b.id}')" title="Edit block">✏️</button>
+            <div class="chk-circle"></div>
+          </div>
+        </div>
+      </li>
+    `;
+  });
+
+  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:24px">No blocks configured for this day. Click "➕ Add Timeblock".</div>';
+  document.getElementById('timelineProgress').textContent = `${doneCount} / ${blocks.length} Done`;
+}
+
+function toggleTask(blockId, dateKey, evt) {
+  dateKey = dateKey || getActiveDateKey();
+  const taskKey = `${dateKey}:${blockId}`;
+  const willBeDone = !mem.tasks[taskKey];
+
+  if (willBeDone) {
+    mem.tasks[taskKey] = 1;
+    Sound.chime();
+    Confetti.burst(evt ? evt.clientX : undefined, evt ? evt.clientY : undefined);
+    if (dateKey > ymd()) {
+      showToast('🛡️ Banked in advance! Sleep-in time unlocked for tomorrow!');
+    } else {
+      showToast('✓ Task marked complete!');
+    }
+  } else {
+    delete mem.tasks[taskKey];
+    Sound.click();
+    showToast('Task marked incomplete');
+  }
+
+  saveData();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  renderHeatmap();
+  renderHistoryDetails();
+}
+
+// ── MATHEMATICAL PACE & DEFICIT ENGINE ──
+function updateMathematicalPace() {
+  const now = new Date();
+  const todayKey = ymd(now);
+  const dow = now.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+
+  // 1. Calculate Expected vs Actual Blocks
+  let expectedBlocks = 0;
+  let actualDone = 0;
+  let focusMins = 0;
+
+  blocks.forEach(b => {
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    const sMin = sh * 60 + sm;
+    const eMin = eh * 60 + em;
+
+    if (eMin <= currentMin) {
+      expectedBlocks += 1.0;
+    } else if (sMin <= currentMin && currentMin < eMin) {
+      expectedBlocks += 0.5;
+    }
+
+    if (mem.tasks[`${todayKey}:${b.id}`]) {
+      actualDone++;
+      focusMins += (eMin - sMin);
+    }
+  });
+
+  // 2. Pace Deficit Delta (Δ)
+  const deficit = Math.round((actualDone - expectedBlocks) * 10) / 10;
+  const badge = document.getElementById('paceBadge');
+  const advisory = document.getElementById('paceAdvisory');
+
+  if (deficit >= 0.5) {
+    badge.className = 'pace-badge ahead';
+    badge.textContent = `🔥 Ahead (+${deficit} blocks)`;
+    advisory.textContent = `Velocity is high! Operating ahead of scheduled pace.`;
+  } else if (deficit >= -0.5) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🟢 On Track (${deficit >= 0 ? '+' : ''}${deficit})`;
+    advisory.textContent = `On schedule pace. Keep executing the active block.`;
+  } else {
+    badge.className = 'pace-badge lagging';
+    const lagHours = Math.round(Math.abs(deficit) * 1.5 * 10) / 10;
+    badge.textContent = `⚠️ Lagging Behind (${deficit} blocks)`;
+    advisory.textContent = `Pace is lagging by ~${lagHours} hours. Complete active block to catch up!`;
+  }
+
+  // 3. Day Execution %
+  const dayPct = blocks.length ? Math.round((actualDone / blocks.length) * 100) : 0;
+  document.getElementById('paceDayPct').textContent = `${dayPct}%`;
+  document.getElementById('paceDaySub').textContent = `${actualDone}/${blocks.length} Blocks`;
+
+  document.getElementById('paceDeficitVal').textContent = (deficit > 0 ? '+' : '') + deficit;
+  document.getElementById('paceDeficitSub').textContent = deficit >= 0 ? 'Surplus / On Pace' : 'Deficit to recover';
+
+  // 4. Focus Hours
+  const fHrs = Math.floor(focusMins / 60);
+  const fMins = focusMins % 60;
+  document.getElementById('paceFocusHrs').textContent = `${fHrs}h ${fMins}m`;
+
+  // 5. Month Velocity %
+  const daysInMonth = now.getDate();
+  let monthScheduled = 0;
+  let monthCompleted = 0;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const testDate = new Date(now.getFullYear(), now.getMonth(), d);
+    const key = ymd(testDate);
+    const dDow = testDate.getDay();
+    const dBlocks = scheds[dDow] || scheds[1] || [];
+    monthScheduled += dBlocks.length;
+    dBlocks.forEach(b => {
+      if (mem.tasks[`${key}:${b.id}`]) monthCompleted++;
+    });
+  }
+
+  const monthPct = monthScheduled ? Math.round((monthCompleted / monthScheduled) * 100) : 0;
+  document.getElementById('paceMonthPct').textContent = `${monthPct}%`;
+  document.getElementById('paceMonthSub').textContent = `${monthCompleted}/${monthScheduled} MTD`;
+
+  // 6. Bar Fill
+  document.getElementById('paceBarFill').style.width = `${dayPct}%`;
+  document.getElementById('paceBarText').textContent = `${dayPct}% (${actualDone}/${blocks.length})`;
+}
+
+// ── HERO SPRINT COMPLETE BUTTON (SMART FALLBACK) ──
+function completeCurrentOrNearestBlock() {
+  const now = new Date();
+  const todayKey = ymd(now);
+  const dow = now.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+
+  // 1. Try finding active block
+  for (const b of blocks) {
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    if (currentMin >= sh * 60 + sm && currentMin < eh * 60 + em) {
+      toggleTask(b.id, todayKey);
+      return;
+    }
+  }
+
+  // 2. Fallback: complete the latest uncompleted past block
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i];
+    const [sh, sm] = b.s.split(':').map(Number);
+    if (sh * 60 + sm <= currentMin && !mem.tasks[`${todayKey}:${b.id}`]) {
+      toggleTask(b.id, todayKey);
+      return;
+    }
+  }
+
+  // 3. Fallback: complete the next upcoming block
+  for (const b of blocks) {
+    if (!mem.tasks[`${todayKey}:${b.id}`]) {
+      toggleTask(b.id, todayKey);
+      return;
+    }
+  }
+
+  showToast('All blocks already completed for today! 🎉');
+}
+
+// ── CLOCK & NOW/NEXT ENGINE ──
+function startClockAndNowNext() {
+  function tick() {
+    const now = new Date();
+    document.getElementById('clockEl').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+    document.getElementById('dateStr').textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+    });
+    updateNowNext();
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+function updateNowNext() {
+  const now = new Date();
+  const dow = now.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+  const currentSec = now.getSeconds();
+
+  let activeBlock = null;
+  let nextBlock = null;
+
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    const [sh, sm] = b.s.split(':').map(Number);
+    const [eh, em] = b.e.split(':').map(Number);
+    const sMin = sh * 60 + sm;
+    const eMin = eh * 60 + em;
+
+    if (currentMin >= sMin && currentMin < eMin) {
+      activeBlock = { ...b, sMin, eMin };
+      nextBlock = blocks[i + 1] || null;
+      break;
+    }
+    if (currentMin < sMin && !nextBlock) {
+      nextBlock = b;
+    }
+  }
+
+  if (activeBlock) {
+    document.getElementById('heroTitle').textContent = activeBlock.title;
+    document.getElementById('heroSub').textContent = activeBlock.desc || 'High focus executive sprint.';
+    document.getElementById('heroTimeRange').textContent = `${activeBlock.s} – ${activeBlock.e}`;
+    document.getElementById('heroCatTag').textContent = activeBlock.cat.toUpperCase();
+
+    const totalSec = (activeBlock.eMin - activeBlock.sMin) * 60;
+    const elapsedSec = (currentMin - activeBlock.sMin) * 60 + currentSec;
+    const remainSec = Math.max(0, totalSec - elapsedSec);
+
+    const remMin = Math.floor(remainSec / 60);
+    const remS = remainSec % 60;
+    document.getElementById('countdownVal').textContent = `${remMin}:${remS < 10 ? '0' : ''}${remS}`;
+
+    const pct = Math.min(100, Math.max(0, Math.round((elapsedSec / totalSec) * 100)));
+    document.getElementById('heroProgressText').textContent = `${pct}% elapsed`;
+
+    const todayKey = ymd();
+    const isDone = !!mem.tasks[`${todayKey}:${activeBlock.id}`];
+    const btn = document.getElementById('heroCompleteBtn');
+    
+    // 🌴 TIME BANK LEISURE STATE
+    if (isDone) {
+      document.getElementById('heroCatTag').textContent = '🌴 TIME BANK LEISURE ACTIVE';
+      document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.25)';
+      document.getElementById('heroCatTag').style.color = 'var(--ok)';
+      document.getElementById('heroTitle').textContent = '🎉 ' + activeBlock.title + ' Done in Advance!';
+      document.getElementById('heroSub').textContent = 'You crushed this task ahead of schedule! You have earned ' + activeBlock.s + ' – ' + activeBlock.e + ' as completely guilt-free free time. Sleep in late, play games, or chill with zero pressure!';
+      btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+      btn.innerHTML = '<span>🛌</span> Enjoy Earned Leisure / Sleep-In';
+    } else {
+      document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.15)';
+      document.getElementById('heroCatTag').style.color = 'var(--ok)';
+      btn.style.background = 'linear-gradient(135deg,var(--ok),#059669)';
+      btn.innerHTML = '<span>✓</span> Complete Sprint';
+    }
+
+    document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : 'Nightly Shutdown';
+  } else {
+    document.getElementById('heroTitle').textContent = 'Rest, Recovery & Strategic Recharging';
+    document.getElementById('heroSub').textContent = 'No sprint active. Protect sleep and mental energy to launch tomorrow at 5:30 AM.';
+    document.getElementById('heroTimeRange').textContent = 'Off-Hours';
+    document.getElementById('heroCatTag').textContent = 'RECOVERY';
+    document.getElementById('countdownVal').textContent = '00:00';
+    document.getElementById('heroProgressText').textContent = '100%';
+    document.getElementById('heroCompleteBtn').innerHTML = '<span>✓</span> Complete Next Task';
+    document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : '5:30 AM Ignition';
+  }
+}
+
+
+// ── 🔥 BEAST MODE & MOTIVATIONAL REALITY CHECK ENGINE ──
+const BEAST_QUOTES = [
+  "Nobody is coming to save you. Either build Flixon and YouTube into a self-sustaining empire right now, or stay trapped in mediocrity for the next 10 years.",
+  "Someone with 10% of your talent is outworking you right now, uploading every single day, and signing the users that belong to Flixon.",
+  "The pain of discipline weighs ounces. The pain of regret weighs tons. Get in the chair.",
+  "Your future freedom, your family's security, and your financial autonomy depend on you executing this exact block. Stop bargaining with your future.",
+  "You don't need motivation. You need 5 minutes of courage. Sit down and write one sentence.",
+  "Consistency is the difference between an amateur hobbyist and a media mogul. Turn the camera on.",
+  "Every hour you waste in distraction, your competitor is taking your views, your subscribers, and your revenue.",
+  "When you feel like quitting, remember why you started. Flixon is bigger than your temporary tiredness.",
+  "You are literally 3 focused sprints away from breaking through. Do not stop right before the miracle.",
+  "Beast mode is not a mood. It is a decision to outwork your excuses."
+];
+let currentBeastIdx = 0;
+let beastTimerInterval = null;
+
+function openBeastModal() {
+  document.getElementById('beastModal').style.display = 'flex';
+  nextBeastQuote();
+  updateBeastStats();
+  Sound.chime();
+}
+function closeBeastModal() {
+  document.getElementById('beastModal').style.display = 'none';
+  if (beastTimerInterval) { clearInterval(beastTimerInterval); beastTimerInterval = null; }
+  document.getElementById('beastCountdownEl').style.display = 'none';
+}
+
+function nextBeastQuote() {
+  currentBeastIdx = (currentBeastIdx + 1) % BEAST_QUOTES.length;
+  document.getElementById('beastQuoteText').textContent = '"' + BEAST_QUOTES[currentBeastIdx] + '"';
+}
+
+function updateBeastStats() {
+  const scheds = getSchedules();
+  const now = new Date();
+  const dow = now.getDay();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const todayKey = ymd(now);
+
+  let done = 0;
+  blocks.forEach(b => { if (mem.tasks[`${todayKey}:${b.id}`]) done++; });
+  const curPct = blocks.length ? Math.round((done / blocks.length) * 100) : 0;
+  const nextPct = blocks.length ? Math.round(((done + 1) / blocks.length) * 100) : 100;
+
+  document.getElementById('beastJumpStat').textContent = `${curPct}% ➔ ${nextPct}% Today`;
+}
+
+function start5MinuteIgnition() {
+  let remSec = 300; // 5 minutes
+  const el = document.getElementById('beastCountdownEl');
+  el.style.display = 'block';
+  document.getElementById('btnStart5Min').style.display = 'none';
+  Sound.chime();
+
+  if (beastTimerInterval) clearInterval(beastTimerInterval);
+  beastTimerInterval = setInterval(() => {
+    remSec--;
+    if (remSec <= 0) {
+      clearInterval(beastTimerInterval);
+      el.textContent = "00:00 - IGNITION COMPLETE! KEEP GOING!";
+      Sound.chime();
+      Confetti.burst();
+      showToast("🔥 5-Minute Inertia broken! Momentum is yours!");
+      return;
+    }
+    const m = Math.floor(remSec / 60);
+    const s = remSec % 60;
+    el.textContent = `0${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+}
+
 // ── 🎬 CREATOR STUDIO ENGINE (DUAL TIKTOK & YOUTUBE, SWIPE DECK & VAULT) ──
 let activeStudioPlatform = 'tiktok'; // 'tiktok' | 'youtube'
 let activeStudioTab = 'deck';        // 'deck' | 'vault' | 'pipeline' | 'series'
@@ -2127,7 +3120,6 @@ function getVault() {
 function switchStudioPlatform(plat) {
   activeStudioPlatform = plat;
   
-  // Update platform pills
   const pillTt = document.getElementById('pillPlatTikTok');
   const pillYt = document.getElementById('pillPlatYouTube');
   if (pillTt && pillYt) {
@@ -2135,7 +3127,6 @@ function switchStudioPlatform(plat) {
     pillYt.className = 'studio-plat-pill youtube' + (plat === 'youtube' ? ' active' : '');
   }
 
-  // Update Vault & Pipeline headings
   const vTitle = document.getElementById('vaultHeroTitle');
   const vSub = document.getElementById('vaultHeroSub');
   const pHead = document.getElementById('pipeHeading');
@@ -2149,7 +3140,6 @@ function switchStudioPlatform(plat) {
     if (pHead) pHead.textContent = '▶️ Active YouTube Production Pipeline';
   }
 
-  // Reload data for this platform
   deckIndex = 0;
   fetchDiscoveryDeck();
   renderVault();
@@ -2948,3 +3938,927 @@ function renderStudio() {
   switchStudioPlatform(activeStudioPlatform);
 }
 
+// ── 🎯 "WHAT SHOULD I CREATE NEXT?" DECISION RADAR ──
+let activeDecisionPayload = null;
+
+function openDecisionRadar() {
+  const seriesList = getSeries();
+  const lives = getLives();
+  const vault = getVault();
+  const now = new Date();
+
+  let rec = null;
+
+  // Rule 1: Check for Live Stream scheduled within next 24 hours
+  for (const l of lives) {
+    const lDate = new Date(l.scheduledTime);
+    const hrs = (lDate.getTime() - now.getTime()) / 3600000;
+    if (hrs > 0 && hrs <= 24) {
+      rec = {
+        title: `🔴 Prepare for Live: "${l.title}"`,
+        reason: `You have a scheduled live stream starting in ~${Math.round(hrs)} hours! Prep your talking points and test equipment now so you don't miss it.`,
+        action: 'openLive',
+        data: l
+      };
+      break;
+    }
+  }
+
+  // Rule 2: Check for Unfinished Episode in an Active Series
+  if (!rec) {
+    for (const s of seriesList) {
+      const nextEp = s.episodes.find(e => !e.done);
+      if (nextEp) {
+        rec = {
+          title: `🎬 ${s.title} — Part ${nextEp.num}: "${nextEp.title}"`,
+          reason: `You already published Part ${nextEp.num - 1}! Your audience is waiting for Part ${nextEp.num}. Finish this series before starting brand new random ideas!`,
+          action: 'scriptSeries',
+          data: { series: s, ep: nextEp }
+        };
+        break;
+      }
+    }
+  }
+
+  // Rule 3: Pick highest priority unscripted idea from vault
+  if (!rec) {
+    const candidate = vault.find(v => v.priority === 'high') || vault[0];
+    if (candidate) {
+      rec = {
+        title: `💡 ${candidate.title} (${candidate.platform.toUpperCase()})`,
+        reason: `This high-leverage idea from your digital notebook is ready to be scripted! Knock out the 60-minute blueprint now.`,
+        action: 'scriptVault',
+        data: candidate
+      };
+    }
+  }
+
+  if (!rec) {
+    rec = {
+      title: `⚡ Flixon Tutorial: How to Stream with Zero Internet`,
+      reason: `High conversion topic that drives direct app downloads to flixon.net!`,
+      action: 'default',
+      data: null
+    };
+  }
+
+  activeDecisionPayload = rec;
+  document.getElementById('decisionTitle').textContent = rec.title;
+  document.getElementById('decisionReason').textContent = rec.reason;
+  document.getElementById('decisionModal').style.display = 'flex';
+  Sound.chime();
+}
+
+function closeDecisionModal() { document.getElementById('decisionModal').style.display = 'none'; }
+
+function executeDecisionAction() {
+  if (!activeDecisionPayload) return;
+  closeDecisionModal();
+  switchView('studio');
+
+  if (activeDecisionPayload.action === 'scriptSeries') {
+    const ep = activeDecisionPayload.data.ep;
+    document.getElementById('scriptScratchpad').value = `HOOK: Part ${ep.num} of ${activeDecisionPayload.data.series.title}\n\nTOPIC: ${ep.title}\n\n1. Point A:\n2. Point B:\n3. Point C:\n\nCTA: Check out Flixon for more!`;
+    saveScriptScratchpad();
+    showToast(`Loaded Episode ${ep.num} into 60-Min Blueprint!`);
+  } else if (activeDecisionPayload.action === 'scriptVault') {
+    const v = activeDecisionPayload.data;
+    pushVaultToPipeline(v.id);
+  }
+}
+
+// ── 🎯 STRATEGIC GOALS ENGINE ──
+function renderGoals() {
+  const container = document.getElementById('goalsGrid');
+  const goals = getGoals();
+  let filtered = goals;
+  if (goalFilter !== 'all') filtered = goals.filter(g => g.cat === goalFilter);
+
+  const catColors = {
+    business: 'var(--cat-ops)',
+    creator: 'var(--cat-content)',
+    finance: 'var(--ok)',
+    health: 'var(--cat-health)',
+  };
+
+  let html = '';
+  filtered.forEach(g => {
+    const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+    const c = catColors[g.cat] || 'var(--acc)';
+
+    html += `
+      <div class="goal-card">
+        <div class="goal-top">
+          <span class="goal-cat-tag" style="background:rgba(255,255,255,0.08);color:${c}">${g.cat}</span>
+          <button class="btn-edit-t" onclick="openEditGoalModal('${g.id}')">✏️</button>
+        </div>
+        <h3 class="goal-title">${g.title}</h3>
+        <div class="goal-deadline">Deadline: <b>${g.deadline || 'Ongoing'}</b></div>
+        
+        <div class="goal-numbers">
+          <span class="goal-cur">${Number(g.current).toLocaleString()} <span style="font-size:0.85rem;color:var(--mut)">${g.unit || ''}</span></span>
+          <span class="goal-target">Goal: ${Number(g.target).toLocaleString()}</span>
+        </div>
+
+        <div class="goal-bar-wrap">
+          <div class="goal-bar-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--ok)' : c}"></div>
+        </div>
+
+        <div class="goal-steppers-row">
+          <span style="font-size:0.85rem;font-weight:800;color:${pct>=100?'var(--ok)':'var(--ink)'}">${pct}% Completed</span>
+          <div style="display:flex;gap:4px">
+            <button class="btn-step" onclick="stepGoal('${g.id}', -1)">-1</button>
+            <button class="btn-step" onclick="stepGoal('${g.id}', 1)">+1</button>
+            <button class="btn-step" style="width:auto;padding:0 8px" onclick="stepGoal('${g.id}', 10)">+10</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html || '<div style="color:var(--mut);text-align:center;padding:24px">No goals in this category. Click "➕ Add Strategic Goal".</div>';
+}
+
+function filterGoals(cat) {
+  goalFilter = cat;
+  renderGoals();
+}
+
+function stepGoal(id, delta) {
+  Sound.click();
+  const goals = JSON.parse(JSON.stringify(getGoals()));
+  const g = goals.find(x => x.id === id);
+  if (!g) return;
+  g.current = Math.max(0, Number(g.current) + delta);
+  if (delta > 0 && g.current >= g.target) {
+    Confetti.burst();
+    showToast(`🏆 Milestone achieved for ${g.title}!`);
+  }
+  mem.goals = goals;
+  saveData();
+  renderGoals();
+}
+
+function openAddGoalModal() {
+  document.getElementById('goalModalTitle').textContent = '➕ Add Strategic Goal';
+  document.getElementById('editGoalId').value = '';
+  document.getElementById('goalTitleInput').value = '';
+  document.getElementById('goalCatSelect').value = 'business';
+  document.getElementById('goalCurrentInput').value = '0';
+  document.getElementById('goalTargetInput').value = '1000';
+  document.getElementById('goalUnitInput').value = 'Subs';
+  document.getElementById('goalDeadlineInput').value = '2026-12-31';
+  document.getElementById('btnDeleteGoal').style.display = 'none';
+  document.getElementById('goalModal').style.display = 'flex';
+  Sound.click();
+}
+
+function openEditGoalModal(id) {
+  const goals = getGoals();
+  const g = goals.find(x => x.id === id);
+  if (!g) return;
+
+  document.getElementById('goalModalTitle').textContent = '✏️ Edit Strategic Goal';
+  document.getElementById('editGoalId').value = g.id;
+  document.getElementById('goalTitleInput').value = g.title;
+  document.getElementById('goalCatSelect').value = g.cat || 'business';
+  document.getElementById('goalCurrentInput').value = g.current;
+  document.getElementById('goalTargetInput').value = g.target;
+  document.getElementById('goalUnitInput').value = g.unit || '';
+  document.getElementById('goalDeadlineInput').value = g.deadline || '';
+  document.getElementById('btnDeleteGoal').style.display = 'inline-block';
+  document.getElementById('goalModal').style.display = 'flex';
+  Sound.click();
+}
+
+function closeGoalModal() { document.getElementById('goalModal').style.display = 'none'; }
+
+function saveGoalForm() {
+  const id = document.getElementById('editGoalId').value || ('g_' + Date.now());
+  const title = document.getElementById('goalTitleInput').value.trim();
+  const cat = document.getElementById('goalCatSelect').value;
+  const current = Number(document.getElementById('goalCurrentInput').value) || 0;
+  const target = Number(document.getElementById('goalTargetInput').value) || 1;
+  const unit = document.getElementById('goalUnitInput').value.trim();
+  const deadline = document.getElementById('goalDeadlineInput').value;
+
+  if (!title) { alert('Please enter a goal title'); return; }
+
+  const goals = JSON.parse(JSON.stringify(getGoals()));
+  const idx = goals.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    goals[idx] = { id, title, cat, current, target, unit, deadline };
+  } else {
+    goals.push({ id, title, cat, current, target, unit, deadline });
+  }
+
+  mem.goals = goals;
+  saveData();
+  Sound.chime();
+  closeGoalModal();
+  renderGoals();
+  showToast('Strategic goal saved ✓');
+}
+
+function deleteActiveGoal() {
+  const id = document.getElementById('editGoalId').value;
+  if (!id) return;
+  if (!confirm('Are you sure you want to delete this strategic goal?')) return;
+  mem.goals = getGoals().filter(x => x.id !== id);
+  saveData();
+  closeGoalModal();
+  renderGoals();
+  showToast('Goal deleted');
+}
+
+// ── 🌿 HEALTH & BIO-DECK ENGINE ──
+function renderHealth() {
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  const h = mem.health[todayKey] || {};
+
+  // Water
+  const water = h.water || 0;
+  const pct = Math.min(100, Math.round((water / 3000) * 100));
+  document.getElementById('waterFillEl').style.height = `${pct}%`;
+  document.getElementById('waterAmountText').textContent = `${water} / 3000 ml (${pct}%)`;
+
+  // Sleep
+  document.getElementById('healthSleepInput').value = h.sleepHrs || '';
+  document.getElementById('healthSleepQuality').value = h.sleepQuality || '';
+
+  // Workout
+  document.getElementById('chkWorkoutDone').checked = !!h.workoutDone;
+  document.getElementById('healthWorkoutType').value = h.workoutType || '';
+  document.getElementById('healthWorkoutMins').value = h.workoutMins || '';
+
+  // Energy
+  const energy = h.energy || 5;
+  document.getElementById('energyRatingLabel').textContent = `⚡ ${energy} / 5 Rating`;
+  document.getElementById('healthBioNotes').value = h.notes || '';
+}
+
+function quickAddWater(amount) {
+  Sound.chime();
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  if (!mem.health[todayKey]) mem.health[todayKey] = {};
+  const current = mem.health[todayKey].water || 0;
+  mem.health[todayKey].water = current + amount;
+  if (current + amount >= 3000 && current < 3000) {
+    Confetti.burst();
+    showToast('💧 Daily 3L Hydration Goal Reached!');
+  } else {
+    showToast(`💧 Added +${amount}ml water`);
+  }
+  saveData();
+  renderHealth();
+}
+
+function resetWater() {
+  const todayKey = ymd();
+  if (mem.health && mem.health[todayKey]) mem.health[todayKey].water = 0;
+  saveData();
+  renderHealth();
+}
+
+function quickSetEnergy(level) {
+  Sound.chime();
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  if (!mem.health[todayKey]) mem.health[todayKey] = {};
+  mem.health[todayKey].energy = level;
+  saveData();
+  renderHealth();
+  showToast(`⚡ Energy logged: ${level}/5`);
+}
+
+function setSleepQuality(q) {
+  document.getElementById('healthSleepQuality').value = q;
+  saveHealthData();
+}
+
+function setWorkoutType(t) {
+  document.getElementById('healthWorkoutType').value = t;
+  document.getElementById('chkWorkoutDone').checked = true;
+  saveHealthData();
+}
+
+function saveHealthData() {
+  const todayKey = ymd();
+  if (!mem.health) mem.health = {};
+  mem.health[todayKey] = {
+    water: (mem.health[todayKey] && mem.health[todayKey].water) || 0,
+    sleepHrs: parseFloat(document.getElementById('healthSleepInput').value) || 0,
+    sleepQuality: document.getElementById('healthSleepQuality').value,
+    workoutDone: document.getElementById('chkWorkoutDone').checked ? 1 : 0,
+    workoutType: document.getElementById('healthWorkoutType').value,
+    workoutMins: parseInt(document.getElementById('healthWorkoutMins').value, 10) || 0,
+    energy: (mem.health[todayKey] && mem.health[todayKey].energy) || 5,
+    notes: document.getElementById('healthBioNotes').value
+  };
+  saveData();
+  renderHealth();
+  showToast('Bio data saved ✓');
+}
+
+// ── 📊 30-DAY MONTHLY HEATMAP MATRIX ──
+function renderHeatmap() {
+  const container = document.getElementById('heatmapGrid');
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const scheds = getSchedules();
+
+  let html = '';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const curDate = new Date(year, month, d);
+    const key = ymd(curDate);
+    const dow = curDate.getDay();
+    const blocks = scheds[dow] || scheds[1] || [];
+
+    let done = 0;
+    blocks.forEach(b => {
+      if (mem.tasks[`${key}:${b.id}`]) done++;
+    });
+
+    const pct = blocks.length ? Math.round((done / blocks.length) * 100) : 0;
+    let tierClass = 'low';
+    if (pct >= 80) tierClass = 'elite';
+    else if (pct >= 60) tierClass = 'solid';
+    else if (pct >= 40) tierClass = 'mod';
+
+    const isSelected = key === historyDate;
+
+    html += `
+      <div class="hm-cell ${tierClass} ${isSelected ? 'active-sel' : ''}" onclick="selectHistoryDate('${key}')">
+        <span>${d}</span>
+        <span style="font-size:0.6rem;opacity:0.8">${pct}%</span>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// ── HISTORICAL AUDIT & SCORECARD ──
+function selectHistoryDate(dStr) {
+  historyDate = dStr || ymd();
+  document.getElementById('historyDatePicker').value = historyDate;
+  renderHeatmap();
+  renderHistoryDetails();
+}
+
+function stepHistoryDate(delta) {
+  const parts = historyDate.split('-').map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+  selectHistoryDate(ymd(d));
+}
+
+function renderHistoryDetails() {
+  const d = new Date(historyDate + 'T00:00:00');
+  const dow = d.getDay();
+  const scheds = getSchedules();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const habits = getHabits();
+
+  document.getElementById('histDateTitle').textContent = `${DAY_NAMES[dow]}, ${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+
+  // 1. Block Execution
+  let doneBlocks = 0;
+  blocks.forEach(b => {
+    if (mem.tasks[`${historyDate}:${b.id}`]) doneBlocks++;
+  });
+  const blockPct = blocks.length ? Math.round((doneBlocks / blocks.length) * 100) : 0;
+  document.getElementById('histBlockRate').textContent = `${blockPct}%`;
+  document.getElementById('histBlockSub').textContent = `${doneBlocks}/${blocks.length} blocks done`;
+
+  // 2. Habits
+  const dayHabits = (mem.habits && mem.habits[historyDate]) || {};
+  let doneHabits = 0;
+  habits.forEach(h => {
+    if (dayHabits[h.id]) doneHabits++;
+  });
+  const habitPct = habits.length ? Math.round((doneHabits / habits.length) * 100) : 0;
+  document.getElementById('histHabitsRate').textContent = `${habitPct}%`;
+  document.getElementById('histHabitsSub').textContent = `${doneHabits}/${habits.length} habits done`;
+
+  // 3. Top 3
+  const t3 = (mem.top3 && mem.top3[historyDate]) || [];
+  const validTop3 = t3.filter(x => x && x.trim()).length;
+  document.getElementById('histTop3Done').textContent = `${validTop3} / 3`;
+
+  // 4. Revenue
+  let dayRev = 0;
+  (mem.money || []).forEach(m => {
+    if (m.date === historyDate) {
+      dayRev += m.curr === 'USD' ? m.amount * 3750 : m.amount;
+    }
+  });
+  document.getElementById('histRevenue').textContent = `UGX ${dayRev.toLocaleString()}`;
+
+  // 5. Badge
+  const combined = Math.round((blockPct * 0.7) + (habitPct * 0.3));
+  const badge = document.getElementById('histScoreBadge');
+  if (combined >= 80) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🔥 Elite Execution (${combined}%)`;
+  } else if (combined >= 60) {
+    badge.className = 'pace-badge on-track';
+    badge.textContent = `🟢 Solid Output (${combined}%)`;
+  } else if (combined >= 35) {
+    badge.className = 'pace-badge ahead';
+    badge.textContent = `⚠️ Moderate Focus (${combined}%)`;
+  } else {
+    badge.className = 'pace-badge lagging';
+    badge.textContent = `🛌 Recovery Day (${combined}%)`;
+  }
+
+  // 6. Journal
+  const jText = (mem.journals && mem.journals[historyDate] && mem.journals[historyDate].text) || (typeof mem.journals[historyDate] === 'string' ? mem.journals[historyDate] : '');
+  document.getElementById('journalText').value = jText || '';
+}
+
+// Journal auto-save
+let jTimeout = null;
+document.getElementById('journalText').addEventListener('input', function() {
+  clearTimeout(jTimeout);
+  document.getElementById('journalSaveStatus').textContent = 'Saving...';
+  jTimeout = setTimeout(() => {
+    const text = document.getElementById('journalText').value;
+    if (!mem.journals) mem.journals = {};
+    mem.journals[historyDate] = { text, updated_at: Date.now() };
+    saveData();
+    document.getElementById('journalSaveStatus').textContent = 'Auto-saved ✓';
+  }, 600);
+});
+
+// ── REVENUE TRACKER ──
+function renderMoney() {
+  const list = document.getElementById('moneyList');
+  const items = mem.money || [];
+  const todayKey = ymd();
+
+  let todayUgx = 0;
+  let weekUgx = 0;
+  let totalUgx = 0;
+
+  let html = '';
+  items.slice(0, 15).forEach((item, idx) => {
+    const ugxVal = item.curr === 'USD' ? item.amount * 3750 : item.amount;
+    totalUgx += ugxVal;
+    if (item.date === todayKey) todayUgx += ugxVal;
+
+    html += `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surf-elevated);border-radius:8px;border:1px solid var(--line)">
+        <div>
+          <span style="font-weight:700;font-size:0.85rem">${item.source}</span>
+          <span style="font-size:0.75rem;color:var(--mut);margin-left:6px">${item.date}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-weight:800;color:var(--ok);font-size:0.85rem">${item.curr} ${Number(item.amount).toLocaleString()}</span>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteMoneyEntry(${idx})">✕</button>
+        </div>
+      </div>
+    `;
+  });
+
+  list.innerHTML = html || '<div style="font-size:0.8rem;color:var(--mut);text-align:center;padding:10px">No transactions logged yet.</div>';
+  document.getElementById('mToday').textContent = `UGX ${todayUgx.toLocaleString()}`;
+  document.getElementById('mWeek').textContent = `UGX ${weekUgx.toLocaleString()}`;
+  document.getElementById('mTotal').textContent = `UGX ${totalUgx.toLocaleString()}`;
+}
+
+function addMoneyEntry() {
+  const src = document.getElementById('mSource').value.trim();
+  const curr = document.getElementById('mCurr').value;
+  const amt = parseFloat(document.getElementById('mAmt').value);
+  if (!amt || isNaN(amt) || amt <= 0 || !src) return;
+
+  Sound.chime();
+  Confetti.burst();
+  if (!mem.money) mem.money = [];
+  mem.money.unshift({ id: Date.now(), source: src, curr, amount: amt, date: ymd() });
+  document.getElementById('mAmt').value = '';
+  document.getElementById('mSource').value = '';
+  saveData();
+  renderMoney();
+  renderHistoryDetails();
+  showToast('💰 Income logged!');
+}
+
+function deleteMoneyEntry(idx) {
+  mem.money.splice(idx, 1);
+  saveData();
+  renderMoney();
+  renderHistoryDetails();
+}
+
+// ── TOP 3 PRIORITIES ──
+function renderTop3() {
+  const todayKey = ymd();
+  const t3 = (mem.top3 && mem.top3[todayKey]) || ['', '', ''];
+  document.getElementById('top3_0').value = t3[0] || '';
+  document.getElementById('top3_1').value = t3[1] || '';
+  document.getElementById('top3_2').value = t3[2] || '';
+}
+
+function saveTop3() {
+  const todayKey = ymd();
+  if (!mem.top3) mem.top3 = {};
+  mem.top3[todayKey] = [
+    document.getElementById('top3_0').value.trim(),
+    document.getElementById('top3_1').value.trim(),
+    document.getElementById('top3_2').value.trim()
+  ];
+  saveData();
+  showToast('Top 3 locked ✓');
+}
+
+// ── KEYSTONE HABITS ──
+function renderHabits() {
+  const container = document.getElementById('habitsGrid');
+  const habits = getHabits();
+  const todayKey = ymd();
+  if (!mem.habits) mem.habits = {};
+  const dayHabits = mem.habits[todayKey] || {};
+
+  let html = '';
+  habits.forEach(h => {
+    const isDone = !!dayHabits[h.id];
+    html += `
+      <div class="habit-tile ${isDone ? 'is-done' : ''}" onclick="toggleHabit('${h.id}')">
+        <span class="habit-icon">${h.icon}</span>
+        <span class="habit-name">${h.name}</span>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function toggleHabit(id) {
+  const todayKey = ymd();
+  if (!mem.habits) mem.habits = {};
+  if (!mem.habits[todayKey]) mem.habits[todayKey] = {};
+  const current = !!mem.habits[todayKey][id];
+  mem.habits[todayKey][id] = current ? 0 : 1;
+  if (!current) { Sound.chime(); Confetti.burst(); }
+  else Sound.click();
+  saveData();
+  renderHabits();
+  updateMathematicalPace();
+  renderHistoryDetails();
+}
+
+function openHabitConfigModal() {
+  const list = document.getElementById('habitConfigList');
+  const habits = getHabits();
+  list.innerHTML = habits.map((h, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf-elevated);padding:8px 12px;border-radius:8px">
+      <span>${h.icon} ${h.name}</span>
+      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteHabit(${i})">🗑️</button>
+    </div>
+  `).join('');
+  document.getElementById('habitConfigModal').style.display = 'flex';
+}
+function closeHabitConfigModal() { document.getElementById('habitConfigModal').style.display = 'none'; }
+
+function addNewHabit() {
+  const name = document.getElementById('newHabitName').value.trim();
+  const icon = document.getElementById('newHabitIcon').value.trim() || '⚡';
+  if (!name) return;
+  const habits = JSON.parse(JSON.stringify(getHabits()));
+  habits.push({ id: 'h_' + Date.now(), name, icon });
+  mem.customHabits = habits;
+  saveData();
+  document.getElementById('newHabitName').value = '';
+  openHabitConfigModal();
+  renderHabits();
+}
+
+function deleteHabit(idx) {
+  const habits = JSON.parse(JSON.stringify(getHabits()));
+  habits.splice(idx, 1);
+  mem.customHabits = habits;
+  saveData();
+  openHabitConfigModal();
+  renderHabits();
+}
+
+// ── WEEKLY TARGETS ──
+function renderTargets() {
+  const grid = document.getElementById('targetsGrid');
+  const targets = getTargets();
+  let html = '';
+  targets.forEach(t => {
+    const count = mem.targets[t.id] || 0;
+    const pct = Math.min(100, Math.round((count / t.goal) * 100));
+    html += `
+      <div class="target-row">
+        <div class="target-info">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="target-name">${t.title}</span>
+            <span style="font-size:0.8rem;font-weight:800;color:var(--ink)">${count} / ${t.goal}</span>
+          </div>
+          <div class="target-progress-bar">
+            <div class="target-progress-fill" style="width:${pct}%;background:${pct>=100?'var(--ok)':'var(--acc)'}"></div>
+          </div>
+        </div>
+        <div class="target-steppers">
+          <button class="btn-step" onclick="stepTarget('${t.id}', -1)">-</button>
+          <button class="btn-step" onclick="stepTarget('${t.id}', 1)">+</button>
+          <button class="btn-step" onclick="openEditTargetModal('${t.id}')">✏️</button>
+        </div>
+      </div>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+function stepTarget(id, delta) {
+  Sound.click();
+  const current = mem.targets[id] || 0;
+  mem.targets[id] = Math.max(0, current + delta);
+  if (delta > 0 && mem.targets[id] >= 1) Confetti.burst();
+  saveData();
+  renderTargets();
+}
+
+function openAddTargetModal() {
+  document.getElementById('targetModalTitle').textContent = '➕ Add Weekly Target';
+  document.getElementById('editTargetId').value = '';
+  document.getElementById('targetNameInput').value = '';
+  document.getElementById('targetGoalInput').value = '5';
+  document.getElementById('btnDeleteTarget').style.display = 'none';
+  document.getElementById('targetModal').style.display = 'flex';
+}
+
+function openEditTargetModal(id) {
+  const targets = getTargets();
+  const t = targets.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('targetModalTitle').textContent = '✏️ Edit Weekly Target';
+  document.getElementById('editTargetId').value = t.id;
+  document.getElementById('targetNameInput').value = t.title;
+  document.getElementById('targetGoalInput').value = t.goal;
+  document.getElementById('btnDeleteTarget').style.display = 'inline-block';
+  document.getElementById('targetModal').style.display = 'flex';
+}
+function closeTargetModal() { document.getElementById('targetModal').style.display = 'none'; }
+
+function saveTargetForm() {
+  const id = document.getElementById('editTargetId').value || ('t_' + Date.now());
+  const title = document.getElementById('targetNameInput').value.trim();
+  const goal = parseInt(document.getElementById('targetGoalInput').value, 10);
+  if (!title || !goal) return;
+
+  const targets = JSON.parse(JSON.stringify(getTargets()));
+  const idx = targets.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    targets[idx].title = title; targets[idx].goal = goal;
+  } else {
+    targets.push({ id, title, goal });
+  }
+  mem.customTargets = targets;
+  saveData();
+  closeTargetModal();
+  renderTargets();
+}
+
+function deleteActiveTarget() {
+  const id = document.getElementById('editTargetId').value;
+  mem.customTargets = getTargets().filter(x => x.id !== id);
+  saveData();
+  closeTargetModal();
+  renderTargets();
+}
+
+// ── TIMEBLOCK DYNAMIC CRUD ──
+function openAddBlockModal() {
+  document.getElementById('blockModalTitle').textContent = '➕ Add New Timeblock';
+  document.getElementById('editBlockId').value = '';
+  document.getElementById('editBlockTitle').value = '';
+  document.getElementById('editBlockStart').value = '10:00';
+  document.getElementById('editBlockEnd').value = '11:00';
+  document.getElementById('editBlockCat').value = 'content';
+  document.getElementById('editBlockDesc').value = '';
+  document.getElementById('btnDeleteBlock').style.display = 'none';
+
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = (d === activeDay);
+  }
+  document.getElementById('blockEditorModal').style.display = 'flex';
+}
+
+function openEditBlockModal(blockId) {
+  const scheds = getSchedules();
+  let found = null;
+  let inDays = [];
+
+  for (let d = 0; d < 7; d++) {
+    const arr = scheds[d] || [];
+    const b = arr.find(x => x.id === blockId);
+    if (b) { found = b; inDays.push(d); }
+  }
+  if (!found) return;
+
+  document.getElementById('blockModalTitle').textContent = '✏️ Edit Timeblock';
+  document.getElementById('editBlockId').value = found.id;
+  document.getElementById('editBlockTitle').value = found.title;
+  document.getElementById('editBlockStart').value = found.s;
+  document.getElementById('editBlockEnd').value = found.e;
+  document.getElementById('editBlockCat').value = found.cat;
+  document.getElementById('editBlockDesc').value = found.desc || '';
+  document.getElementById('btnDeleteBlock').style.display = 'inline-block';
+
+  for (let d = 0; d < 7; d++) {
+    document.getElementById('chkDay' + d).checked = inDays.includes(d);
+  }
+  document.getElementById('blockEditorModal').style.display = 'flex';
+}
+
+function closeBlockModal() { document.getElementById('blockEditorModal').style.display = 'none'; }
+
+function saveBlockForm() {
+  const id = document.getElementById('editBlockId').value || ('block_' + Date.now());
+  const title = document.getElementById('editBlockTitle').value.trim();
+  const s = document.getElementById('editBlockStart').value;
+  const e = document.getElementById('editBlockEnd').value;
+  const cat = document.getElementById('editBlockCat').value;
+  const desc = document.getElementById('editBlockDesc').value.trim();
+  if (!title) { alert('Please enter a title'); return; }
+
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+  for (let d = 0; d < 7; d++) {
+    const chk = document.getElementById('chkDay' + d);
+    if (chk && chk.checked) {
+      if (!scheds[d]) scheds[d] = [];
+      scheds[d].push({ id, s, e, title, cat, desc });
+      scheds[d].sort((a,b) => a.s.localeCompare(b.s));
+    }
+  }
+
+  mem.customSchedules = scheds;
+  saveData();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Timeblock saved ✓');
+}
+
+function deleteActiveBlock() {
+  const id = document.getElementById('editBlockId').value;
+  if (!confirm('Delete this timeblock?')) return;
+  const scheds = JSON.parse(JSON.stringify(getSchedules()));
+  for (let d = 0; d < 7; d++) {
+    if (scheds[d]) scheds[d] = scheds[d].filter(x => x.id !== id);
+  }
+  mem.customSchedules = scheds;
+  saveData();
+  closeBlockModal();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Block deleted');
+}
+
+function resetScheduleDefaults() {
+  if (!confirm('Reset schedule to recommended defaults?')) return;
+  mem.customSchedules = null;
+  saveData();
+  renderTimeline();
+  updateNowNext();
+  updateMathematicalPace();
+  showToast('Schedule reset to defaults');
+}
+
+// ── ⚡ QUICK BEAM (CLIPBOARD SYNC) ──
+function initBeam() {
+  fetchBeams();
+  setInterval(fetchBeams, 4000);
+}
+
+function toggleBeamBox() {
+  const box = document.getElementById('beamSection');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  Sound.click();
+}
+
+function fetchBeams() {
+  fetch('/api/beam').then(r => r.json()).then(d => {
+    if (!d || !d.beams) return;
+    const list = document.getElementById('beamList');
+    list.innerHTML = d.beams.slice(0, 10).map(b => `
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:8px 12px;border-radius:8px;border:1px solid var(--line)">
+        <div style="font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px">${escapeHtml(b.text)}</div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="icon-btn" style="height:26px;padding:0 8px;font-size:0.75rem" onclick="copyBeam('${escapeHtml(b.text)}')">📋</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteBeam('${b.id}')">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }).catch(() => {});
+}
+
+function sendBeam() {
+  const input = document.getElementById('beamInput');
+  const text = input.value.trim();
+  if (!text) return;
+  fetch('/api/beam', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, sender: 'web' })
+  }).then(() => {
+    input.value = '';
+    Sound.chime();
+    fetchBeams();
+    showToast('⚡ Beamed to all devices!');
+  });
+}
+
+function copyBeam(text) {
+  navigator.clipboard.writeText(text);
+  Sound.click();
+  showToast('Copied to clipboard ✓');
+}
+
+function deleteBeam(id) {
+  fetch('/api/beam/' + id, { method: 'DELETE' }).then(() => fetchBeams());
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ── SETTINGS & PIN MODAL ──
+function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; }
+function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
+
+function saveCustomPin() {
+  const cur = document.getElementById('currentPinInput').value;
+  const n1 = document.getElementById('newPinInput').value;
+  const n2 = document.getElementById('confirmPinInput').value;
+  const st = document.getElementById('pinChangeStatus');
+
+  if (!/^\d{6}$/.test(n1)) {
+    st.textContent = '❌ New PIN must be exactly 6 digits.';
+    st.style.color = 'var(--danger)';
+    return;
+  }
+  if (n1 !== n2) {
+    st.textContent = '❌ New PIN and confirmation do not match.';
+    st.style.color = 'var(--danger)';
+    return;
+  }
+
+  fetch('/api/auth/change-pin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ currentPin: cur, newPin: n1 })
+  })
+    .then(r => r.json().then(data => ({ status: r.status, data })))
+    .then(({ status, data }) => {
+      if (status === 200 && data.ok) {
+        localStorage.setItem('commander_custom_pin', n1);
+        st.textContent = '✅ PIN updated permanently on VPS! It will never reset.';
+        st.style.color = 'var(--ok)';
+        Sound.chime();
+        Confetti.burst();
+        setTimeout(closeSettingsModal, 2000);
+      } else {
+        st.textContent = '❌ ' + (data.error || 'Failed to update PIN.');
+        st.style.color = 'var(--danger)';
+      }
+    })
+    .catch(() => {
+      st.textContent = '❌ Network error connecting to VPS.';
+      st.style.color = 'var(--danger)';
+    });
+}
+
+function exportDataJson() {
+  const blob = new Blob([JSON.stringify(mem, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `commander-backup-${ymd()}.json`;
+  a.click();
+  Sound.chime();
+}
+
+function toggleTheme() {
+  Sound.click();
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('cmd_theme', next);
+}
+const savedTheme = localStorage.getItem('cmd_theme');
+if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+</script>
+</body>
+</html>
