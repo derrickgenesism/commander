@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Commander">
-<title>Daily Command Deck â€” Executive Commander OS</title>
+<title>Daily Command Deck — Executive Commander OS</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -26,13 +26,13 @@ if ('caches' in window) {
 }
 </script>
 <style>
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   COMMANDER OS  â€“  WORLD-CLASS DESIGN SYSTEM
+/* ══════════════════════════════════════════════════════════════════
+   COMMANDER OS  –  WORLD-CLASS DESIGN SYSTEM
    Inspired by Linear, Vercel, and Notion's precision aesthetics.
    Dark-first. Glassy. Spacious. Presidential.
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+══════════════════════════════════════════════════════════════════ */
 
-/* â”€â”€ DESIGN TOKENS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── DESIGN TOKENS ───────────────────────────────────────────────── */
 :root {
   /* Surfaces */
   --bg:            #05070d;
@@ -51,7 +51,7 @@ if ('caches' in window) {
   --line-2:        rgba(255,255,255,0.12);
   --line-3:        rgba(255,255,255,0.20);
 
-  /* Accent â€“ vivid indigo */
+  /* Accent – vivid indigo */
   --acc:           #6366f1;
   --acc-dim:       rgba(99,102,241,0.18);
   --acc-glow:      rgba(99,102,241,0.40);
@@ -108,7 +108,7 @@ if ('caches' in window) {
   --ok-glow:     rgba(5,150,105,0.2);
 }
 
-/* â”€â”€ RESET & BASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── RESET & BASE ─────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   width: 100%; min-height: 100vh;
@@ -121,7 +121,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* â”€â”€ PIN LOCK SCREEN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── PIN LOCK SCREEN ──────────────────────────────────────────────── */
 #lockScreen {
   position: fixed; inset: 0; z-index: 999999;
   background:
@@ -179,7 +179,7 @@ html, body {
   min-height: 20px; text-align: center; letter-spacing: 0.2px;
 }
 
-/* â”€â”€ APP SHELL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── APP SHELL ────────────────────────────────────────────────────── */
 #mainApp {
   width: 100%; max-width: 1140px; margin: 0 auto;
   padding: 20px 20px 100px;
@@ -188,7 +188,7 @@ html, body {
 @media (min-width: 768px) { #mainApp { padding: 28px 32px 110px; } }
 @media (min-width: 1200px) { #mainApp { padding: 32px 40px 120px; } }
 
-/* â”€â”€ HEADER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── HEADER ───────────────────────────────────────────────────────── */
 .deck-head {
   display: flex; align-items: center; justify-content: space-between;
   padding-bottom: 20px; margin-bottom: 24px;
@@ -222,7 +222,7 @@ html, body {
 }
 .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-/* â”€â”€ BUTTONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── BUTTONS ──────────────────────────────────────────────────────── */
 .icon-btn {
   height: 36px; padding: 0 13px; border-radius: var(--r-sm);
   border: 1px solid var(--line-2); background: var(--surf-2); color: var(--ink-2);
@@ -236,7 +236,7 @@ html, body {
 }
 .icon-btn:active { transform: scale(0.97); }
 
-/* â”€â”€ MAIN NAVIGATION TABS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── MAIN NAVIGATION TABS ─────────────────────────────────────────── */
 .view-nav {
   display: flex; background: var(--surf); padding: 4px; border-radius: 15px;
   border: 1px solid var(--line); margin-bottom: 24px; gap: 3px;
@@ -257,7 +257,7 @@ html, body {
   font-weight: 700;
 }
 
-/* â”€â”€ CARDS â€“ BASE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── CARDS – BASE ─────────────────────────────────────────────────── */
 .deck-card {
   background: var(--surf); border: 1px solid var(--line);
   border-radius: var(--r); padding: 22px;
@@ -274,7 +274,7 @@ html, body {
   letter-spacing: -0.2px;
 }
 
-/* â”€â”€ PACE TICKER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── PACE TICKER ──────────────────────────────────────────────────── */
 .pace-ticker {
   background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(16,185,129,0.06) 100%);
   border: 1px solid rgba(99,102,241,0.25);
@@ -326,7 +326,7 @@ html, body {
   border-radius: 10px; transition: width 0.5s ease;
 }
 
-/* â”€â”€ FAST CHIPS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── FAST CHIPS ───────────────────────────────────────────────────── */
 .fast-chips-row {
   display: flex; align-items: center; gap: 8px;
   overflow-x: auto; padding-bottom: 2px; margin-bottom: 20px;
@@ -345,7 +345,7 @@ html, body {
 }
 .fast-chip:active { transform: scale(0.96); }
 
-/* â”€â”€ HERO COCKPIT CARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── HERO COCKPIT CARD ────────────────────────────────────────────── */
 .hero-card {
   background: var(--surf); border: 1px solid var(--line-2);
   border-radius: var(--r); padding: 24px; margin-bottom: 20px;
@@ -394,7 +394,7 @@ html, body {
 }
 .hero-next-val { color: var(--ink); font-weight: 700; margin-left: 6px; }
 
-/* â”€â”€ 7-DAY SELECTOR BAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 7-DAY SELECTOR BAR ───────────────────────────────────────────── */
 .day-selector-bar {
   display: flex; gap: 8px; margin-bottom: 20px;
   overflow-x: auto; padding-bottom: 4px;
@@ -409,10 +409,10 @@ html, body {
 }
 .day-btn:hover { border-color: var(--acc); color: var(--ink); background: var(--surf-hover); }
 .day-btn.active { background: var(--acc); border-color: var(--acc); color: #fff; box-shadow: 0 4px 14px var(--acc-glow); font-weight: 700; }
-.day-btn.is-today .day-name::after { content: 'â€¢'; font-size: 10px; color: var(--ok); margin-left: 3px; }
+.day-btn.is-today .day-name::after { content: '•'; font-size: 10px; color: var(--ok); margin-left: 3px; }
 .day-btn.active.is-today .day-name::after { color: rgba(255,255,255,0.7); }
 
-/* â”€â”€ TIME BANK â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── TIME BANK ────────────────────────────────────────────────────── */
 .time-bank-card {
   background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(99,102,241,0.08) 100%);
   border: 1px solid rgba(16,185,129,0.3); border-radius: var(--r);
@@ -438,7 +438,7 @@ html, body {
   display: flex; align-items: center; gap: 12px;
 }
 
-/* â”€â”€ TIMELINE / TIMEBLOCK CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── TIMELINE / TIMEBLOCK CARDS ───────────────────────────────────── */
 .timeline-card-wrapper {
   background: var(--surf); border: 1px solid var(--line);
   border-radius: var(--r); padding: 22px; margin-bottom: 20px;
@@ -531,18 +531,18 @@ html, body {
 .t-card-box:hover .chk-circle { border-color: var(--ok); transform: scale(1.08); }
 .time-item.is-done .chk-circle { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 10px var(--ok-glow); }
 .chk-circle::after {
-  content: 'âœ“'; color: #fff; font-size: 12px; font-weight: 800;
+  content: '✓'; color: #fff; font-size: 12px; font-weight: 800;
   opacity: 0; transform: scale(0.4); transition: all 0.15s;
 }
 .time-item.is-done .chk-circle::after { opacity: 1; transform: scale(1); }
 
-/* â”€â”€ 2-COL GRID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── 2-COL GRID ───────────────────────────────────────────────────── */
 .grid-2col {
   display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px;
 }
 @media (min-width: 820px) { .grid-2col { grid-template-columns: 1fr 1fr; } }
 
-/* â”€â”€ WEEKLY TARGETS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── WEEKLY TARGETS ───────────────────────────────────────────────── */
 .target-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--surf-2); border: 1px solid var(--line);
@@ -563,7 +563,7 @@ html, body {
 }
 .btn-step:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-dim); }
 
-/* â”€â”€ HABITS GRID â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── HABITS GRID ──────────────────────────────────────────────────── */
 .habits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .habit-tile {
   background: var(--surf-2); border: 1px solid var(--line);
@@ -576,7 +576,7 @@ html, body {
 .habit-icon { font-size: 1.2rem; flex-shrink: 0; }
 .habit-name { font-weight: 700; font-size: 0.82rem; color: var(--ink); }
 
-/* â”€â”€ STRATEGIC GOALS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── STRATEGIC GOALS ──────────────────────────────────────────────── */
 #viewGoals { display: none; }
 .goals-hero {
   background: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(139,92,246,0.08) 100%);
@@ -613,7 +613,7 @@ html, body {
 .goal-bar-fill { height: 100%; border-radius: 8px; transition: width 0.3s; background: linear-gradient(90deg, var(--acc), #a855f7); }
 .goal-steppers-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-/* â”€â”€ HEALTH & BIO-DECK â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── HEALTH & BIO-DECK ────────────────────────────────────────────── */
 #viewHealth { display: none; }
 .health-hero {
   background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(5,150,105,0.06) 100%);
@@ -638,7 +638,7 @@ html, body {
 }
 .water-quick-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* â”€â”€ ANALYTICS & HISTORY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── ANALYTICS & HISTORY ──────────────────────────────────────────── */
 #viewHistory { display: none; }
 .heatmap-card {
   background: var(--surf); border: 1px solid var(--line);
@@ -659,7 +659,7 @@ html, body {
 .hm-cell.mod   { background: rgba(245,158,11,0.18); border-color: var(--warn); color: #fde68a; }
 .hm-cell.low   { background: rgba(244,63,94,0.12);  border-color: rgba(244,63,94,0.3); color: var(--ink-2); }
 
-/* â”€â”€ BEAST MODE BUTTON â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── BEAST MODE BUTTON ────────────────────────────────────────────── */
 .btn-beast-ignite {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: #fff; border: 1px solid rgba(248,113,113,0.5); border-radius: var(--r-sm);
@@ -695,7 +695,7 @@ html, body {
   border-radius: var(--r-sm); padding: 13px 16px;
 }
 
-/* â”€â”€ CREATOR STUDIO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── CREATOR STUDIO ───────────────────────────────────────────────── */
 #viewStudio { display: none; }
 
 .studio-platform-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
@@ -761,7 +761,7 @@ html, body {
   background: rgba(255,255,255,0.08);
 }
 
-/* â”€â”€ SWIPE DECK â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── SWIPE DECK ───────────────────────────────────────────────────── */
 .deck-filter-bar {
   display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
@@ -829,7 +829,7 @@ html, body {
 }
 .btn-swipe-like:hover { transform: scale(1.16); box-shadow: 0 0 32px rgba(16,185,129,0.6); }
 
-/* â”€â”€ VAULT / PIPELINE CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── VAULT / PIPELINE CARDS ───────────────────────────────────────── */
 .vault-hero-card {
   background: var(--surf); border: 1px solid var(--line);
   border-radius: var(--r); padding: 24px; margin-bottom: 20px;
@@ -947,7 +947,7 @@ html, body {
   border: 1px solid rgba(239,68,68,0.4); border-radius: 20px; padding: 3px 11px;
   font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
 }
-.live-badge-pulsing::before { content: 'â—'; font-size: 9px; color: #ef4444; animation: blink 1.5s infinite; }
+.live-badge-pulsing::before { content: '●'; font-size: 9px; color: #ef4444; animation: blink 1.5s infinite; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
 .vault-item {
@@ -963,7 +963,7 @@ html, body {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
 
-/* â”€â”€ MODALS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── MODALS ───────────────────────────────────────────────────────── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 99999;
   background: rgba(0,0,0,0.7); backdrop-filter: blur(12px);
@@ -1009,7 +1009,7 @@ html, body {
 }
 .btn-save-modal:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--acc-glow); }
 
-/* â”€â”€ TOAST â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── TOAST ────────────────────────────────────────────────────────── */
 #toastEl {
   position: fixed; bottom: 28px; left: 50%;
   transform: translateX(-50%) translateY(100px);
@@ -1023,26 +1023,26 @@ html, body {
 }
 #toastEl.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-/* â”€â”€ CONFETTI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── CONFETTI ─────────────────────────────────────────────────────── */
 #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999999; }
 
-/* â”€â”€ SCROLLBAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── SCROLLBAR ────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--line-3); }
 
-/* â”€â”€ SELECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── SELECTION ────────────────────────────────────────────────────── */
 ::selection { background: var(--acc-dim); color: var(--acc-2); }
 
-/* â”€â”€ UTILITY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── UTILITY ──────────────────────────────────────────────────────── */
 .text-muted   { color: var(--ink-2); }
 .text-xs      { font-size: 0.75rem; }
 .font-mono    { font-family: 'JetBrains Mono', monospace; }
 .font-display { font-family: 'Bricolage Grotesque', sans-serif; }
 
 
-/* â”€â”€ BROWSE MODE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── BROWSE MODE ──────────────────────────────────────────────────── */
 #deckBrowseContainer {
   display: none;
 }
@@ -1154,7 +1154,7 @@ html, body {
 .deck-mode-btn.active { background: var(--acc); color: #fff; font-weight: 800; }
 
 
-/* â”€â”€ CATEGORY PILLS & TIER BAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── CATEGORY PILLS & TIER BAR ────────────────────────────────────── */
 .category-pills-bar {
   display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; margin-bottom: 8px;
   -ms-overflow-style: none; scrollbar-width: none;
@@ -1211,7 +1211,7 @@ html, body {
   background: rgba(255,255,255,0.06); color: var(--ink-2); border: 1px solid var(--line);
 }
 
-/* â”€â”€ RESPONSIVE PAGINATION BAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── RESPONSIVE PAGINATION BAR ────────────────────────────────────── */
 .pagination-wrapper {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   flex-wrap: wrap; width: 100%; max-width: 100%; box-sizing: border-box; padding: 18px 0;
@@ -1292,16 +1292,16 @@ html, body {
 <body>
 
 <canvas id="confettiCanvas"></canvas>
-<div id="toastEl"><span>âš¡</span> <span id="toastMsg">Notification</span></div>
+<div id="toastEl"><span>⚡</span> <span id="toastMsg">Notification</span></div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <!--  PIN LOCK SCREEN (PERMANENT SERVER VERIFICATION)                         -->
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <div id="lockScreen">
   <div class="pin-brand">
-    <span>âš¡</span> COMMANDER OS
+    <span>⚡</span> COMMANDER OS
   </div>
-  <div class="pin-sub">Executive Cockpit â€” Enter Access PIN</div>
+  <div class="pin-sub">Executive Cockpit — Enter Access PIN</div>
   
   <div class="pin-dots">
     <div class="pin-dot" id="dot0"></div>
@@ -1324,15 +1324,15 @@ html, body {
     <button class="pin-btn" onclick="pressPin('9')">9</button>
     <button class="pin-btn action" onclick="pressPin('clear')">C</button>
     <button class="pin-btn" onclick="pressPin('0')">0</button>
-    <button class="pin-btn action" onclick="pressPin('del')">âŒ«</button>
+    <button class="pin-btn action" onclick="pressPin('del')">⌫</button>
   </div>
 
   <div id="pinError"></div>
 </div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <!--  MAIN APPLICATION SHELL                                                -->
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <div id="mainApp">
   
   <!-- HEADER -->
@@ -1346,26 +1346,26 @@ html, body {
     </div>
     
     <div class="head-actions">
-            <button class="btn-beast-ignite" onclick="openBeastModal()" title="Emergency Reality Check & Anti-Laziness Protocol">ðŸ”¥ BEAST MODE</button>
+            <button class="btn-beast-ignite" onclick="openBeastModal()" title="Emergency Reality Check & Anti-Laziness Protocol">🔥 BEAST MODE</button>
       <div class="deck-clock" id="clockEl">00:00:00</div>
-      <button class="icon-btn" onclick="toggleBeamBox()" title="Cross-Device Clipboard">âš¡ Beam</button>
-      <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Security">âš™ï¸</button>
-      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">ðŸŒ“</button>
+      <button class="icon-btn" onclick="toggleBeamBox()" title="Cross-Device Clipboard">⚡ Beam</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Security">⚙️</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">🌓</button>
     </div>
   </header>
 
   <!-- 4-VIEW SWITCHER -->
   <nav class="view-nav">
-    <button class="v-tab active" id="vTabLive" onclick="switchView('live')">âš¡ Live Cockpit</button>
-    <button class="v-tab" id="vTabStudio" onclick="switchView('studio')">ðŸŽ¬ Creator Studio</button>
-    <button class="v-tab" id="vTabGoals" onclick="switchView('goals')">ðŸŽ¯ Strategic Goals</button>
-    <button class="v-tab" id="vTabHealth" onclick="switchView('health')">ðŸŒ¿ Health & Bio-Deck</button>
-    <button class="v-tab" id="vTabHistory" onclick="switchView('history')">ðŸ“Š Analytics & History</button>
+    <button class="v-tab active" id="vTabLive" onclick="switchView('live')">⚡ Live Cockpit</button>
+    <button class="v-tab" id="vTabStudio" onclick="switchView('studio')">🎬 Creator Studio</button>
+    <button class="v-tab" id="vTabGoals" onclick="switchView('goals')">🎯 Strategic Goals</button>
+    <button class="v-tab" id="vTabHealth" onclick="switchView('health')">🌿 Health & Bio-Deck</button>
+    <button class="v-tab" id="vTabHistory" onclick="switchView('history')">📊 Analytics & History</button>
   </nav>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
   <!--  VIEW 1: LIVE COCKPIT                                                  -->
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="viewLive">
     
     <!-- MATHEMATICAL PACE & DEFICIT BAR (THE CORE METRIC ENGINE) -->
@@ -1373,7 +1373,7 @@ html, body {
       <div class="pace-header">
         <div class="pace-title-group">
           <span class="pace-label">Real-Time Schedule Pace</span>
-          <span class="pace-badge on-track" id="paceBadge">ðŸŸ¢ On Track</span>
+          <span class="pace-badge on-track" id="paceBadge">🟢 On Track</span>
         </div>
         <div style="font-size:0.82rem;font-weight:700;color:var(--mut)" id="paceAdvisory">
           Calculating velocity...
@@ -1416,20 +1416,20 @@ html, body {
 
     <!-- FAST CHIPS ROW (WATER & BIO LOG) -->
     <div class="fast-chips-row">
-      <button class="fast-chip" onclick="quickAddWater(250)">ðŸ’§ +250ml Water</button>
-      <button class="fast-chip" onclick="quickAddWater(500)">ðŸ’§ +500ml Water</button>
-      <button class="fast-chip" onclick="quickSetEnergy(5)">âš¡ Energy: Peak (5/5)</button>
-      <button class="fast-chip" onclick="quickSetEnergy(3)">âš¡ Energy: Good (3/5)</button>
-      <button class="fast-chip" style="background:var(--acc);color:#fff;border-color:var(--acc)" onclick="openDecisionRadar()">ðŸŽ¯ What Should I Create Next?</button>
-      <button class="fast-chip" onclick="switchView('goals')">ðŸŽ¯ Check Goals</button>
-      <button class="fast-chip" onclick="switchView('history')">ðŸ“Š View 30-Day Heatmap</button>
+      <button class="fast-chip" onclick="quickAddWater(250)">💧 +250ml Water</button>
+      <button class="fast-chip" onclick="quickAddWater(500)">💧 +500ml Water</button>
+      <button class="fast-chip" onclick="quickSetEnergy(5)">⚡ Energy: Peak (5/5)</button>
+      <button class="fast-chip" onclick="quickSetEnergy(3)">⚡ Energy: Good (3/5)</button>
+      <button class="fast-chip" style="background:var(--acc);color:#fff;border-color:var(--acc)" onclick="openDecisionRadar()">🎯 What Should I Create Next?</button>
+      <button class="fast-chip" onclick="switchView('goals')">🎯 Check Goals</button>
+      <button class="fast-chip" onclick="switchView('history')">📊 View 30-Day Heatmap</button>
     </div>
 
     <!-- QUICK BEAM BOX -->
     <section class="beam-box" id="beamSection" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <h3 style="margin:0;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:6px">
-          <span>âš¡</span> Quick Beam (PC â†” Phone Instant Sync)
+          <span>⚡</span> Quick Beam (PC ↔ Phone Instant Sync)
         </h3>
         <span id="beamStatus" style="font-size:0.75rem;color:var(--acc);font-weight:700">Live</span>
       </div>
@@ -1448,7 +1448,7 @@ html, body {
         <span style="font-weight:700;font-size:0.88rem;color:var(--ink)" id="heroLiveAlertText">TikTok Live scheduled at 20:00!</span>
       </div>
       <button class="fast-chip" style="background:#ef4444;color:#fff;border-color:#ef4444;font-size:0.75rem;padding:4px 10px" onclick="switchView('studio');scrollToElement('secLiveBroadcasts')">
-        View Talking Points âž¡ï¸
+        View Talking Points ➡️
       </button>
     </div>
 
@@ -1467,12 +1467,12 @@ html, body {
 
       <div class="hero-actions">
         <button class="btn-complete-hero" id="heroCompleteBtn" onclick="completeCurrentOrNearestBlock()">
-          <span>âœ“</span> Complete Sprint
+          <span>✓</span> Complete Sprint
         </button>
         <button class="btn-beast-ignite" onclick="openBeastModal()" title="Anti-Laziness Ignition">
-          âš¡ Ignite Energy
+          ⚡ Ignite Energy
         </button>
-        <span style="font-size:0.82rem;color:var(--mut);font-weight:600" id="heroTimeRange">00:00 â€“ 00:00</span>
+        <span style="font-size:0.82rem;color:var(--mut);font-weight:600" id="heroTimeRange">00:00 – 00:00</span>
       </div>
 
       <div class="hero-next-bar">
@@ -1489,7 +1489,7 @@ html, body {
     <div id="timeBankBanner" style="display:none" class="time-bank-card">
       <div class="tb-top">
         <div style="display:flex;align-items:center;gap:12px">
-          <div class="tb-icon">ðŸ¦</div>
+          <div class="tb-icon">🏦</div>
           <div>
             <div style="font-size:0.75rem;font-weight:800;color:var(--ok);text-transform:uppercase;letter-spacing:0.5px">Time Bank & Advance Execution</div>
             <h3 style="margin:2px 0 0;font-size:1.15rem;font-weight:800;color:var(--ink)" id="tbTitle">Working in Advance</h3>
@@ -1502,14 +1502,14 @@ html, body {
       </p>
       <div class="tb-stats-row">
         <div class="tb-stat-pill">
-          <span style="font-size:1.2rem">ðŸ›Œ</span>
+          <span style="font-size:1.2rem">🛌</span>
           <div>
             <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Earned Sleep-In Wakeup</div>
             <div style="font-weight:800;font-size:0.95rem;color:var(--ink)" id="tbSleepInVal">05:30 AM (Standard)</div>
           </div>
         </div>
         <div class="tb-stat-pill">
-          <span style="font-size:1.2rem">ðŸŽ®</span>
+          <span style="font-size:1.2rem">🎮</span>
           <div>
             <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Guilt-Free Leisure Earned</div>
             <div style="font-weight:800;font-size:0.95rem;color:var(--ok)" id="tbLeisureVal">+0.0 Hours</div>
@@ -1526,8 +1526,8 @@ html, body {
           <span style="font-size:0.8rem;color:var(--mut);font-weight:700" id="timelineProgress">0 / 0 Done</span>
         </div>
         <div class="timeline-actions">
-          <button class="icon-btn" onclick="openAddBlockModal()">âž• Add Timeblock</button>
-          <button class="icon-btn" onclick="resetScheduleDefaults()" title="Reset to recommended defaults">â†º</button>
+          <button class="icon-btn" onclick="openAddBlockModal()">➕ Add Timeblock</button>
+          <button class="icon-btn" onclick="resetScheduleDefaults()" title="Reset to recommended defaults">↺</button>
         </div>
       </div>
 
@@ -1539,8 +1539,8 @@ html, body {
       <!-- WEEKLY TARGETS -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸŽ¯</span> Weekly Output Targets</h3>
-          <button class="icon-btn" onclick="openAddTargetModal()" style="height:30px;padding:0 8px;font-size:0.78rem">âž• Add</button>
+          <h3 class="deck-card-title"><span>🎯</span> Weekly Output Targets</h3>
+          <button class="icon-btn" onclick="openAddTargetModal()" style="height:30px;padding:0 8px;font-size:0.78rem">➕ Add</button>
         </div>
         <div id="targetsGrid" style="display:flex;flex-direction:column;gap:8px"></div>
       </section>
@@ -1548,8 +1548,8 @@ html, body {
       <!-- KEYSTONE HABITS -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>âš¡</span> Keystone Daily Habits</h3>
-          <button class="icon-btn" onclick="openHabitConfigModal()" style="height:30px;padding:0 8px;font-size:0.78rem">âš™ï¸ Config</button>
+          <h3 class="deck-card-title"><span>⚡</span> Keystone Daily Habits</h3>
+          <button class="icon-btn" onclick="openHabitConfigModal()" style="height:30px;padding:0 8px;font-size:0.78rem">⚙️ Config</button>
         </div>
         <div class="habits-grid" id="habitsGrid"></div>
       </section>
@@ -1560,7 +1560,7 @@ html, body {
       <!-- REVENUE TRACKER -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸ’°</span> Revenue Tracker</h3>
+          <h3 class="deck-card-title"><span>💰</span> Revenue Tracker</h3>
           <span style="font-size:0.82rem;font-weight:700;color:var(--ok)" id="mToday">UGX 0</span>
         </div>
         
@@ -1591,7 +1591,7 @@ html, body {
       <!-- TOP 3 PRIORITIES -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸ‘‘</span> Today's Top 3 Non-Negotiables</h3>
+          <h3 class="deck-card-title"><span>👑</span> Today's Top 3 Non-Negotiables</h3>
           <span style="font-size:0.78rem;color:var(--mut)">Must Win Today</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
@@ -1613,105 +1613,105 @@ html, body {
 
   </div>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-  <!--  VIEW: ðŸŽ¬ CREATOR STUDIO & CONTENT PIPELINE (WITH STRICT WIP CAPS)     -->
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW: 🎬 CREATOR STUDIO & CONTENT PIPELINE (WITH STRICT WIP CAPS)     -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="viewStudio">
 
-    <!-- ðŸŒŸ DUAL PLATFORM COMMAND HEADER (TIKTOK VS YOUTUBE) -->
+    <!-- 🌟 DUAL PLATFORM COMMAND HEADER (TIKTOK VS YOUTUBE) -->
     <div class="studio-platform-bar">
       <button class="studio-plat-pill active tiktok" id="pillPlatTikTok" onclick="switchStudioPlatform('tiktok')">
-        <span class="plat-pill-icon">ðŸ“±</span>
+        <span class="plat-pill-icon">📱</span>
         <span class="plat-pill-text">
           <strong>TikTok & Shorts Studio</strong>
-          <small>30â€“60s Quick Tips â€¢ 3-Sec Hooks â€¢ High-Retention Execution</small>
+          <small>30–60s Quick Tips • 3-Sec Hooks • High-Retention Execution</small>
         </span>
         <span class="plat-pill-badge" id="badgePlatTikTok">1,956 Curated Ideas</span>
       </button>
       <button class="studio-plat-pill youtube" id="pillPlatYouTube" onclick="switchStudioPlatform('youtube')">
-        <span class="plat-pill-icon">â–¶ï¸</span>
+        <span class="plat-pill-icon">▶️</span>
         <span class="plat-pill-text">
           <strong>YouTube Studio</strong>
-          <small>Long-Form Guides â€¢ Masterclasses â€¢ Series Franchises</small>
+          <small>Long-Form Guides • Masterclasses • Series Franchises</small>
         </span>
         <span class="plat-pill-badge" id="badgePlatYouTube">12 Blueprints</span>
       </button>
     </div>
 
-    <!-- ðŸŒŸ SPACIOUS SUB-NAVIGATION (CALM, UNCLUTTERED, FOCUSED) -->
+    <!-- 🌟 SPACIOUS SUB-NAVIGATION (CALM, UNCLUTTERED, FOCUSED) -->
     <nav class="studio-subnav">
       <button class="studio-subtab active" id="subTabDeck" onclick="switchStudioTab('deck')">
-        <span>ðŸŽ´</span> AI Swipe & Discovery Deck
+        <span>🎴</span> AI Swipe & Discovery Deck
         <span class="badge" id="subBadgeDeck">Queue</span>
       </button>
       <button class="studio-subtab" id="subTabVault" onclick="switchStudioTab('vault')">
-        <span>ðŸ’¡</span> Ideas Vault
+        <span>💡</span> Ideas Vault
         <span class="badge" id="subBadgeVault">0</span>
       </button>
       <button class="studio-subtab" id="subTabPipeline" onclick="switchStudioTab('pipeline')">
-        <span>ðŸŽ¬</span> Production Pipeline
+        <span>🎬</span> Production Pipeline
         <span class="badge" id="subBadgePipeline">0</span>
       </button>
       <button class="studio-subtab" id="subTabSeries" onclick="switchStudioTab('series')">
-        <span>ðŸ“š</span> Series & Live Shows
+        <span>📚</span> Series & Live Shows
       </button>
     </nav>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-    <!--  SUB-VIEW 1: ðŸŽ´ AI SWIPE & DISCOVERY DECK                              -->
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  SUB-VIEW 1: 🎴 AI SWIPE & DISCOVERY DECK                              -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
     <div id="studioSubViewDeck">
       <!-- Deck Sub-Filter Pills & Search -->
       <div class="deck-filter-bar">
         <div class="deck-status-tabs">
           <button class="fast-chip active" id="btnDeckFilterInbox" onclick="setDeckFilter('inbox')">
-            ðŸ“¥ Unreviewed (<span id="cntDeckInbox">0</span>)
+            📥 Unreviewed (<span id="cntDeckInbox">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterAmazing" onclick="setDeckFilter('amazing')">
-            ðŸ”¥ Must Create (<span id="cntDeckAmazing">0</span>)
+            🔥 Must Create (<span id="cntDeckAmazing">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterMaybe" onclick="setDeckFilter('maybe')">
-            ðŸ¤” Maybe (<span id="cntDeckMaybe">0</span>)
+            🤔 Maybe (<span id="cntDeckMaybe">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterRejected" onclick="setDeckFilter('rejected')">
-            âŒ Discarded (<span id="cntDeckRejected">0</span>)
+            ❌ Discarded (<span id="cntDeckRejected">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterAll" onclick="setDeckFilter('all')">
-            ðŸŒŸ All Ideas (<span id="cntDeckTotal">0</span>)
+            🌟 All Ideas (<span id="cntDeckTotal">0</span>)
           </button>
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input type="text" id="deckSearchInput" class="form-input" style="min-width:160px;padding:6px 12px;font-size:0.82rem" placeholder="ðŸ” Search ideas & hooks..." oninput="onDeckSearchChange()">
+          <input type="text" id="deckSearchInput" class="form-input" style="min-width:160px;padding:6px 12px;font-size:0.82rem" placeholder="🔍 Search ideas & hooks..." oninput="onDeckSearchChange()">
           <div class="deck-mode-group">
-            <button class="deck-mode-btn active" id="btnModeSwipe" onclick="setDeckMode('swipe')" title="One card at a time">ðŸŽ´ Swipe</button>
-            <button class="deck-mode-btn" id="btnModeBrowse" onclick="setDeckMode('browse')" title="Fast scrollable list">ðŸ“ƒ Browse</button>
-            <button class="deck-mode-btn" id="btnModeGrid" onclick="setDeckMode('grid')" title="Grid scan view">ðŸ“‹ Grid</button>
+            <button class="deck-mode-btn active" id="btnModeSwipe" onclick="setDeckMode('swipe')" title="One card at a time">🎴 Swipe</button>
+            <button class="deck-mode-btn" id="btnModeBrowse" onclick="setDeckMode('browse')" title="Fast scrollable list">📄 Browse</button>
+            <button class="deck-mode-btn" id="btnModeGrid" onclick="setDeckMode('grid')" title="Grid scan view">📋 Grid</button>
           </div>
         </div>
       </div>
 
-      <!-- ðŸŒŸ INTERACTIVE CONTENT CATEGORY PILLS (8 HIGH-IMPACT PILLARS) -->
+      <!-- 🌟 INTERACTIVE CONTENT CATEGORY PILLS (8 HIGH-IMPACT PILLARS) -->
       <div class="category-pills-bar" id="catPillsBar">
-        <button class="cat-pill active" onclick="setDeckCategory('all')">ðŸŒŸ All Categories</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸ“± Hidden Android Settings')">ðŸ“± Hidden Android</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸ“¸ Camera & Photo Tricks')">ðŸ“¸ Camera & Photo</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸŒ Secret Websites')">ðŸŒ Secret Websites</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸ”’ Privacy & WhatsApp')">ðŸ”’ Privacy & WhatsApp</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸ¤– AI & Automation')">ðŸ¤– AI & Automation</button>
-        <button class="cat-pill" onclick="setDeckCategory('âš¡ Speed, Storage & Battery')">âš¡ Speed & Battery</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸŽ® Gaming & Audio')">ðŸŽ® Gaming & Audio</button>
-        <button class="cat-pill" onclick="setDeckCategory('ðŸ› ï¸ Rare & Must-Have Apps')">ðŸ› ï¸ Rare Apps</button>
+        <button class="cat-pill active" onclick="setDeckCategory('all')">🌟 All Categories</button>
+        <button class="cat-pill" onclick="setDeckCategory('📱 Hidden Android Settings')">📱 Hidden Android</button>
+        <button class="cat-pill" onclick="setDeckCategory('📸 Camera & Photo Tricks')">📸 Camera & Photo</button>
+        <button class="cat-pill" onclick="setDeckCategory('🌐 Secret Websites')">🌐 Secret Websites</button>
+        <button class="cat-pill" onclick="setDeckCategory('🔒 Privacy & WhatsApp')">🔒 Privacy & WhatsApp</button>
+        <button class="cat-pill" onclick="setDeckCategory('🤖 AI & Automation')">🤖 AI & Automation</button>
+        <button class="cat-pill" onclick="setDeckCategory('⚡ Speed, Storage & Battery')">⚡ Speed & Battery</button>
+        <button class="cat-pill" onclick="setDeckCategory('🎮 Gaming & Audio')">🎮 Gaming & Audio</button>
+        <button class="cat-pill" onclick="setDeckCategory('🛠️ Rare & Must-Have Apps')">🛠️ Rare Apps</button>
       </div>
 
-      <!-- ðŸŽ¯ VIRAL TIER PILLS (EASY VIRAL FILTERING) -->
+      <!-- 🎯 VIRAL TIER PILLS (EASY VIRAL FILTERING) -->
       <div class="tier-pills-bar" id="tierPillsBar">
         <span style="font-size:0.72rem;font-weight:700;color:var(--ink-3);display:flex;align-items:center;margin-right:4px">TIER:</span>
-        <button class="tier-pill active" onclick="setDeckTier('all')">ðŸ† All Tiers</button>
-        <button class="tier-pill tier-pill-s" onclick="setDeckTier('S-Tier')">ðŸ’Ž S-Tier Viral Gold (90+)</button>
-        <button class="tier-pill tier-pill-a" onclick="setDeckTier('A-Tier')">â­ A-Tier High Value (80-89)</button>
-        <button class="tier-pill tier-pill-b" onclick="setDeckTier('B-Tier')">âš¡ B-Tier Quick Tricks (70-79)</button>
-        <button class="tier-pill" onclick="setDeckTier('C-Tier')">ðŸ§ª C-Tier Niche (60-69)</button>
+        <button class="tier-pill active" onclick="setDeckTier('all')">🏆 All Tiers</button>
+        <button class="tier-pill tier-pill-s" onclick="setDeckTier('S-Tier')">💎 S-Tier Viral Gold (90+)</button>
+        <button class="tier-pill tier-pill-a" onclick="setDeckTier('A-Tier')">⭐ A-Tier High Value (80-89)</button>
+        <button class="tier-pill tier-pill-b" onclick="setDeckTier('B-Tier')">⚡ B-Tier Quick Tricks (70-79)</button>
+        <button class="tier-pill" onclick="setDeckTier('C-Tier')">🧪 C-Tier Niche (60-69)</button>
       </div>
 
       <!-- SINGLE SWIPE CARD CONTAINER (FOCUS MODE) -->
@@ -1722,27 +1722,27 @@ html, body {
 
         <!-- Swipe Voting Controls -->
         <div class="swipe-action-bar" id="swipeActionBar">
-          <button class="btn-swipe-action btn-swipe-pass" onclick="voteCurrentCard('rejected')" title="Pass / Not Wanted (Key: 1 or â†)">
-            âœ•
+          <button class="btn-swipe-action btn-swipe-pass" onclick="voteCurrentCard('rejected')" title="Pass / Not Wanted (Key: 1 or ←)">
+            ✕
           </button>
-          <button class="btn-swipe-action btn-swipe-maybe" onclick="voteCurrentCard('maybe')" title="Maybe / Test Later (Key: 2 or â†“)">
-            ðŸ¤”
+          <button class="btn-swipe-action btn-swipe-maybe" onclick="voteCurrentCard('maybe')" title="Maybe / Test Later (Key: 2 or ↓)">
+            🤔
           </button>
-          <button class="btn-swipe-action btn-swipe-like" onclick="voteCurrentCard('amazing')" title="ðŸ”¥ MUST CREATE! (Key: 3 or â†’)">
-            ðŸ”¥
+          <button class="btn-swipe-action btn-swipe-like" onclick="voteCurrentCard('amazing')" title="🔥 MUST CREATE! (Key: 3 or →)">
+            🔥
           </button>
         </div>
 
         <!-- Secondary Action Row (Vault & Pipeline) -->
         <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
           <button class="btn-step" style="width:auto;padding:8px 16px;height:auto;font-size:0.82rem;background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(245,158,11,0.05));border-color:var(--warn);color:var(--ink)" onclick="addCurrentCardToVault()">
-            â­ Add Directly to Ideas Vault
+            ⭐ Add Directly to Ideas Vault
           </button>
           <button class="btn-step" style="width:auto;padding:8px 16px;height:auto;font-size:0.82rem;background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(192,132,252,0.15));border-color:var(--acc);color:#fff" onclick="addCurrentCardToPipeline()">
-            ðŸŽ¬ Send to Scripting Pipeline
+            🎬 Send to Scripting Pipeline
           </button>
           <button class="icon-btn" style="height:34px;padding:0 12px;font-size:0.75rem" onclick="undoLastCardVote()" title="Undo last vote">
-            â†º Undo
+            ↺ Undo
           </button>
         </div>
 
@@ -1762,38 +1762,38 @@ html, body {
         <div class="browse-search-bar">
           <input type="text" id="browseSearchInput" class="form-input"
             style="flex:1;min-width:200px;padding:8px 14px;font-size:0.85rem"
-            placeholder="ðŸ” Filter by title or hook..."
+            placeholder="🔍 Filter by title or hook..."
             oninput="renderBrowseList()">
           <span class="browse-count-label" id="browseCountLabel">0 ideas</span>
-          <span style="font-size:0.72rem;color:var(--ink-3)">â†‘â†“ navigate Â· 1 Pass Â· 2 Maybe Â· 3 ðŸ”¥</span>
+          <span style="font-size:0.72rem;color:var(--ink-3)">↑↓ navigate · 1 Pass · 2 Maybe · 3 🔥</span>
         </div>
         <div class="browse-list" id="browseListEl"></div>
         <div id="browsePaginationEl" style="display:flex;justify-content:center;gap:10px;margin-top:16px;align-items:center"></div>
       </div>
     </div>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-    <!--  SUB-VIEW 2: ðŸ’¡ SPACIOUS IDEAS VAULT                                   -->
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  SUB-VIEW 2: 💡 SPACIOUS IDEAS VAULT                                   -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
     <div id="studioSubViewVault" style="display:none">
       <div class="vault-hero-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div>
             <h3 style="margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;font-weight:800;color:var(--ink)" id="vaultHeroTitle">
-              ðŸ“± TikTok Master Ideas Vault
+              📱 TikTok Master Ideas Vault
             </h3>
             <p style="margin:0;font-size:0.85rem;color:var(--mut)" id="vaultHeroSub">
               Your distraction-free creative vault. All gold ideas from the swipe deck and your manual notes are preserved here.
             </p>
           </div>
           <button class="btn-complete-hero" style="background:var(--acc);color:#fff;width:auto;padding:10px 18px" onclick="openAddVaultIdeaModal()">
-            âž• Log New Idea
+            ➕ Log New Idea
           </button>
         </div>
 
         <!-- Search & Filter Controls -->
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-          <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:180px;padding:9px 14px;font-size:0.88rem" placeholder="ðŸ” Search vault by title or hook..." oninput="renderVault()">
+          <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:180px;padding:9px 14px;font-size:0.88rem" placeholder="🔍 Search vault by title or hook..." oninput="renderVault()">
           <select id="vaultPlatformFilter" class="form-select" style="flex:1;min-width:120px;padding:9px 12px;font-size:0.88rem" onchange="renderVault()">
             <option value="all">All Platforms</option>
             <option value="tiktok">TikTok</option>
@@ -1812,14 +1812,14 @@ html, body {
       <div id="vaultListContainer" class="vault-spacious-grid"></div>
     </div>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-    <!--  SUB-VIEW 3: ðŸŽ¬ PRODUCTION KANBAN PIPELINE                             -->
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  SUB-VIEW 3: 🎬 PRODUCTION KANBAN PIPELINE                             -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
     <div id="studioSubViewPipeline" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
         <div>
           <h3 style="margin:0 0 2px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;font-weight:800;color:var(--ink)" id="pipeHeading">
-            ðŸ“± Active TikTok Production Pipeline
+            📱 Active TikTok Production Pipeline
           </h3>
           <div style="font-size:0.8rem;color:var(--mut)">
             Strict WIP Limit: Max 2 in Scripting & Filming. Finish before starting new scripts.
@@ -1827,7 +1827,7 @@ html, body {
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-complete-hero" style="background:var(--cat-content);color:#0f172a;width:auto;padding:8px 16px;font-size:0.82rem" onclick="openAddVideoModal()">
-            âž• New Pipeline Video
+            ➕ New Pipeline Video
           </button>
         </div>
       </div>
@@ -1836,7 +1836,7 @@ html, body {
         <!-- Col 1: Ideas -->
         <div class="pipeline-col">
           <div class="pipeline-col-head">
-            <span>ðŸ’¡ 1. Ideas</span>
+            <span>💡 1. Ideas</span>
             <span class="wip-badge open" id="cntIdeas">0</span>
           </div>
           <div id="colIdeas" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
@@ -1845,11 +1845,11 @@ html, body {
         <!-- Col 2: Scripting (MAX 2 WIP) -->
         <div class="pipeline-col" style="border-color:rgba(192,132,252,0.3)">
           <div class="pipeline-col-head">
-            <span style="color:var(--cat-content)">ðŸ“ 2. Scripting</span>
+            <span style="color:var(--cat-content)">📑 2. Scripting</span>
             <span class="wip-badge open" id="cntScripting">0 / 2 Max</span>
           </div>
           <div id="wipWarnScript" style="display:none;background:rgba(239,68,68,0.15);color:var(--danger);font-size:0.75rem;padding:6px;border-radius:6px;font-weight:700">
-            ðŸ›‘ PIPELINE FULL! Film 1 video before scripting more.
+            🛑 PIPELINE FULL! Film 1 video before scripting more.
           </div>
           <div id="colScripting" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
         </div>
@@ -1857,7 +1857,7 @@ html, body {
         <!-- Col 3: Filming (MAX 2 WIP) -->
         <div class="pipeline-col" style="border-color:rgba(251,191,36,0.3)">
           <div class="pipeline-col-head">
-            <span style="color:var(--cat-ops)">ðŸŽ¥ 3. Filming</span>
+            <span style="color:var(--cat-ops)">📹 3. Filming</span>
             <span class="wip-badge open" id="cntFilming">0 / 2 Max</span>
           </div>
           <div id="colFilming" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
@@ -1866,7 +1866,7 @@ html, body {
         <!-- Col 4: Editing (MAX 2 WIP) -->
         <div class="pipeline-col" style="border-color:rgba(99,102,241,0.3)">
           <div class="pipeline-col-head">
-            <span style="color:var(--acc)">âœ‚ï¸ 4. Editing</span>
+            <span style="color:var(--acc)">✂️ 4. Editing</span>
             <span class="wip-badge open" id="cntEditing">0 / 2 Max</span>
           </div>
           <div id="colEditing" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
@@ -1875,7 +1875,7 @@ html, body {
         <!-- Col 5: Published -->
         <div class="pipeline-col" style="border-color:rgba(16,185,129,0.3)">
           <div class="pipeline-col-head">
-            <span style="color:var(--ok)">ðŸš€ 5. Live</span>
+            <span style="color:var(--ok)">🚀 5. Live</span>
             <span class="wip-badge open" id="cntLive">0</span>
           </div>
           <div id="colLive" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
@@ -1883,18 +1883,18 @@ html, body {
       </div>
     </div>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-    <!--  SUB-VIEW 4: ðŸ“š SERIES & LIVE BROADCASTS                               -->
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  SUB-VIEW 4: 📚 SERIES & LIVE BROADCASTS                               -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
     <div id="studioSubViewSeries" style="display:none">
       <!-- MULTI-PART SERIES & FRANCHISE TRACKER -->
       <section class="deck-card" style="margin-bottom:22px">
         <div class="deck-card-head">
           <div>
-            <h3 class="deck-card-title"><span>ðŸ“š</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
+            <h3 class="deck-card-title"><span>📚</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
             <div style="font-size:0.78rem;color:var(--mut)">Group episodes into sequential franchises. Always know which part is next!</div>
           </div>
-          <button class="icon-btn" onclick="openAddSeriesModal()">âž• Start New Series</button>
+          <button class="icon-btn" onclick="openAddSeriesModal()">➕ Start New Series</button>
         </div>
         <div class="series-grid" id="seriesGrid"></div>
       </section>
@@ -1905,11 +1905,11 @@ html, body {
           <div style="display:flex;align-items:center;gap:10px">
             <span class="live-badge-pulsing">BROADCAST RADAR</span>
             <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:#fca5a5">
-              ðŸ”´ Live Stream Command Center
+              🔴 Live Stream Command Center
             </h3>
           </div>
           <button class="icon-btn" style="background:rgba(239,68,68,0.25);border-color:#ef4444;color:#fff" onclick="openAddLiveModal()">
-            âž• Schedule Live Broadcast
+            ➕ Schedule Live Broadcast
           </button>
         </div>
         <p style="margin:0 0 12px;font-size:0.84rem;color:var(--mut)">
@@ -1923,7 +1923,7 @@ html, body {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
             <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:var(--ink)">
-              â±ï¸ 60-Minute Script Blueprint (Anti-Perfectionism Engine)
+              ⏱️ 60-Minute Script Blueprint (Anti-Perfectionism Engine)
             </h3>
             <div style="font-size:0.8rem;color:var(--mut)">
               Stop writing essays! A video only needs 3 bullet points, an aggressive hook, and a Flixon CTA.
@@ -1937,23 +1937,23 @@ html, body {
         <div id="blueprintDrawer" style="margin-top:14px">
           <div class="script-phases-grid">
             <div class="script-phase-card">
-              <div style="font-size:0.7rem;font-weight:800;color:var(--danger)">PHASE 1 (00:00 â€“ 10:00)</div>
-              <div style="font-weight:700;font-size:0.88rem">ðŸ”¥ The Curiosity Hook</div>
+              <div style="font-size:0.7rem;font-weight:800;color:var(--danger)">PHASE 1 (00:00 – 10:00)</div>
+              <div style="font-weight:700;font-size:0.88rem">🔥 The Curiosity Hook</div>
               <div style="font-size:0.75rem;color:var(--mut)">First 3-5 seconds must open a knowledge loop or tease payoff.</div>
             </div>
             <div class="script-phase-card">
-              <div style="font-size:0.7rem;font-weight:800;color:var(--cat-ops)">PHASE 2 (10:00 â€“ 40:00)</div>
-              <div style="font-weight:700;font-size:0.88rem">ðŸ’Ž 3 Core Pillars</div>
+              <div style="font-size:0.7rem;font-weight:800;color:var(--cat-ops)">PHASE 2 (10:00 – 40:00)</div>
+              <div style="font-weight:700;font-size:0.88rem">💎 3 Core Pillars</div>
               <div style="font-size:0.75rem;color:var(--mut)">Only bullet points! Speak naturally to camera; don't read words.</div>
             </div>
             <div class="script-phase-card">
-              <div style="font-size:0.7rem;font-weight:800;color:var(--ok)">PHASE 3 (40:00 â€“ 50:00)</div>
-              <div style="font-weight:700;font-size:0.88rem">ðŸš€ Flixon CTA</div>
+              <div style="font-size:0.7rem;font-weight:800;color:var(--ok)">PHASE 3 (40:00 – 50:00)</div>
+              <div style="font-weight:700;font-size:0.88rem">🚀 Flixon CTA</div>
               <div style="font-size:0.75rem;color:var(--mut)">Direct viewers to flixon.net to watch the full collection.</div>
             </div>
             <div class="script-phase-card">
-              <div style="font-size:0.7rem;font-weight:800;color:var(--acc)">PHASE 4 (50:00 â€“ 60:00)</div>
-              <div style="font-weight:700;font-size:0.88rem">ðŸŽ¬ Camera Checklist</div>
+              <div style="font-size:0.7rem;font-weight:800;color:var(--acc)">PHASE 4 (50:00 – 60:00)</div>
+              <div style="font-weight:700;font-size:0.88rem">🎬 Camera Checklist</div>
               <div style="font-size:0.75rem;color:var(--mut)">Thumbnail sketch, camera battery, mic check. Done is done!</div>
             </div>
           </div>
@@ -1972,14 +1972,14 @@ html, body {
       <div class="goals-head-row">
         <div>
           <h2 style="margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800">
-            ðŸŽ¯ Strategic Ambitions & Goals
+            🎯 Strategic Ambitions & Goals
           </h2>
           <p style="margin:0;font-size:0.88rem;color:var(--mut)">
             High-stakes quarterly and annual milestones. Every daily block ladders directly into these targets.
           </p>
         </div>
         <button class="btn-complete-hero" style="background:var(--acc)" onclick="openAddGoalModal()">
-          âž• Add Strategic Goal
+          ➕ Add Strategic Goal
         </button>
       </div>
 
@@ -1996,13 +1996,13 @@ html, body {
     <div class="goals-grid" id="goalsGrid"></div>
   </div>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-  <!--  VIEW 3: ðŸŒ¿ HEALTH & BIO-DECK                                          -->
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 3: 🌿 HEALTH & BIO-DECK                                          -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="viewHealth">
     <section class="health-hero">
       <h2 style="margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800">
-        ðŸŒ¿ Executive Bio-Deck & Energy Optimization
+        🌿 Executive Bio-Deck & Energy Optimization
       </h2>
       <p style="margin:0;font-size:0.88rem;color:var(--mut)">
         High executive output requires relentless energy management. Track hydration, sleep quality, and physical training.
@@ -2013,7 +2013,7 @@ html, body {
       <!-- HYDRATION COMMAND -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸ’§</span> Daily Hydration Target (3,000 ml)</h3>
+          <h3 class="deck-card-title"><span>💧</span> Daily Hydration Target (3,000 ml)</h3>
           <span style="font-size:0.85rem;font-weight:800;color:#38bdf8" id="waterAmountText">0 / 3000 ml</span>
         </div>
 
@@ -2039,7 +2039,7 @@ html, body {
       <!-- SLEEP & RECOVERY -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸ˜´</span> Sleep & Physical Recovery</h3>
+          <h3 class="deck-card-title"><span>😴</span> Sleep & Physical Recovery</h3>
           <span style="font-size:0.82rem;font-weight:700;color:var(--mut)" id="sleepDebtText">Target: 8.0 hrs</span>
         </div>
 
@@ -2051,10 +2051,10 @@ html, body {
         <div class="form-group">
           <label class="form-label">Sleep Quality Rating</label>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="fast-chip" onclick="setSleepQuality('restful')">ðŸ˜´ Deep & Restful</button>
-            <button class="fast-chip" onclick="setSleepQuality('energized')">âš¡ High Energy</button>
-            <button class="fast-chip" onclick="setSleepQuality('interrupted')">âš ï¸ Interrupted</button>
-            <button class="fast-chip" onclick="setSleepQuality('groggy')">â˜• Groggy / Deficit</button>
+            <button class="fast-chip" onclick="setSleepQuality('restful')">😴 Deep & Restful</button>
+            <button class="fast-chip" onclick="setSleepQuality('energized')">⚡ High Energy</button>
+            <button class="fast-chip" onclick="setSleepQuality('interrupted')">⚠️ Interrupted</button>
+            <button class="fast-chip" onclick="setSleepQuality('groggy')">☕ Groggy / Deficit</button>
           </div>
           <input type="hidden" id="healthSleepQuality">
         </div>
@@ -2065,7 +2065,7 @@ html, body {
       <!-- PHYSICAL WORKOUT & MOVEMENT -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>ðŸƒâ€â™‚ï¸</span> Workout & Training Session</h3>
+          <h3 class="deck-card-title"><span>🏃‍♂️‚ï¸</span> Workout & Training Session</h3>
           <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer">
             <input type="checkbox" id="chkWorkoutDone" onchange="saveHealthData()"> Done Today
           </label>
@@ -2074,10 +2074,10 @@ html, body {
         <div class="form-group">
           <label class="form-label">Training Type</label>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="fast-chip" onclick="setWorkoutType('Cardio / Run')">ðŸƒ Run</button>
-            <button class="fast-chip" onclick="setWorkoutType('Strength / Gym')">ðŸ‹ï¸ Gym</button>
-            <button class="fast-chip" onclick="setWorkoutType('Mobility / Walk')">ðŸš¶ Walk</button>
-            <button class="fast-chip" onclick="setWorkoutType('Rest Day')">ðŸ›Œ Active Rest</button>
+            <button class="fast-chip" onclick="setWorkoutType('Cardio / Run')">🏃 Run</button>
+            <button class="fast-chip" onclick="setWorkoutType('Strength / Gym')">🏋️ Gym</button>
+            <button class="fast-chip" onclick="setWorkoutType('Mobility / Walk')">🚶 Walk</button>
+            <button class="fast-chip" onclick="setWorkoutType('Rest Day')">🛌 Active Rest</button>
           </div>
           <input type="hidden" id="healthWorkoutType">
         </div>
@@ -2091,8 +2091,8 @@ html, body {
       <!-- ENERGY & MENTAL SHARPNESS -->
       <section class="deck-card">
         <div class="deck-card-head">
-          <h3 class="deck-card-title"><span>âš¡</span> Daily Energy Rating</h3>
-          <span style="font-size:0.85rem;font-weight:800;color:var(--acc)" id="energyRatingLabel">âš¡ 5 / 5 (Peak)</span>
+          <h3 class="deck-card-title"><span>⚡</span> Daily Energy Rating</h3>
+          <span style="font-size:0.85rem;font-weight:800;color:var(--acc)" id="energyRatingLabel">⚡ 5 / 5 (Peak)</span>
         </div>
 
         <div class="form-group">
@@ -2114,9 +2114,9 @@ html, body {
     </div>
   </div>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-  <!--  VIEW 4: ðŸ“Š ANALYTICS, 30-DAY HEATMAP & AUDIT HUB                       -->
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW 4: 📊 ANALYTICS, 30-DAY HEATMAP & AUDIT HUB                       -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
   <div id="viewHistory">
     
     <!-- 30-DAY MONTHLY HEATMAP MATRIX -->
@@ -2124,7 +2124,7 @@ html, body {
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
           <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;font-weight:800">
-            ðŸ“Š 30-Day Executive Output Matrix
+            📊 30-Day Executive Output Matrix
           </h2>
           <div style="font-size:0.8rem;color:var(--mut)">
             Click any day to audit performance, habits, revenue, and daily reflection.
@@ -2149,9 +2149,9 @@ html, body {
           <span class="pace-badge on-track" id="histScoreBadge">Elite Execution</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
-          <button class="icon-btn" onclick="stepHistoryDate(-1)">â—€ Prev Day</button>
+          <button class="icon-btn" onclick="stepHistoryDate(-1)">◀ Prev Day</button>
           <input type="date" id="historyDatePicker" class="form-input" style="padding:6px 10px;font-size:0.82rem" onchange="selectHistoryDate(this.value)">
-          <button class="icon-btn" onclick="stepHistoryDate(1)">Next Day â–¶</button>
+          <button class="icon-btn" onclick="stepHistoryDate(1)">Next Day ▶</button>
           <button class="icon-btn" onclick="selectHistoryDate(ymd())">Today</button>
         </div>
       </div>
@@ -2182,51 +2182,51 @@ html, body {
       <!-- Reflection Journal -->
       <div style="margin-top:14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <label class="form-label" style="margin:0">ðŸ“ Daily Executive Reflection & Evening Journal</label>
-          <span id="journalSaveStatus" style="font-size:0.75rem;color:var(--ok);font-weight:700">Auto-saved âœ“</span>
+          <label class="form-label" style="margin:0">📑 Daily Executive Reflection & Evening Journal</label>
+          <span id="journalSaveStatus" style="font-size:0.75rem;color:var(--ok);font-weight:700">Auto-saved ✓</span>
         </div>
         <textarea id="journalText" class="form-input" rows="4" placeholder="What went exceptionally well today? What bottlenecks did you encounter? What is the main priority for tomorrow?"></textarea>
       </div>
     </section>
 
-    <!-- ðŸŽ¯ "WHAT SHOULD I CREATE NEXT?" DECIDER BANNER -->
+    <!-- 🎯 "WHAT SHOULD I CREATE NEXT?" DECIDER BANNER -->
     <div class="decider-banner">
       <div style="display:flex;align-items:center;gap:12px">
-        <div style="font-size:1.6rem">ðŸ§­</div>
+        <div style="font-size:1.6rem">🧭</div>
         <div>
           <h4 style="margin:0 0 2px;font-size:1rem;color:var(--ink)">Feeling Lost? Not sure what to create today?</h4>
           <div style="font-size:0.8rem;color:var(--mut)">Our decision engine analyzes your unfinished series, upcoming lives, and weekly quotas to pick your exact priority.</div>
         </div>
       </div>
       <button class="btn-complete-hero" style="background:var(--acc);padding:8px 16px;font-size:0.85rem" onclick="openDecisionRadar()">
-        ðŸŽ¯ Tell Me What To Create Next
+        🎯 Tell Me What To Create Next
       </button>
     </div>
 
-    <!-- ðŸ“š MULTI-PART SERIES & FRANCHISE TRACKER -->
+    <!-- 📚 MULTI-PART SERIES & FRANCHISE TRACKER -->
     <section class="deck-card" id="secSeriesTracker" style="margin-bottom:22px">
       <div class="deck-card-head">
         <div>
-          <h3 class="deck-card-title"><span>ðŸ“š</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
+          <h3 class="deck-card-title"><span>📚</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
           <div style="font-size:0.78rem;color:var(--mut)">Group episodes into sequential franchises. Always know which part is next!</div>
         </div>
-        <button class="icon-btn" onclick="openAddSeriesModal()">âž• Start New Series</button>
+        <button class="icon-btn" onclick="openAddSeriesModal()">➕ Start New Series</button>
       </div>
 
       <div class="series-grid" id="seriesGrid"></div>
     </section>
 
-    <!-- ðŸ”´ LIVE BROADCAST & STREAM COMMAND CENTER -->
+    <!-- 🔴 LIVE BROADCAST & STREAM COMMAND CENTER -->
     <section class="live-stream-card" id="secLiveBroadcasts" style="margin-bottom:22px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <div style="display:flex;align-items:center;gap:10px">
           <span class="live-badge-pulsing">BROADCAST RADAR</span>
           <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:#fca5a5">
-            ðŸ”´ Live Stream Command Center
+            🔴 Live Stream Command Center
           </h3>
         </div>
         <button class="icon-btn" style="background:rgba(239,68,68,0.25);border-color:#ef4444;color:#fff" onclick="openAddLiveModal()">
-          âž• Schedule Live Broadcast
+          ➕ Schedule Live Broadcast
         </button>
       </div>
       <p style="margin:0 0 12px;font-size:0.84rem;color:var(--mut)">
@@ -2236,19 +2236,19 @@ html, body {
       <div id="liveStreamsContainer" style="display:flex;flex-direction:column;gap:10px"></div>
     </section>
 
-    <!-- ðŸ““ MASTER IDEAS VAULT (DIGITAL NOTEBOOK) -->
+    <!-- 📅 MASTER IDEAS VAULT (DIGITAL NOTEBOOK) -->
     <section class="deck-card" style="margin-bottom:22px">
       <div class="deck-card-head" style="flex-wrap:wrap;gap:10px">
         <div>
-          <h3 class="deck-card-title"><span>ðŸ““</span> Master Ideas Vault (Your Digital Notebook)</h3>
+          <h3 class="deck-card-title"><span>📅</span> Master Ideas Vault (Your Digital Notebook)</h3>
           <div style="font-size:0.78rem;color:var(--mut)">Never lose an idea in paper notebooks. Instant search, filter, and 1-click push to pipeline.</div>
         </div>
-        <button class="icon-btn" onclick="openAddVaultIdeaModal()">âž• Quick Log Idea</button>
+        <button class="icon-btn" onclick="openAddVaultIdeaModal()">➕ Quick Log Idea</button>
       </div>
 
       <!-- Search & Filters -->
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
-        <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:140px;padding:8px 12px;font-size:0.85rem" placeholder="ðŸ” Search any idea by keyword..." oninput="renderVault()">
+        <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:140px;padding:8px 12px;font-size:0.85rem" placeholder="🔍 Search any idea by keyword..." oninput="renderVault()">
         <select id="vaultPlatformFilter" class="form-select" style="flex:1;min-width:110px;padding:8px 10px;font-size:0.85rem" onchange="renderVault()">
           <option value="all">All Platforms</option>
           <option value="youtube">YouTube</option>
@@ -2270,18 +2270,18 @@ html, body {
 
 </div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <!--  MODALS (DYNAMIC EDITORS & CREATORS)                                   -->
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
-<!-- MODAL: ðŸ”¥ BEAST MODE / BRUTAL REALITY CHECK & ANTI-LAZINESS PROTOCOL  -->
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: 🔥 BEAST MODE / BRUTAL REALITY CHECK & ANTI-LAZINESS PROTOCOL  -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="beastModal">
   <div class="beast-modal-box">
     <div class="modal-head" style="border-bottom:1px solid rgba(239,68,68,0.3);padding-bottom:12px">
       <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:1.6rem">ðŸ”¥</span>
+        <span style="font-size:1.6rem">🔥</span>
         <div>
           <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;font-weight:800;color:#fca5a5">
             BEAST MODE IGNITION
@@ -2289,7 +2289,7 @@ html, body {
           <div style="font-size:0.75rem;color:var(--mut);text-transform:uppercase;font-weight:700">Anti-Laziness Emergency Reality Protocol</div>
         </div>
       </div>
-      <button class="btn-close-modal" onclick="closeBeastModal()">âœ•</button>
+      <button class="btn-close-modal" onclick="closeBeastModal()">✕</button>
     </div>
 
     <!-- Brutal Truth Box -->
@@ -2299,7 +2299,7 @@ html, body {
       </p>
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span style="font-size:0.75rem;color:var(--danger);font-weight:800">REALITY STAKES CHECK</span>
-        <button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="nextBeastQuote()">Next Truth â†»</button>
+        <button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="nextBeastQuote()">Next Truth ↻</button>
       </div>
     </div>
 
@@ -2307,19 +2307,19 @@ html, body {
     <div class="beast-stat-grid">
       <div class="beast-stat-card">
         <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Daily Execution Jump</div>
-        <div style="font-size:1.25rem;font-weight:800;color:var(--ok)" id="beastJumpStat">40% âž” 60% Today</div>
+        <div style="font-size:1.25rem;font-weight:800;color:var(--ok)" id="beastJumpStat">40% ➔ 60% Today</div>
         <div style="font-size:0.72rem;color:var(--mut)">Finishing this sprint crosses the winning threshold!</div>
       </div>
       <div class="beast-stat-card">
         <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Financial Impact Potential</div>
         <div style="font-size:1.25rem;font-weight:800;color:#f87171">~4,500,000 UGX</div>
-        <div style="font-size:0.72rem;color:var(--mut)">15k video views âž” ~120 paying Flixon subscribers.</div>
+        <div style="font-size:0.72rem;color:var(--mut)">15k video views ➔ ~120 paying Flixon subscribers.</div>
       </div>
     </div>
 
     <!-- 5-Minute Micro-Commitment Launch Rule -->
     <div style="background:var(--surf-elevated);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center">
-      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--ink)">ðŸ”¥ The 5-Minute Zero-Friction Rule</h4>
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--ink)">🔥 The 5-Minute Zero-Friction Rule</h4>
       <p style="margin:0 0 14px;font-size:0.82rem;color:var(--mut);line-height:1.4">
         Feeling lazy asf? <b>Do not commit to 2 hours.</b> Commit to literally <b>5 minutes</b>. Sit in the chair. Open the document. If you still want to quit after 5 minutes, you can. (95% of the time, inertia breaks and you finish!)
       </p>
@@ -2329,7 +2329,7 @@ html, body {
       </div>
 
       <button class="btn-complete-hero" id="btnStart5Min" style="width:100%;background:linear-gradient(135deg,#ef4444,#dc2626);font-size:1.05rem;padding:14px" onclick="start5MinuteIgnition()">
-        âš¡ START 5-MINUTE IGNITION TIMER (ZERO EXCUSES)
+        ⚡ START 5-MINUTE IGNITION TIMER (ZERO EXCUSES)
       </button>
     </div>
   </div>
@@ -2339,8 +2339,8 @@ html, body {
 <div class="modal-overlay" id="videoModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">âž• Add Video to Production Pipeline</h3>
-      <button class="btn-close-modal" onclick="closeVideoModal()">âœ•</button>
+      <h3 class="modal-title">➕ Add Video to Production Pipeline</h3>
+      <button class="btn-close-modal" onclick="closeVideoModal()">✕</button>
     </div>
     <div class="form-group">
       <label class="form-label">Video Title / Core Concept</label>
@@ -2358,8 +2358,8 @@ html, body {
       <div class="form-group">
         <label class="form-label">Initial Stage</label>
         <select id="newVideoStage" class="form-select">
-          <option value="ideas">ðŸ’¡ Idea / Angle</option>
-          <option value="scripting">ðŸ“ Scripting & Planning</option>
+          <option value="ideas">💡 Idea / Angle</option>
+          <option value="scripting">📑 Scripting & Planning</option>
         </select>
       </div>
     </div>
@@ -2368,33 +2368,33 @@ html, body {
       <input type="text" id="newVideoHook" class="form-input" placeholder="e.g. What 99% of people don't know about...">
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:16px">
-      <button class="btn-save-modal" onclick="saveNewVideo()">Add to Pipeline âœ“</button>
+      <button class="btn-save-modal" onclick="saveNewVideo()">Add to Pipeline ✓</button>
     </div>
   </div>
 </div>
 
 
-<!-- MODAL: ðŸŽ¯ "WHAT SHOULD I CREATE NEXT?" DECISION RADAR -->
+<!-- MODAL: 🎯 "WHAT SHOULD I CREATE NEXT?" DECISION RADAR -->
 <div class="modal-overlay" id="decisionModal">
   <div class="modal-box" style="border-color:var(--acc-glow)">
     <div class="modal-head">
       <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:1.5rem">ðŸ§­</span>
+        <span style="font-size:1.5rem">🧭</span>
         <div>
           <h3 class="modal-title">Creator Priority Radar</h3>
           <div style="font-size:0.75rem;color:var(--mut)">Autonomous Priority Recommendation</div>
         </div>
       </div>
-      <button class="btn-close-modal" onclick="closeDecisionModal()">âœ•</button>
+      <button class="btn-close-modal" onclick="closeDecisionModal()">✕</button>
     </div>
 
     <div style="background:linear-gradient(135deg,rgba(99,102,241,0.15) 0%,rgba(16,185,129,0.1) 100%);border:1px solid var(--acc);border-radius:12px;padding:16px;margin:12px 0 16px">
-      <div style="font-size:0.7rem;font-weight:800;color:var(--ok);text-transform:uppercase;margin-bottom:4px">ðŸŽ¯ TOP RECOMMENDED ACTION RIGHT NOW</div>
+      <div style="font-size:0.7rem;font-weight:800;color:var(--ok);text-transform:uppercase;margin-bottom:4px">🎯 TOP RECOMMENDED ACTION RIGHT NOW</div>
       <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;color:var(--ink)" id="decisionTitle">Loading recommendation...</h3>
       <p style="margin:0 0 10px;font-size:0.82rem;color:var(--mut);line-height:1.4" id="decisionReason">Reasoning...</p>
       <div style="display:flex;gap:8px">
         <button class="btn-complete-hero" style="font-size:0.82rem;padding:6px 14px" id="btnDecisionExecute" onclick="executeDecisionAction()">
-          ðŸš€ Execute This Topic Now
+          🚀 Execute This Topic Now
         </button>
       </div>
     </div>
@@ -2409,8 +2409,8 @@ html, body {
 <div class="modal-overlay" id="seriesModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">âž• Start Multi-Part Video Series</h3>
-      <button class="btn-close-modal" onclick="closeSeriesModal()">âœ•</button>
+      <h3 class="modal-title">➕ Start Multi-Part Video Series</h3>
+      <button class="btn-close-modal" onclick="closeSeriesModal()">✕</button>
     </div>
     <div class="form-group">
       <label class="form-label">Series Franchise Name</label>
@@ -2434,7 +2434,7 @@ html, body {
       <input type="text" id="seriesEp1Input" class="form-input" placeholder="e.g. Part 1: How to bypass buffering on Android TV">
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:16px">
-      <button class="btn-save-modal" onclick="saveNewSeries()">Create Series âœ“</button>
+      <button class="btn-save-modal" onclick="saveNewSeries()">Create Series ✓</button>
     </div>
   </div>
 </div>
@@ -2443,8 +2443,8 @@ html, body {
 <div class="modal-overlay" id="liveModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">ðŸ”´ Schedule Live Broadcast</h3>
-      <button class="btn-close-modal" onclick="closeLiveModal()">âœ•</button>
+      <h3 class="modal-title">🔴 Schedule Live Broadcast</h3>
+      <button class="btn-close-modal" onclick="closeLiveModal()">✕</button>
     </div>
     <div class="form-group">
       <label class="form-label">Live Broadcast Topic / Title</label>
@@ -2468,17 +2468,17 @@ html, body {
       <textarea id="livePointsInput" class="form-input" rows="4" placeholder="1. Hook: Intro shocking movie stat&#10;2. Demo Flixon offline library&#10;3. Answer questions from chat&#10;4. Tell people to visit flixon.net"></textarea>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:16px">
-      <button class="btn-save-modal" style="background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="saveNewLive()">Schedule Broadcast âœ“</button>
+      <button class="btn-save-modal" style="background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="saveNewLive()">Schedule Broadcast ✓</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL: ðŸ““ LOG IDEA TO VAULT -->
+<!-- MODAL: 📅 LOG IDEA TO VAULT -->
 <div class="modal-overlay" id="vaultModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title" id="vaultModalTitle">ðŸ’¡ Log New Idea to Creative Vault</h3>
-      <button class="btn-close-modal" onclick="closeVaultModal()">âœ•</button>
+      <h3 class="modal-title" id="vaultModalTitle">💡 Log New Idea to Creative Vault</h3>
+      <button class="btn-close-modal" onclick="closeVaultModal()">✕</button>
     </div>
     <div class="form-group">
       <label class="form-label">Idea / Video Title</label>
@@ -2517,9 +2517,9 @@ html, body {
       <div class="form-group">
         <label class="form-label">Priority</label>
         <select id="vaultPriorityInput" class="form-select">
-          <option value="high">ðŸ”¥ High Viral Gold</option>
-          <option value="medium">âš¡ Fast Shoot</option>
-          <option value="low">â³ Test / Backlog</option>
+          <option value="high">🔥 High Viral Gold</option>
+          <option value="medium">⚡ Fast Shoot</option>
+          <option value="low">⏳ Test / Backlog</option>
         </select>
       </div>
     </div>
@@ -2533,7 +2533,7 @@ html, body {
     </div>
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
       <button class="icon-btn" onclick="closeVaultModal()">Cancel</button>
-      <button class="btn-save-modal" onclick="saveNewVaultIdea()">Save to Vault âœ“</button>
+      <button class="btn-save-modal" onclick="saveNewVaultIdea()">Save to Vault ✓</button>
     </div>
   </div>
 </div>
@@ -2543,7 +2543,7 @@ html, body {
   <div class="modal-box">
     <div class="modal-head">
       <h3 class="modal-title" id="blockModalTitle">Edit Timeblock</h3>
-      <button class="btn-close-modal" onclick="closeBlockModal()">âœ•</button>
+      <button class="btn-close-modal" onclick="closeBlockModal()">✕</button>
     </div>
 
     <input type="hidden" id="editBlockId">
@@ -2593,8 +2593,8 @@ html, body {
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
-      <button class="icon-btn" id="btnDeleteBlock" style="color:var(--danger);border-color:var(--danger)" onclick="deleteActiveBlock()">ðŸ—‘ï¸ Delete</button>
-      <button class="btn-save-modal" onclick="saveBlockForm()">Save Block âœ“</button>
+      <button class="icon-btn" id="btnDeleteBlock" style="color:var(--danger);border-color:var(--danger)" onclick="deleteActiveBlock()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveBlockForm()">Save Block ✓</button>
     </div>
   </div>
 </div>
@@ -2604,7 +2604,7 @@ html, body {
   <div class="modal-box">
     <div class="modal-head">
       <h3 class="modal-title" id="goalModalTitle">Add Strategic Goal</h3>
-      <button class="btn-close-modal" onclick="closeGoalModal()">âœ•</button>
+      <button class="btn-close-modal" onclick="closeGoalModal()">✕</button>
     </div>
 
     <input type="hidden" id="editGoalId">
@@ -2647,8 +2647,8 @@ html, body {
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
-      <button class="icon-btn" id="btnDeleteGoal" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveGoal()">ðŸ—‘ï¸ Delete</button>
-      <button class="btn-save-modal" onclick="saveGoalForm()">Save Ambition âœ“</button>
+      <button class="icon-btn" id="btnDeleteGoal" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveGoal()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveGoalForm()">Save Ambition ✓</button>
     </div>
   </div>
 </div>
@@ -2658,7 +2658,7 @@ html, body {
   <div class="modal-box">
     <div class="modal-head">
       <h3 class="modal-title" id="targetModalTitle">Add Weekly Target</h3>
-      <button class="btn-close-modal" onclick="closeTargetModal()">âœ•</button>
+      <button class="btn-close-modal" onclick="closeTargetModal()">✕</button>
     </div>
     <input type="hidden" id="editTargetId">
     <div class="form-group">
@@ -2670,8 +2670,8 @@ html, body {
       <input type="number" id="targetGoalInput" class="form-input" value="10">
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
-      <button class="icon-btn" id="btnDeleteTarget" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveTarget()">ðŸ—‘ï¸ Delete</button>
-      <button class="btn-save-modal" onclick="saveTargetForm()">Save Target âœ“</button>
+      <button class="icon-btn" id="btnDeleteTarget" style="color:var(--danger);border-color:var(--danger);display:none" onclick="deleteActiveTarget()">🗑️ Delete</button>
+      <button class="btn-save-modal" onclick="saveTargetForm()">Save Target ✓</button>
     </div>
   </div>
 </div>
@@ -2680,12 +2680,12 @@ html, body {
 <div class="modal-overlay" id="habitConfigModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">âš™ï¸ Keystone Habits</h3>
-      <button class="btn-close-modal" onclick="closeHabitConfigModal()">âœ•</button>
+      <h3 class="modal-title">⚙️ Keystone Habits</h3>
+      <button class="btn-close-modal" onclick="closeHabitConfigModal()">✕</button>
     </div>
     <div id="habitConfigList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
     <div style="display:flex;gap:6px">
-      <input type="text" id="newHabitIcon" class="form-input" style="width:50px;text-align:center" placeholder="âš¡">
+      <input type="text" id="newHabitIcon" class="form-input" style="width:50px;text-align:center" placeholder="⚡">
       <input type="text" id="newHabitName" class="form-input" style="flex:1" placeholder="New habit name...">
       <button class="btn-save-modal" onclick="addNewHabit()">+ Add</button>
     </div>
@@ -2696,13 +2696,13 @@ html, body {
 <div class="modal-overlay" id="settingsModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 class="modal-title">âš™ï¸ Executive Settings & Security</h3>
-      <button class="btn-close-modal" onclick="closeSettingsModal()">âœ•</button>
+      <h3 class="modal-title">⚙️ Executive Settings & Security</h3>
+      <button class="btn-close-modal" onclick="closeSettingsModal()">✕</button>
     </div>
 
     <!-- Permanent PIN Change -->
     <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
-      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">ðŸ” Permanent Custom PIN</h4>
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--acc)">🔐 Permanent Custom PIN</h4>
       <p style="margin:0 0 12px;font-size:0.78rem;color:var(--mut)">
         Stored permanently in your encrypted VPS database. It will <b>never</b> reset on updates or git pushes.
       </p>
@@ -2719,35 +2719,35 @@ html, body {
         <label class="form-label">Confirm New PIN</label>
         <input type="password" id="confirmPinInput" class="form-input" maxlength="6" inputmode="numeric" placeholder="Re-type new PIN">
       </div>
-      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN ðŸ”</button>
+      <button class="btn-save-modal" style="width:100%" onclick="saveCustomPin()">Update & Lock Custom PIN 🔐</button>
       <div id="pinChangeStatus" style="font-size:0.8rem;text-align:center;margin-top:8px"></div>
     </div>
 
     <!-- Windows Desktop App & Auto-Start -->
     <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px">
-      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">ðŸ’» Windows Desktop App & Auto-Start</h4>
+      <h4 style="margin:0 0 6px;font-size:0.95rem;color:var(--acc)">💻 Windows Desktop App & Auto-Start</h4>
       <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">
         Install on this PC or any other laptop. Launches automatically upon boot and requests your PIN immediately.
       </p>
       <a href="/Install-Commander-Windows.bat" download="Install-Commander-Windows.bat" class="icon-btn" style="display:block;text-align:center;text-decoration:none;padding:10px;font-weight:700">
-        ðŸ“¥ Download 1-Click Windows Installer (.bat)
+        📥 Download 1-Click Windows Installer (.bat)
       </a>
     </div>
 
     <!-- Data Backup & Export -->
     <div style="background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px">
-      <h4 style="margin:0 0 6px;font-size:0.95rem">ðŸ“ Data Backup</h4>
+      <h4 style="margin:0 0 6px;font-size:0.95rem">📁 Data Backup</h4>
       <p style="margin:0 0 10px;font-size:0.78rem;color:var(--mut)">Export your complete data store (tasks, revenue, targets, health, journals) as JSON.</p>
-      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">ðŸ“¥ Export Data JSON</button>
+      <button class="icon-btn" style="width:100%" onclick="exportDataJson()">📥 Export Data JSON</button>
     </div>
   </div>
 </div>
 
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <!--  JAVASCRIPT APPLICATION ENGINE                                         -->
-<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
 <script>
-// â”€â”€ AUDIO CHIME ENGINE (WEB AUDIO API) â”€â”€
+// ── AUDIO CHIME ENGINE (WEB AUDIO API) ──
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 function getAudio() {
@@ -2782,7 +2782,7 @@ const Sound = {
   }
 };
 
-// â”€â”€ CONFETTI BURST ENGINE â”€â”€
+// ── CONFETTI BURST ENGINE ──
 const Confetti = {
   canvas: document.getElementById('confettiCanvas'),
   particles: [],
@@ -2822,7 +2822,7 @@ const Confetti = {
   }
 };
 
-// â”€â”€ TOAST MESSAGES â”€â”€
+// ── TOAST MESSAGES ──
 function showToast(msg) {
   const el = document.getElementById('toastEl');
   document.getElementById('toastMsg').textContent = msg;
@@ -2830,7 +2830,7 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-// â”€â”€ PIN AUTHENTICATION â”€â”€
+// ── PIN AUTHENTICATION ──
 let pinBuffer = '';
 function pressPin(k) {
   Sound.click();
@@ -2887,7 +2887,7 @@ if (sessionStorage.getItem('commander_unlocked') === '1') {
   setTimeout(initApp, 50);
 }
 
-// â”€â”€ DEFAULT BLUEPRINTS â”€â”€
+// ── DEFAULT BLUEPRINTS ──
 const DEFAULT_SCHEDULES = {
   1: [
     { id:'m_ignite', s:'05:30', e:'06:30', title:'Morning Ignition: Workout & Hydration', cat:'health', desc:'Full movement, 500ml water, mental priming for the day' },
@@ -2909,7 +2909,7 @@ const DEFAULT_SCHEDULES = {
     { id:'s_free', s:'13:00', e:'22:00', title:'Weekend Leisure & Social Time', cat:'health', desc:'Full free time, disconnect from work' }
   ],
   0: [
-    { id:'su_rest', s:'08:00', e:'22:00', title:'Full Rest & Recharge Day ðŸ›Œ', cat:'health', desc:'Church, family, recovery. Zero work pressure.' }
+    { id:'su_rest', s:'08:00', e:'22:00', title:'Full Rest & Recharge Day 🛌', cat:'health', desc:'Church, family, recovery. Zero work pressure.' }
   ]
 };
 // Copy Mon to Tue-Fri
@@ -2924,10 +2924,10 @@ const DEFAULT_TARGETS = [
 ];
 
 const DEFAULT_HABITS = [
-  { id: 'workout', name: '5:30 AM Workout', icon: 'ðŸƒâ€â™‚ï¸' },
-  { id: 'top3', name: 'Top 3 Locked', icon: 'ðŸŽ¯' },
-  { id: 'content', name: 'Content Quota Met', icon: 'ðŸŽ¬' },
-  { id: 'shutdown', name: 'Nightly Shutdown', icon: 'ðŸŒ™' },
+  { id: 'workout', name: '5:30 AM Workout', icon: '🏃‍♂️‚ï¸' },
+  { id: 'top3', name: 'Top 3 Locked', icon: '🎯' },
+  { id: 'content', name: 'Content Quota Met', icon: '🎬' },
+  { id: 'shutdown', name: 'Nightly Shutdown', icon: '🌙' },
 ];
 
 const DEFAULT_GOALS = [
@@ -2938,7 +2938,7 @@ const DEFAULT_GOALS = [
   { id: 'g_health', title: 'Consistent Training Days', cat: 'health', current: 18, target: 30, unit: 'Days', deadline: '2026-12-31' }
 ];
 
-// â”€â”€ STATE â”€â”€
+// ── STATE ──
 let activeDay = new Date().getDay(); // 0-6 (Sun-Sat)
 let selectedScheduleDate = ymd();   // Date key for Live Schedule (default Today)
 let historyDate = ymd();
@@ -2976,7 +2976,7 @@ function getTargets() { return mem.customTargets || DEFAULT_TARGETS; }
 function getHabits() { return mem.customHabits || DEFAULT_HABITS; }
 function getGoals() { return (mem.goals && mem.goals.length) ? mem.goals : DEFAULT_GOALS; }
 
-// â”€â”€ INIT â”€â”€
+// ── INIT ──
 function initApp() {
   loadData();
   renderDaySelector();
@@ -3054,7 +3054,7 @@ function switchView(v) {
   if (v === 'live') { renderTimeline(); updateNowNext(); updateMathematicalPace(); }
 }
 
-// â”€â”€ 7-DAY SELECTOR BAR â”€â”€
+// ── 7-DAY SELECTOR BAR ──
 function renderDaySelector() {
   const container = document.getElementById('daySelector');
   const now = new Date();
@@ -3071,7 +3071,7 @@ function renderDaySelector() {
 
     let tag = `${curD.getDate()} ${curD.toLocaleDateString('en-US', {month:'short'})}`;
     if (isToday) tag = 'TODAY';
-    else if (isTomorrow) tag = 'ðŸš€ ADVANCE';
+    else if (isTomorrow) tag = '🚀 ADVANCE';
 
     html += `
       <button class="day-btn ${isSelected ? 'active' : ''} ${isToday ? 'is-today' : ''}" onclick="selectScheduleDateKey('${curKey}', ${curDow})">
@@ -3101,7 +3101,7 @@ function selectDay(dow) {
   selectScheduleDateKey(ymd(d), dow);
 }
 
-// â”€â”€ TIMELINE RENDER (100% RELIABLE CARD CLICKING) â”€â”€
+// ── TIMELINE RENDER (100% RELIABLE CARD CLICKING) ──
 function renderTimeline() {
   const list = document.getElementById('timelineList');
   const scheds = getSchedules();
@@ -3120,8 +3120,8 @@ function renderTimeline() {
     const dObj = new Date(activeDate + 'T00:00:00');
     const isTomorrow = (dObj.getTime() - new Date(todayKey + 'T00:00:00').getTime()) <= 86400000;
     document.getElementById('tbTitle').textContent = isTomorrow 
-      ? 'ðŸš€ Working in Advance for Tomorrow (' + DAY_NAMES[activeDay] + ')'
-      : 'ðŸš€ Working in Advance for ' + DAY_NAMES[activeDay] + ', ' + activeDate;
+      ? '🚀 Working in Advance for Tomorrow (' + DAY_NAMES[activeDay] + ')'
+      : '🚀 Working in Advance for ' + DAY_NAMES[activeDay] + ', ' + activeDate;
 
     // Calculate Banked Hours & Sleep-in Wake-up
     let bankedMins = 0;
@@ -3146,7 +3146,7 @@ function renderTimeline() {
     document.getElementById('tbHoursBadge').textContent = `+${bHrs} Hrs Banked`;
     document.getElementById('tbLeisureVal').textContent = `+${bHrs} Hours Free`;
     document.getElementById('tbSleepInVal').textContent = (sleepInEnd !== '05:30') 
-      ? `${sleepInEnd} (Sleep-In Active! ðŸ›Œ)` 
+      ? `${sleepInEnd} (Sleep-In Active! 🛌)` 
       : '05:30 AM (Standard)';
   } else {
     banner.style.display = 'none';
@@ -3154,7 +3154,7 @@ function renderTimeline() {
 
   document.getElementById('timelineDayTitle').textContent = isViewingToday 
     ? "Today's Schedule (" + activeDate + ")" 
-    : (isFutureDay ? "ðŸš€ Advance Schedule: " + DAY_NAMES[activeDay] + " (" + activeDate + ")" : DAY_NAMES[activeDay] + "'s Schedule (" + activeDate + ")");
+    : (isFutureDay ? "🚀 Advance Schedule: " + DAY_NAMES[activeDay] + " (" + activeDate + ")" : DAY_NAMES[activeDay] + "'s Schedule (" + activeDate + ")");
 
   let doneCount = 0;
   let html = '';
@@ -3189,14 +3189,14 @@ function renderTimeline() {
           <div class="t-info">
             <div class="t-meta-row">
               <span class="t-cat-tag" style="background:${c.bg};color:${c.fg}">${b.cat}</span>
-              ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">â— ACTIVE</span>' : ''}
-              ${isDone ? (isFutureDay ? '<span style="font-size:0.72rem;font-weight:800;background:rgba(16,185,129,0.2);color:var(--ok);padding:2px 8px;border-radius:4px;border:1px solid var(--ok)">ðŸ›¡ï¸ TIME BANKED</span>' : '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">âœ“ DONE</span>') : ''}
+              ${isActive ? '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">● ACTIVE</span>' : ''}
+              ${isDone ? (isFutureDay ? '<span style="font-size:0.72rem;font-weight:800;background:rgba(16,185,129,0.2);color:var(--ok);padding:2px 8px;border-radius:4px;border:1px solid var(--ok)">🛡️ TIME BANKED</span>' : '<span style="font-size:0.72rem;font-weight:800;color:var(--ok)">✓ DONE</span>') : ''}
             </div>
             <h3 class="t-task-title">${b.title}</h3>
             <p class="t-task-desc">${b.desc || ''}</p>
           </div>
           <div class="t-right-controls">
-            <button class="btn-edit-t" onclick="event.stopPropagation(); openEditBlockModal('${b.id}')" title="Edit block">âœï¸</button>
+            <button class="btn-edit-t" onclick="event.stopPropagation(); openEditBlockModal('${b.id}')" title="Edit block">✏️</button>
             <div class="chk-circle"></div>
           </div>
         </div>
@@ -3204,13 +3204,14 @@ function renderTimeline() {
     `;
   });
 
-  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:24px">No blocks configured for this day. Click "âž• Add Timeblock".</div>';
+  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:24px">No blocks configured for this day. Click "➕ Add Timeblock".</div>';
   document.getElementById('timelineProgress').textContent = `${doneCount} / ${blocks.length} Done`;
 }
 
 function toggleTask(blockId, dateKey, evt) {
   dateKey = dateKey || getActiveDateKey();
   const taskKey = `${dateKey}:${blockId}`;
+  if (!mem.tasks) mem.tasks = {};
   const willBeDone = !mem.tasks[taskKey];
 
   if (willBeDone) {
@@ -3218,9 +3219,9 @@ function toggleTask(blockId, dateKey, evt) {
     Sound.chime();
     Confetti.burst(evt ? evt.clientX : undefined, evt ? evt.clientY : undefined);
     if (dateKey > ymd()) {
-      showToast('ðŸ›¡ï¸ Banked in advance! Sleep-in time unlocked for tomorrow!');
+      showToast('🛡️ Banked in advance! Sleep-in time unlocked for tomorrow!');
     } else {
-      showToast('âœ“ Task marked complete!');
+      showToast('✓ Task marked complete!');
     }
   } else {
     delete mem.tasks[taskKey];
@@ -3234,9 +3235,16 @@ function toggleTask(blockId, dateKey, evt) {
   updateMathematicalPace();
   renderHeatmap();
   renderHistoryDetails();
+
+  // Instant server persistence on /api/tasks as well
+  fetch('/api/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ day_key: dateKey, block_id: blockId, done: willBeDone })
+  }).catch(() => {});
 }
 
-// â”€â”€ MATHEMATICAL PACE & DEFICIT ENGINE â”€â”€
+// ── MATHEMATICAL PACE & DEFICIT ENGINE ──
 function updateMathematicalPace() {
   const now = new Date();
   const todayKey = ymd(now);
@@ -3275,16 +3283,16 @@ function updateMathematicalPace() {
 
   if (deficit >= 0.5) {
     badge.className = 'pace-badge ahead';
-    badge.textContent = `ðŸ”¥ Ahead (+${deficit} blocks)`;
+    badge.textContent = `🔥 Ahead (+${deficit} blocks)`;
     advisory.textContent = `Velocity is high! Operating ahead of scheduled pace.`;
   } else if (deficit >= -0.5) {
     badge.className = 'pace-badge on-track';
-    badge.textContent = `ðŸŸ¢ On Track (${deficit >= 0 ? '+' : ''}${deficit})`;
+    badge.textContent = `🟢 On Track (${deficit >= 0 ? '+' : ''}${deficit})`;
     advisory.textContent = `On schedule pace. Keep executing the active block.`;
   } else {
     badge.className = 'pace-badge lagging';
     const lagHours = Math.round(Math.abs(deficit) * 1.5 * 10) / 10;
-    badge.textContent = `âš ï¸ Lagging Behind (${deficit} blocks)`;
+    badge.textContent = `⚠️ Lagging Behind (${deficit} blocks)`;
     advisory.textContent = `Pace is lagging by ~${lagHours} hours. Complete active block to catch up!`;
   }
 
@@ -3326,7 +3334,7 @@ function updateMathematicalPace() {
   document.getElementById('paceBarText').textContent = `${dayPct}% (${actualDone}/${blocks.length})`;
 }
 
-// â”€â”€ HERO SPRINT COMPLETE BUTTON (SMART FALLBACK) â”€â”€
+// ── HERO SPRINT COMPLETE BUTTON (SMART FALLBACK) ──
 function completeCurrentOrNearestBlock() {
   const now = new Date();
   const todayKey = ymd(now);
@@ -3363,10 +3371,10 @@ function completeCurrentOrNearestBlock() {
     }
   }
 
-  showToast('All blocks already completed for today! ðŸŽ‰');
+  showToast('All blocks already completed for today! 🎉');
 }
 
-// â”€â”€ CLOCK & NOW/NEXT ENGINE â”€â”€
+// ── CLOCK & NOW/NEXT ENGINE ──
 function startClockAndNowNext() {
   function tick() {
     const now = new Date();
@@ -3411,7 +3419,7 @@ function updateNowNext() {
   if (activeBlock) {
     document.getElementById('heroTitle').textContent = activeBlock.title;
     document.getElementById('heroSub').textContent = activeBlock.desc || 'High focus executive sprint.';
-    document.getElementById('heroTimeRange').textContent = `${activeBlock.s} â€“ ${activeBlock.e}`;
+    document.getElementById('heroTimeRange').textContent = `${activeBlock.s} – ${activeBlock.e}`;
     document.getElementById('heroCatTag').textContent = activeBlock.cat.toUpperCase();
 
     const totalSec = (activeBlock.eMin - activeBlock.sMin) * 60;
@@ -3429,20 +3437,20 @@ function updateNowNext() {
     const isDone = !!mem.tasks[`${todayKey}:${activeBlock.id}`];
     const btn = document.getElementById('heroCompleteBtn');
     
-    // ðŸŒ´ TIME BANK LEISURE STATE
+    // 🌴 TIME BANK LEISURE STATE
     if (isDone) {
-      document.getElementById('heroCatTag').textContent = 'ðŸŒ´ TIME BANK LEISURE ACTIVE';
+      document.getElementById('heroCatTag').textContent = '🌴 TIME BANK LEISURE ACTIVE';
       document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.25)';
       document.getElementById('heroCatTag').style.color = 'var(--ok)';
-      document.getElementById('heroTitle').textContent = 'ðŸŽ‰ ' + activeBlock.title + ' Done in Advance!';
-      document.getElementById('heroSub').textContent = 'You crushed this task ahead of schedule! You have earned ' + activeBlock.s + ' â€“ ' + activeBlock.e + ' as completely guilt-free free time. Sleep in late, play games, or chill with zero pressure!';
+      document.getElementById('heroTitle').textContent = '🎉 ' + activeBlock.title + ' Done in Advance!';
+      document.getElementById('heroSub').textContent = 'You crushed this task ahead of schedule! You have earned ' + activeBlock.s + ' – ' + activeBlock.e + ' as completely guilt-free free time. Sleep in late, play games, or chill with zero pressure!';
       btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
-      btn.innerHTML = '<span>ðŸ›Œ</span> Enjoy Earned Leisure / Sleep-In';
+      btn.innerHTML = '<span>🛌</span> Enjoy Earned Leisure / Sleep-In';
     } else {
       document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.15)';
       document.getElementById('heroCatTag').style.color = 'var(--ok)';
       btn.style.background = 'linear-gradient(135deg,var(--ok),#059669)';
-      btn.innerHTML = '<span>âœ“</span> Complete Sprint';
+      btn.innerHTML = '<span>✓</span> Complete Sprint';
     }
 
     document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : 'Nightly Shutdown';
@@ -3453,13 +3461,13 @@ function updateNowNext() {
     document.getElementById('heroCatTag').textContent = 'RECOVERY';
     document.getElementById('countdownVal').textContent = '00:00';
     document.getElementById('heroProgressText').textContent = '100%';
-    document.getElementById('heroCompleteBtn').innerHTML = '<span>âœ“</span> Complete Next Task';
+    document.getElementById('heroCompleteBtn').innerHTML = '<span>✓</span> Complete Next Task';
     document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : '5:30 AM Ignition';
   }
 }
 
 
-// â”€â”€ ðŸ”¥ BEAST MODE & MOTIVATIONAL REALITY CHECK ENGINE â”€â”€
+// ── 🔥 BEAST MODE & MOTIVATIONAL REALITY CHECK ENGINE ──
 const BEAST_QUOTES = [
   "Nobody is coming to save you. Either build Flixon and YouTube into a self-sustaining empire right now, or stay trapped in mediocrity for the next 10 years.",
   "Someone with 10% of your talent is outworking you right now, uploading every single day, and signing the users that belong to Flixon.",
@@ -3504,7 +3512,7 @@ function updateBeastStats() {
   const curPct = blocks.length ? Math.round((done / blocks.length) * 100) : 0;
   const nextPct = blocks.length ? Math.round(((done + 1) / blocks.length) * 100) : 100;
 
-  document.getElementById('beastJumpStat').textContent = `${curPct}% âž” ${nextPct}% Today`;
+  document.getElementById('beastJumpStat').textContent = `${curPct}% ➔ ${nextPct}% Today`;
 }
 
 function start5MinuteIgnition() {
@@ -3522,7 +3530,7 @@ function start5MinuteIgnition() {
       el.textContent = "00:00 - IGNITION COMPLETE! KEEP GOING!";
       Sound.chime();
       Confetti.burst();
-      showToast("ðŸ”¥ 5-Minute Inertia broken! Momentum is yours!");
+      showToast("🔥 5-Minute Inertia broken! Momentum is yours!");
       return;
     }
     const m = Math.floor(remSec / 60);
@@ -3531,7 +3539,7 @@ function start5MinuteIgnition() {
   }, 1000);
 }
 
-// â”€â”€ ðŸŽ¬ CREATOR STUDIO ENGINE (DUAL TIKTOK & YOUTUBE, SWIPE DECK & VAULT) â”€â”€
+// ── 🎬 CREATOR STUDIO ENGINE (DUAL TIKTOK & YOUTUBE, SWIPE DECK & VAULT) ──
 let activeStudioPlatform = 'tiktok'; // 'tiktok' | 'youtube'
 let activeStudioTab = 'deck';        // 'deck' | 'vault' | 'pipeline' | 'series'
 let deckFilter = 'inbox';            // 'inbox' | 'amazing' | 'maybe' | 'rejected' | 'all'
@@ -3566,7 +3574,7 @@ function getVault() {
   return mem.ideasVault;
 }
 
-// â”€â”€ PLATFORM & TAB SWITCHING â”€â”€
+// ── PLATFORM & TAB SWITCHING ──
 function switchStudioPlatform(plat) {
   activeStudioPlatform = plat;
   
@@ -3581,13 +3589,13 @@ function switchStudioPlatform(plat) {
   const vSub = document.getElementById('vaultHeroSub');
   const pHead = document.getElementById('pipeHeading');
   if (plat === 'tiktok') {
-    if (vTitle) vTitle.textContent = 'ðŸ“± TikTok Master Ideas Vault';
+    if (vTitle) vTitle.textContent = '📱 TikTok Master Ideas Vault';
     if (vSub) vSub.textContent = 'Your distraction-free creative vault. All gold ideas from the swipe deck and your manual notes are preserved here.';
-    if (pHead) pHead.textContent = 'ðŸ“± Active TikTok Production Pipeline';
+    if (pHead) pHead.textContent = '📱 Active TikTok Production Pipeline';
   } else {
-    if (vTitle) vTitle.textContent = 'â–¶ï¸ YouTube Master Ideas Vault';
+    if (vTitle) vTitle.textContent = '▶️ YouTube Master Ideas Vault';
     if (vSub) vSub.textContent = 'Your long-form masterclass repository. Deep guides, multi-chapter blueprints, and series live here.';
-    if (pHead) pHead.textContent = 'â–¶ï¸ Active YouTube Production Pipeline';
+    if (pHead) pHead.textContent = '▶️ Active YouTube Production Pipeline';
   }
 
   deckIndex = 0;
@@ -3613,7 +3621,7 @@ function switchStudioTab(tab) {
   if (tab === 'series') renderSeries();
 }
 
-// â”€â”€ DISCOVERY DECK ENGINE â”€â”€
+// ── DISCOVERY DECK ENGINE ──
 async function fetchDiscoveryDeck() {
   try {
     const res = await fetch(`/api/discovery-deck?platform=${activeStudioPlatform}`);
@@ -3757,7 +3765,7 @@ function getFilteredDeck() {
   });
 }
 
-// â”€â”€ RESPONSIVE PAGINATION BUILDER â”€â”€
+// ── RESPONSIVE PAGINATION BUILDER ──
 function renderPaginationBar(container, curPage, totalPages, pageChangeFnName) {
   if (!container) return;
   if (totalPages <= 1) {
@@ -3775,7 +3783,7 @@ function renderPaginationBar(container, curPage, totalPages, pageChangeFnName) {
 
   if (left > 0) {
     buttons.push(`<button class="pag-btn" onclick="${pageChangeFnName}(0)">1</button>`);
-    if (left > 1) buttons.push(`<span class="pag-ellipsis">â€¦</span>`);
+    if (left > 1) buttons.push(`<span class="pag-ellipsis">…</span>`);
   }
 
   for (let p = left; p <= right; p++) {
@@ -3784,20 +3792,20 @@ function renderPaginationBar(container, curPage, totalPages, pageChangeFnName) {
   }
 
   if (right < totalPages - 1) {
-    if (right < totalPages - 2) buttons.push(`<span class="pag-ellipsis">â€¦</span>`);
+    if (right < totalPages - 2) buttons.push(`<span class="pag-ellipsis">…</span>`);
     buttons.push(`<button class="pag-btn" onclick="${pageChangeFnName}(${totalPages - 1})">${totalPages}</button>`);
   }
 
   container.innerHTML = `
     <div class="pagination-wrapper">
       <button class="pag-nav-btn" ${prevDisabled} onclick="${pageChangeFnName}(${Math.max(0, curPage - 1)})">
-        â—€ Prev
+        ◀ Prev
       </button>
       <div class="pag-numbers">
         ${buttons.join('')}
       </div>
       <button class="pag-nav-btn" ${nextDisabled} onclick="${pageChangeFnName}(${Math.min(totalPages - 1, curPage + 1)})">
-        Next â–¶
+        Next ▶
       </button>
       <div class="pag-jump">
         <span>Jump:</span>
@@ -3823,7 +3831,7 @@ function setGridPage(p) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-/* â”€â”€ BROWSE MODE ENGINE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── BROWSE MODE ENGINE ─────────────────────────────────────────── */
 function getBrowseItems() {
   const search = (document.getElementById('browseSearchInput') || {}).value || '';
   const q = search.toLowerCase().trim();
@@ -3852,7 +3860,7 @@ function renderBrowseList() {
   if (slice.length === 0) {
     container.innerHTML = `
       <div style="background:var(--surf);border:1px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center">
-        <div style="font-size:2.2rem;margin-bottom:8px">ðŸ”</div>
+        <div style="font-size:2.2rem;margin-bottom:8px">🔍</div>
         <h4 style="margin:0 0 4px;color:var(--ink);font-size:1.1rem">No ideas in this section</h4>
         <p style="font-size:0.85rem;color:var(--mut);max-width:360px;margin:0 auto 14px">
           ${deckFilter === 'inbox' ? 'All caught up! Check your "Must Create" tab above.' : 'Switch filters or categories above to view other ideas.'}
@@ -3878,49 +3886,49 @@ function renderBrowseList() {
         <span class="browse-row-status ${statusClass}" title="${status}"></span>
         <span class="browse-tier-badge ${tierClass}">${item.tier || 'B-Tier'}</span>
         <span class="browse-row-title">${item.title || '(no title)'}</span>
-        ${item.status === 'amazing' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--ok);background:rgba(16,185,129,0.15);padding:2px 6px;border-radius:4px">ðŸ”¥ MUST CREATE</span>' : ''}
-        ${item.status === 'maybe' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn);background:rgba(245,158,11,0.15);padding:2px 6px;border-radius:4px">ðŸ¤” MAYBE</span>' : ''}
-        ${item.status === 'rejected' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--danger);background:rgba(244,63,94,0.15);padding:2px 6px;border-radius:4px">âœ• PASS</span>' : ''}
-        ${item.inVault ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn)">â­ IN VAULT</span>' : ''}
-        ${item.inPipeline ? '<span style="font-size:0.65rem;font-weight:800;color:var(--acc-2)">ðŸŽ¬ IN PIPELINE</span>' : ''}
+        ${item.status === 'amazing' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--ok);background:rgba(16,185,129,0.15);padding:2px 6px;border-radius:4px">🔥 MUST CREATE</span>' : ''}
+        ${item.status === 'maybe' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn);background:rgba(245,158,11,0.15);padding:2px 6px;border-radius:4px">🤔 MAYBE</span>' : ''}
+        ${item.status === 'rejected' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--danger);background:rgba(244,63,94,0.15);padding:2px 6px;border-radius:4px">✕ PASS</span>' : ''}
+        ${item.inVault ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn)">⭐ IN VAULT</span>' : ''}
+        ${item.inPipeline ? '<span style="font-size:0.65rem;font-weight:800;color:var(--acc-2)">🎬 IN PIPELINE</span>' : ''}
         <span class="browse-row-category">${item.category || ''}</span>
         <span class="browse-row-viral" title="Viral Score">${item.viralScore || ''}/100</span>
-        <span class="browse-chevron">â–¶</span>
+        <span class="browse-chevron">▶</span>
       </div>
       ${isOpen ? `
       <div class="browse-row-detail">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <span style="font-size:0.75rem;font-weight:800;color:var(--mut)">${item.category} Â· ${item.tierLabel || item.tier}</span>
-          <span style="font-size:0.75rem;font-weight:800;color:var(--danger)">ðŸ”¥ VIRAL INDEX: ${item.viralScore || 85}/100</span>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--mut)">${item.category} · ${item.tierLabel || item.tier}</span>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--danger)">🔥 VIRAL INDEX: ${item.viralScore || 85}/100</span>
         </div>
 
         <div class="browse-hook">
-          <div class="browse-hook-label">âš¡ 3-Second Viral Hook (Stop The Scroll)</div>
+          <div class="browse-hook-label">⚡ 3-Second Viral Hook (Stop The Scroll)</div>
           <div class="browse-hook-text">"${item.hook || item.title}"</div>
         </div>
 
         ${item.value ? `
         <div class="swipe-value-box" style="margin:0">
-          <div style="font-size:0.72rem;font-weight:800;color:var(--acc);text-transform:uppercase;margin-bottom:4px">ðŸ› ï¸ Step-by-Step Value Path & Walkthrough</div>
+          <div style="font-size:0.72rem;font-weight:800;color:var(--acc);text-transform:uppercase;margin-bottom:4px">🛠️ Step-by-Step Value Path & Walkthrough</div>
           <div>${item.value}</div>
-          ${item.thumbnailConcept ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--warn)"><b>ðŸŽ¨ Thumbnail Sketch:</b> ${item.thumbnailConcept}</div>` : ''}
-          ${item.runtime ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--ok)"><b>â±ï¸ Target Duration:</b> ${item.runtime}</div>` : ''}
+          ${item.thumbnailConcept ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--warn)"><b>🎨 Thumbnail Sketch:</b> ${item.thumbnailConcept}</div>` : ''}
+          ${item.runtime ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--ok)"><b>⏱️ Target Duration:</b> ${item.runtime}</div>` : ''}
         </div>` : ''}
 
         <div class="browse-actions" style="margin-top:8px">
           <button class="btn-browse-vote fire ${status==='amazing'?'active-vote fire':''}"
-            onclick="browseVote(event,'${item.id}','amazing')">ðŸ”¥ Must Create</button>
+            onclick="browseVote(event,'${item.id}','amazing')">🔥 Must Create</button>
           <button class="btn-browse-vote maybe ${status==='maybe'?'active-vote maybe':''}"
-            onclick="browseVote(event,'${item.id}','maybe')">ðŸ¤” Maybe</button>
+            onclick="browseVote(event,'${item.id}','maybe')">🤔 Maybe</button>
           <button class="btn-browse-vote pass ${status==='rejected'?'active-vote pass':''}"
-            onclick="browseVote(event,'${item.id}','rejected')">âœ• Pass</button>
+            onclick="browseVote(event,'${item.id}','rejected')">✕ Pass</button>
           <button class="btn-browse-vote vault" style="${item.inVault?'border-color:var(--warn);color:var(--warn)':''}"
-            onclick="browseAddToVault(event,'${item.id}')">${item.inVault?'âœ“ In Vault':'â­ Save to Vault'}</button>
+            onclick="browseAddToVault(event,'${item.id}')">${item.inVault?'✓ In Vault':'⭐ Save to Vault'}</button>
           <button class="btn-browse-vote" style="background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(192,132,252,0.15));border-color:var(--acc);color:#fff"
-            onclick="browseAddToPipeline(event,'${item.id}')">${item.inPipeline?'âœ“ In Pipeline':'ðŸŽ¬ Send to Pipeline'}</button>
+            onclick="browseAddToPipeline(event,'${item.id}')">${item.inPipeline?'✓ In Pipeline':'🎬 Send to Pipeline'}</button>
           ${status !== 'inbox' ? `
             <button class="icon-btn" style="height:32px;font-size:0.75rem;padding:0 10px"
-              onclick="browseVote(event,'${item.id}','inbox')">â†º Reset</button>
+              onclick="browseVote(event,'${item.id}','inbox')">↺ Reset</button>
           ` : ''}
         </div>
       </div>` : ''}
@@ -3956,7 +3964,7 @@ async function browseAddToPipeline(e, id) {
   await addCardByIdToPipeline(id);
 }
 
-// â”€â”€ VOTING & ACTION HANDLERS â”€â”€
+// ── VOTING & ACTION HANDLERS ──
 async function voteCurrentCard(vote) {
   const filtered = getFilteredDeck();
   if (deckIndex >= filtered.length) return;
@@ -3978,13 +3986,13 @@ async function voteCardById(id, vote) {
   if (vote === 'amazing') {
     Sound.chime();
     Confetti.burst();
-    showToast(`ðŸ”¥ Saved to "Must Create": ${item.title}`);
+    showToast(`🔥 Saved to "Must Create": ${item.title}`);
   } else if (vote === 'maybe') {
     Sound.click();
-    showToast(`ðŸ¤” Saved to Maybe: ${item.title}`);
+    showToast(`🤔 Saved to Maybe: ${item.title}`);
   } else if (vote === 'rejected') {
     Sound.click();
-    showToast(`âœ• Discarded: ${item.title}`);
+    showToast(`✕ Discarded: ${item.title}`);
   } else {
     Sound.click();
     showToast(`Reset vote: ${item.title}`);
@@ -4034,7 +4042,7 @@ async function addCardByIdToVault(id) {
   saveData(true);
   Sound.chime();
   Confetti.burst();
-  showToast(`â­ Added '${item.title}' directly to Ideas Vault!`);
+  showToast(`⭐ Added '${item.title}' directly to Ideas Vault!`);
   updateDeckCounts({});
   renderVault();
   renderCurrentDeckView();
@@ -4078,7 +4086,7 @@ async function addCardByIdToPipeline(id) {
   saveData(true);
   Sound.chime();
   Confetti.burst();
-  showToast(`ðŸŽ¬ '${item.title}' sent straight to Scripting Pipeline!`);
+  showToast(`🎬 '${item.title}' sent straight to Scripting Pipeline!`);
   updateDeckCounts({});
   renderPipelineColumns();
   renderCurrentDeckView();
@@ -4102,10 +4110,10 @@ async function undoLastCardVote() {
   const { id, prevStatus } = lastDeckVote;
   lastDeckVote = null;
   await voteCardById(id, prevStatus);
-  showToast('Restored previous card âœ“');
+  showToast('Restored previous card ✓');
 }
 
-// â”€â”€ KEYBOARD NAVIGATION FOR SWIPE DECK â”€â”€
+// ── KEYBOARD NAVIGATION FOR SWIPE DECK ──
 window.addEventListener('keydown', (e) => {
   const viewStudio = document.getElementById('viewStudio');
   if (!viewStudio || viewStudio.style.display === 'none') return;
@@ -4172,7 +4180,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// â”€â”€ ðŸ’¡ SPACIOUS IDEAS VAULT ENGINE â”€â”€
+// ── 💡 SPACIOUS IDEAS VAULT ENGINE ──
 function renderVault() {
   const container = document.getElementById('vaultListContainer');
   if (!container) return;
@@ -4195,14 +4203,14 @@ function renderVault() {
   if (filtered.length === 0) {
     container.innerHTML = `
       <div style="background:var(--surf);border:1px dashed var(--line);border-radius:16px;padding:36px 20px;text-align:center;grid-column:1/-1">
-        <div style="font-size:2.5rem;margin-bottom:10px">ðŸ’¡</div>
+        <div style="font-size:2.5rem;margin-bottom:10px">💡</div>
         <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;margin:0 0 4px;color:var(--ink)">
           No ideas stored in this vault yet
         </h4>
         <p style="font-size:0.85rem;color:var(--mut);max-width:360px;margin:0 auto 16px">
-          Browse the AI Discovery Deck and click "â­ Save to Vault" to add top-ranking ideas, or click "+ Log New Idea" above!
+          Browse the AI Discovery Deck and click "⭐ Save to Vault" to add top-ranking ideas, or click "+ Log New Idea" above!
         </p>
-        <button class="fast-chip active" onclick="switchStudioTab('deck')">ðŸŽ´ Open Discovery Deck</button>
+        <button class="fast-chip active" onclick="switchStudioTab('deck')">🎴 Open Discovery Deck</button>
       </div>
     `;
     return;
@@ -4218,7 +4226,7 @@ function renderVault() {
           <span style="font-size:0.72rem;color:var(--mut);font-weight:700">${item.category || item.format || 'Idea'}</span>
         </div>
         <span style="font-size:0.72rem;font-weight:800;color:${item.priority==='high'?'var(--danger)':'var(--ok)'}">
-          ${item.priority === 'high' ? 'ðŸ”¥ HIGH VIRAL' : 'âš¡ FAST SHOOT'}
+          ${item.priority === 'high' ? '🔥 HIGH VIRAL' : '⚡ FAST SHOOT'}
         </span>
       </div>
 
@@ -4240,10 +4248,10 @@ function renderVault() {
 
       <div class="vault-spacious-actions">
         <button class="fast-chip" style="font-size:0.75rem;padding:4px 10px;background:rgba(99,102,241,0.18);color:var(--acc)" onclick="promoteVaultIdeaToPipeline('${item.id}')">
-          ðŸŽ¬ Move to Scripting Pipeline
+          🎬 Move to Scripting Pipeline
         </button>
         <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.85rem" onclick="deleteVaultIdea('${item.id}')" title="Delete from Vault">
-          âœ•
+          ✕
         </button>
       </div>
     </div>
@@ -4282,7 +4290,7 @@ function saveNewVaultIdea() {
   closeVaultModal();
   renderVault();
   updateDeckCounts({});
-  showToast('Idea stored in digital vault âœ“');
+  showToast('Idea stored in digital vault ✓');
 }
 
 function deleteVaultIdea(id) {
@@ -4310,12 +4318,12 @@ function promoteVaultIdeaToPipeline(id) {
   saveData(true);
   Sound.chime();
   Confetti.burst();
-  showToast(`ðŸŽ¬ '${item.title}' moved to Scripting Pipeline!`);
+  showToast(`🎬 '${item.title}' moved to Scripting Pipeline!`);
   renderPipelineColumns();
   switchStudioTab('pipeline');
 }
 
-// â”€â”€ OVERALL STUDIO RENDER â”€â”€
+// ── OVERALL STUDIO RENDER ──
 function renderStudio() {
   switchStudioPlatform(activeStudioPlatform);
 }
@@ -4343,18 +4351,18 @@ function renderDeckGrid() {
       <div class="vault-spacious-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <span class="video-platform-tag ${c.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${c.category}</span>
-          <span class="browse-tier-badge ${tierClass}">${c.tierLabel || c.tier || 'â­ Viral'} Â· ${c.viralScore || 85}/100</span>
+          <span class="browse-tier-badge ${tierClass}">${c.tierLabel || c.tier || '⭐ Viral'} · ${c.viralScore || 85}/100</span>
         </div>
         <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.35">${c.title}</h4>
         <div class="vault-spacious-hook">"${c.hook || 'High retention walkthrough'}"</div>
         ${c.value ? `<div style="font-size:0.8rem;color:var(--mut);line-height:1.45">${c.value}</div>` : ''}
         <div class="vault-spacious-actions">
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'rejected')">âœ• Pass</button>
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'maybe')">ðŸ¤” Maybe</button>
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">ðŸ”¥ Must Create</button>
-            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem" onclick="addCardByIdToVault('${c.id}')">${c.inVault?'âœ“ Vault':'â­ Vault'}</button>
-            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem;color:var(--acc)" onclick="addCardByIdToPipeline('${c.id}')">${c.inPipeline?'âœ“ Pipe':'ðŸŽ¬ Pipe'}</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'rejected')">✕ Pass</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'maybe')">🤔 Maybe</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">🔥 Must Create</button>
+            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem" onclick="addCardByIdToVault('${c.id}')">${c.inVault?'✓ Vault':'⭐ Vault'}</button>
+            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem;color:var(--acc)" onclick="addCardByIdToPipeline('${c.id}')">${c.inPipeline?'✓ Pipe':'🎬 Pipe'}</button>
           </div>
         </div>
       </div>
@@ -4375,7 +4383,7 @@ function renderDiscoveryDeck() {
     if (filtered.length === 0) {
       wrap.innerHTML = `
         <div style="background:var(--surf);border:1px dashed var(--line);border-radius:20px;padding:48px 24px;text-align:center">
-          <div style="font-size:2.8rem;margin-bottom:12px">ðŸŽ‰</div>
+          <div style="font-size:2.8rem;margin-bottom:12px">🎉</div>
           <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;margin:0 0 6px;color:var(--ink)">
             ${deckFilter === 'inbox' ? 'All Caught Up!' : 'No ideas in this bucket yet.'}
           </h3>
@@ -4395,19 +4403,19 @@ function renderDiscoveryDeck() {
 
     wrap.innerHTML = `
       <div class="swipe-card-box" id="activeSwipeCard">
-        <div class="swipe-stamp stamp-like">MUST CREATE ðŸ”¥</div>
-        <div class="swipe-stamp stamp-pass">PASS âœ•</div>
-        <div class="swipe-stamp stamp-maybe">MAYBE ðŸ¤”</div>
+        <div class="swipe-stamp stamp-like">MUST CREATE 🔥</div>
+        <div class="swipe-stamp stamp-pass">PASS ✕</div>
+        <div class="swipe-stamp stamp-maybe">MAYBE 🤔</div>
 
         <div class="swipe-header-row">
           <div style="display:flex;align-items:center;gap:8px">
             <span class="video-platform-tag ${card.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">
-              ${card.platform === 'youtube' ? 'â–¶ï¸ YOUTUBE' : 'ðŸ“± TIKTOK'}
+              ${card.platform === 'youtube' ? '▶️ YOUTUBE' : '📱 TIKTOK'}
             </span>
             <span style="font-size:0.75rem;font-weight:700;color:var(--mut)">${card.category}</span>
           </div>
           <div class="viral-badge-glow" style="border-color:${card.tier==='S-Tier'?'#ef4444':card.tier==='A-Tier'?'#818cf8':'#06b6d4'}">
-            ${card.tierLabel || 'ðŸ”¥ VIRAL INDEX'} Â· ${card.viralScore || 85}/100
+            ${card.tierLabel || '🔥 VIRAL INDEX'} · ${card.viralScore || 85}/100
           </div>
         </div>
 
@@ -4421,15 +4429,15 @@ function renderDiscoveryDeck() {
         </div>
 
         <div class="swipe-hook-callout">
-          <div class="swipe-hook-title">âš¡ 3-Second Viral Hook (Stop The Scroll)</div>
+          <div class="swipe-hook-title">⚡ 3-Second Viral Hook (Stop The Scroll)</div>
           <div class="swipe-hook-body">"${card.hook || 'Most people have no idea their phone can do this...'}"</div>
         </div>
 
         <div class="swipe-value-box">
-          <div style="font-size:0.72rem;font-weight:800;color:var(--acc);text-transform:uppercase;margin-bottom:4px">ðŸ› ï¸ Step-by-Step Value Path</div>
+          <div style="font-size:0.72rem;font-weight:800;color:var(--acc);text-transform:uppercase;margin-bottom:4px">🛠️ Step-by-Step Value Path</div>
           <div>${card.value || 'Settings walkthrough'}</div>
-          ${card.thumbnailConcept ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--warn)"><b>ðŸŽ¨ Thumbnail Sketch:</b> ${card.thumbnailConcept}</div>` : ''}
-          ${card.runtime ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--ok)"><b>â±ï¸ Target Duration:</b> ${card.runtime}</div>` : ''}
+          ${card.thumbnailConcept ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--warn)"><b>🎨 Thumbnail Sketch:</b> ${card.thumbnailConcept}</div>` : ''}
+          ${card.runtime ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--ok)"><b>⏱️ Target Duration:</b> ${card.runtime}</div>` : ''}
         </div>
       </div>
     `;
@@ -4444,7 +4452,7 @@ function renderDiscoveryDeck() {
 }
 
 
-// â”€â”€ SWIPE PHYSICS (DRAG, ROTATE, STAMP OPACITY, THRESHOLD) â”€â”€
+// ── SWIPE PHYSICS (DRAG, ROTATE, STAMP OPACITY, THRESHOLD) ──
 function attachSwipePhysics(cardEl) {
   let startX = 0, startY = 0, currentX = 0, currentY = 0;
   let isDragging = false;
@@ -4555,7 +4563,7 @@ function renderPipelineColumns() {
       <div class="video-card">
         <div class="video-card-top">
           <span class="video-platform-tag ${v.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${v.platform}</span>
-          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.8rem" onclick="deleteVideo('${v.id}')">âœ•</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.8rem" onclick="deleteVideo('${v.id}')">✕</button>
         </div>
         <h4 class="video-title">${v.title}</h4>
         ${v.hook ? `<div style="font-size:0.75rem;color:var(--mut);font-style:italic">"${v.hook}"</div>` : ''}
@@ -4569,18 +4577,18 @@ function renderPipelineColumns() {
 
 function getNextStageBtn(v) {
   if (v.stage === 'ideas') {
-    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'scripting')">Start Scripting âž¡ï¸</button>`;
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'scripting')">Start Scripting ➡️</button>`;
   }
   if (v.stage === 'scripting') {
-    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'filming')">Script Done âž” Film ðŸŽ¥</button>`;
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'filming')">Script Done ➔ Film 📹</button>`;
   }
   if (v.stage === 'filming') {
-    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'editing')">Footage Done âž” Edit âœ‚ï¸</button>`;
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'editing')">Footage Done ➔ Edit ✂️</button>`;
   }
   if (v.stage === 'editing') {
-    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px;background:var(--ok);color:#fff" onclick="moveVideoStage('${v.id}', 'live')">Export & Publish ðŸš€</button>`;
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px;background:var(--ok);color:#fff" onclick="moveVideoStage('${v.id}', 'live')">Export & Publish 🚀</button>`;
   }
-  return `<span style="font-size:0.72rem;color:var(--ok);font-weight:700">âœ“ Published Live</span>`;
+  return `<span style="font-size:0.72rem;color:var(--ok);font-weight:700">✓ Published Live</span>`;
 }
 
 function moveVideoStage(id, newStage) {
@@ -4621,7 +4629,7 @@ function saveNewVideo() {
   Sound.chime();
   closeVideoModal();
   renderPipelineColumns();
-  showToast('New video added to ideas pipeline âœ“');
+  showToast('New video added to ideas pipeline ✓');
 }
 
 function toggleSchedulePreset() {}
@@ -4634,7 +4642,7 @@ function toggleBlueprintDrawer() {
   if (d) d.style.display = (d.style.display === 'none' ? 'block' : 'none');
 }
 
-// â”€â”€ RENDER SERIES â”€â”€
+// ── RENDER SERIES ──
 function renderSeries() {
   const container = document.getElementById('seriesGrid');
   if (!container) return;
@@ -4661,13 +4669,13 @@ function renderSeries() {
           <div style="background:rgba(99,102,241,0.12);border:1px solid var(--acc-glow);border-radius:6px;padding:6px 10px;font-size:0.78rem">
             <span style="font-weight:800;color:var(--acc)">NEXT UP:</span> Part ${nextEp.num}: ${nextEp.title}
           </div>
-        ` : `<div style="font-size:0.78rem;font-weight:800;color:var(--ok)">ðŸ† SERIES COMPLETE!</div>`}
+        ` : `<div style="font-size:0.78rem;font-weight:800;color:var(--ok)">🏆 SERIES COMPLETE!</div>`}
 
         <div class="series-ep-list">
           ${s.episodes.map((e, idx) => `
             <div class="series-ep-item">
               <span style="${e.done ? 'text-decoration:line-through;color:var(--mut)' : 'font-weight:700'}">
-                ${e.done ? 'âœ“' : 'â—'} Ep ${e.num}: ${e.title}
+                ${e.done ? '✓' : '●'} Ep ${e.num}: ${e.title}
               </span>
               <button class="fast-chip" style="font-size:0.68rem;padding:2px 6px" onclick="toggleSeriesEp('${s.id}', ${idx})">
                 ${e.done ? 'Undo' : 'Mark Done'}
@@ -4708,7 +4716,7 @@ function saveNewSeries() {
   Sound.chime();
   closeSeriesModal();
   renderSeries();
-  showToast('New franchise series created âœ“');
+  showToast('New franchise series created ✓');
 }
 
 function deleteSeries(id) {
@@ -4717,7 +4725,7 @@ function deleteSeries(id) {
   renderSeries();
 }
 
-// â”€â”€ RENDER LIVE BROADCASTS â”€â”€
+// ── RENDER LIVE BROADCASTS ──
 function renderLives() {
   const container = document.getElementById('liveStreamsContainer');
   if (!container) return;
@@ -4728,7 +4736,7 @@ function renderLives() {
       <div style="flex:1">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
           <span class="video-platform-tag ${l.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${l.platform} LIVE</span>
-          <span style="font-weight:700;font-size:0.85rem;color:var(--ok)">â° ${l.scheduledTime}</span>
+          <span style="font-weight:700;font-size:0.85rem;color:var(--ok)">⏰ ${l.scheduledTime}</span>
         </div>
         <div style="font-weight:800;font-size:0.95rem;color:var(--ink)">${l.title}</div>
         ${l.points && l.points.length ? `
@@ -4737,7 +4745,7 @@ function renderLives() {
           </ul>
         ` : ''}
       </div>
-      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteLive('${l.id}')">âœ•</button>
+      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteLive('${l.id}')">✕</button>
     </div>
   `).join('') || '<div style="color:var(--mut);text-align:center;padding:14px">No upcoming live broadcasts scheduled.</div>';
 }
@@ -4757,7 +4765,7 @@ function saveNewLive() {
   Sound.chime();
   closeLiveModal();
   renderLives();
-  showToast('Live broadcast scheduled âœ“');
+  showToast('Live broadcast scheduled ✓');
 }
 
 function deleteLive(id) {
@@ -4766,12 +4774,12 @@ function deleteLive(id) {
   renderLives();
 }
 
-// â”€â”€ OVERALL STUDIO RENDER â”€â”€
+// ── OVERALL STUDIO RENDER ──
 function renderStudio() {
   switchStudioPlatform(activeStudioPlatform);
 }
 
-// â”€â”€ ðŸŽ¯ "WHAT SHOULD I CREATE NEXT?" DECISION RADAR â”€â”€
+// ── 🎯 "WHAT SHOULD I CREATE NEXT?" DECISION RADAR ──
 let activeDecisionPayload = null;
 
 function openDecisionRadar() {
@@ -4788,7 +4796,7 @@ function openDecisionRadar() {
     const hrs = (lDate.getTime() - now.getTime()) / 3600000;
     if (hrs > 0 && hrs <= 24) {
       rec = {
-        title: `ðŸ”´ Prepare for Live: "${l.title}"`,
+        title: `🔴 Prepare for Live: "${l.title}"`,
         reason: `You have a scheduled live stream starting in ~${Math.round(hrs)} hours! Prep your talking points and test equipment now so you don't miss it.`,
         action: 'openLive',
         data: l
@@ -4803,7 +4811,7 @@ function openDecisionRadar() {
       const nextEp = s.episodes.find(e => !e.done);
       if (nextEp) {
         rec = {
-          title: `ðŸŽ¬ ${s.title} â€” Part ${nextEp.num}: "${nextEp.title}"`,
+          title: `🎬 ${s.title} — Part ${nextEp.num}: "${nextEp.title}"`,
           reason: `You already published Part ${nextEp.num - 1}! Your audience is waiting for Part ${nextEp.num}. Finish this series before starting brand new random ideas!`,
           action: 'scriptSeries',
           data: { series: s, ep: nextEp }
@@ -4818,7 +4826,7 @@ function openDecisionRadar() {
     const candidate = vault.find(v => v.priority === 'high') || vault[0];
     if (candidate) {
       rec = {
-        title: `ðŸ’¡ ${candidate.title} (${candidate.platform.toUpperCase()})`,
+        title: `💡 ${candidate.title} (${candidate.platform.toUpperCase()})`,
         reason: `This high-leverage idea from your digital notebook is ready to be scripted! Knock out the 60-minute blueprint now.`,
         action: 'scriptVault',
         data: candidate
@@ -4828,7 +4836,7 @@ function openDecisionRadar() {
 
   if (!rec) {
     rec = {
-      title: `âš¡ Flixon Tutorial: How to Stream with Zero Internet`,
+      title: `⚡ Flixon Tutorial: How to Stream with Zero Internet`,
       reason: `High conversion topic that drives direct app downloads to flixon.net!`,
       action: 'default',
       data: null
@@ -4860,7 +4868,7 @@ function executeDecisionAction() {
   }
 }
 
-// â”€â”€ ðŸŽ¯ STRATEGIC GOALS ENGINE â”€â”€
+// ── 🎯 STRATEGIC GOALS ENGINE ──
 function renderGoals() {
   const container = document.getElementById('goalsGrid');
   const goals = getGoals();
@@ -4883,7 +4891,7 @@ function renderGoals() {
       <div class="goal-card">
         <div class="goal-top">
           <span class="goal-cat-tag" style="background:rgba(255,255,255,0.08);color:${c}">${g.cat}</span>
-          <button class="btn-edit-t" onclick="openEditGoalModal('${g.id}')">âœï¸</button>
+          <button class="btn-edit-t" onclick="openEditGoalModal('${g.id}')">✏️</button>
         </div>
         <h3 class="goal-title">${g.title}</h3>
         <div class="goal-deadline">Deadline: <b>${g.deadline || 'Ongoing'}</b></div>
@@ -4909,7 +4917,7 @@ function renderGoals() {
     `;
   });
 
-  container.innerHTML = html || '<div style="color:var(--mut);text-align:center;padding:24px">No goals in this category. Click "âž• Add Strategic Goal".</div>';
+  container.innerHTML = html || '<div style="color:var(--mut);text-align:center;padding:24px">No goals in this category. Click "➕ Add Strategic Goal".</div>';
 }
 
 function filterGoals(cat) {
@@ -4925,7 +4933,7 @@ function stepGoal(id, delta) {
   g.current = Math.max(0, Number(g.current) + delta);
   if (delta > 0 && g.current >= g.target) {
     Confetti.burst();
-    showToast(`ðŸ† Milestone achieved for ${g.title}!`);
+    showToast(`🏆 Milestone achieved for ${g.title}!`);
   }
   mem.goals = goals;
   saveData();
@@ -4933,7 +4941,7 @@ function stepGoal(id, delta) {
 }
 
 function openAddGoalModal() {
-  document.getElementById('goalModalTitle').textContent = 'âž• Add Strategic Goal';
+  document.getElementById('goalModalTitle').textContent = '➕ Add Strategic Goal';
   document.getElementById('editGoalId').value = '';
   document.getElementById('goalTitleInput').value = '';
   document.getElementById('goalCatSelect').value = 'business';
@@ -4951,7 +4959,7 @@ function openEditGoalModal(id) {
   const g = goals.find(x => x.id === id);
   if (!g) return;
 
-  document.getElementById('goalModalTitle').textContent = 'âœï¸ Edit Strategic Goal';
+  document.getElementById('goalModalTitle').textContent = '✏️ Edit Strategic Goal';
   document.getElementById('editGoalId').value = g.id;
   document.getElementById('goalTitleInput').value = g.title;
   document.getElementById('goalCatSelect').value = g.cat || 'business';
@@ -4990,7 +4998,7 @@ function saveGoalForm() {
   Sound.chime();
   closeGoalModal();
   renderGoals();
-  showToast('Strategic goal saved âœ“');
+  showToast('Strategic goal saved ✓');
 }
 
 function deleteActiveGoal() {
@@ -5004,7 +5012,7 @@ function deleteActiveGoal() {
   showToast('Goal deleted');
 }
 
-// â”€â”€ ðŸŒ¿ HEALTH & BIO-DECK ENGINE â”€â”€
+// ── 🌿 HEALTH & BIO-DECK ENGINE ──
 function renderHealth() {
   const todayKey = ymd();
   if (!mem.health) mem.health = {};
@@ -5027,7 +5035,7 @@ function renderHealth() {
 
   // Energy
   const energy = h.energy || 5;
-  document.getElementById('energyRatingLabel').textContent = `âš¡ ${energy} / 5 Rating`;
+  document.getElementById('energyRatingLabel').textContent = `⚡ ${energy} / 5 Rating`;
   document.getElementById('healthBioNotes').value = h.notes || '';
 }
 
@@ -5040,9 +5048,9 @@ function quickAddWater(amount) {
   mem.health[todayKey].water = current + amount;
   if (current + amount >= 3000 && current < 3000) {
     Confetti.burst();
-    showToast('ðŸ’§ Daily 3L Hydration Goal Reached!');
+    showToast('💧 Daily 3L Hydration Goal Reached!');
   } else {
-    showToast(`ðŸ’§ Added +${amount}ml water`);
+    showToast(`💧 Added +${amount}ml water`);
   }
   saveData();
   renderHealth();
@@ -5063,7 +5071,7 @@ function quickSetEnergy(level) {
   mem.health[todayKey].energy = level;
   saveData();
   renderHealth();
-  showToast(`âš¡ Energy logged: ${level}/5`);
+  showToast(`⚡ Energy logged: ${level}/5`);
 }
 
 function setSleepQuality(q) {
@@ -5092,10 +5100,10 @@ function saveHealthData() {
   };
   saveData();
   renderHealth();
-  showToast('Bio data saved âœ“');
+  showToast('Bio data saved ✓');
 }
 
-// â”€â”€ ðŸ“Š 30-DAY MONTHLY HEATMAP MATRIX â”€â”€
+// ── 📊 30-DAY MONTHLY HEATMAP MATRIX ──
 function renderHeatmap() {
   const container = document.getElementById('heatmapGrid');
   const now = new Date();
@@ -5134,7 +5142,7 @@ function renderHeatmap() {
   container.innerHTML = html;
 }
 
-// â”€â”€ HISTORICAL AUDIT & SCORECARD â”€â”€
+// ── HISTORICAL AUDIT & SCORECARD ──
 function selectHistoryDate(dStr) {
   historyDate = dStr || ymd();
   document.getElementById('historyDatePicker').value = historyDate;
@@ -5195,16 +5203,16 @@ function renderHistoryDetails() {
   const badge = document.getElementById('histScoreBadge');
   if (combined >= 80) {
     badge.className = 'pace-badge on-track';
-    badge.textContent = `ðŸ”¥ Elite Execution (${combined}%)`;
+    badge.textContent = `🔥 Elite Execution (${combined}%)`;
   } else if (combined >= 60) {
     badge.className = 'pace-badge on-track';
-    badge.textContent = `ðŸŸ¢ Solid Output (${combined}%)`;
+    badge.textContent = `🟢 Solid Output (${combined}%)`;
   } else if (combined >= 35) {
     badge.className = 'pace-badge ahead';
-    badge.textContent = `âš ï¸ Moderate Focus (${combined}%)`;
+    badge.textContent = `⚠️ Moderate Focus (${combined}%)`;
   } else {
     badge.className = 'pace-badge lagging';
-    badge.textContent = `ðŸ›Œ Recovery Day (${combined}%)`;
+    badge.textContent = `🛌 Recovery Day (${combined}%)`;
   }
 
   // 6. Journal
@@ -5222,11 +5230,11 @@ document.getElementById('journalText').addEventListener('input', function() {
     if (!mem.journals) mem.journals = {};
     mem.journals[historyDate] = { text, updated_at: Date.now() };
     saveData();
-    document.getElementById('journalSaveStatus').textContent = 'Auto-saved âœ“';
+    document.getElementById('journalSaveStatus').textContent = 'Auto-saved ✓';
   }, 600);
 });
 
-// â”€â”€ REVENUE TRACKER â”€â”€
+// ── REVENUE TRACKER ──
 function renderMoney() {
   const list = document.getElementById('moneyList');
   const items = mem.money || [];
@@ -5250,7 +5258,7 @@ function renderMoney() {
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-weight:800;color:var(--ok);font-size:0.85rem">${item.curr} ${Number(item.amount).toLocaleString()}</span>
-          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteMoneyEntry(${idx})">âœ•</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteMoneyEntry(${idx})">✕</button>
         </div>
       </div>
     `;
@@ -5277,7 +5285,7 @@ function addMoneyEntry() {
   saveData();
   renderMoney();
   renderHistoryDetails();
-  showToast('ðŸ’° Income logged!');
+  showToast('💰 Income logged!');
 }
 
 function deleteMoneyEntry(idx) {
@@ -5287,7 +5295,7 @@ function deleteMoneyEntry(idx) {
   renderHistoryDetails();
 }
 
-// â”€â”€ TOP 3 PRIORITIES â”€â”€
+// ── TOP 3 PRIORITIES ──
 function renderTop3() {
   const todayKey = ymd();
   const t3 = (mem.top3 && mem.top3[todayKey]) || ['', '', ''];
@@ -5305,10 +5313,10 @@ function saveTop3() {
     document.getElementById('top3_2').value.trim()
   ];
   saveData();
-  showToast('Top 3 locked âœ“');
+  showToast('Top 3 locked ✓');
 }
 
-// â”€â”€ KEYSTONE HABITS â”€â”€
+// ── KEYSTONE HABITS ──
 function renderHabits() {
   const container = document.getElementById('habitsGrid');
   const habits = getHabits();
@@ -5349,7 +5357,7 @@ function openHabitConfigModal() {
   list.innerHTML = habits.map((h, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf-elevated);padding:8px 12px;border-radius:8px">
       <span>${h.icon} ${h.name}</span>
-      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteHabit(${i})">ðŸ—‘ï¸</button>
+      <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteHabit(${i})">🗑️</button>
     </div>
   `).join('');
   document.getElementById('habitConfigModal').style.display = 'flex';
@@ -5358,7 +5366,7 @@ function closeHabitConfigModal() { document.getElementById('habitConfigModal').s
 
 function addNewHabit() {
   const name = document.getElementById('newHabitName').value.trim();
-  const icon = document.getElementById('newHabitIcon').value.trim() || 'âš¡';
+  const icon = document.getElementById('newHabitIcon').value.trim() || '⚡';
   if (!name) return;
   const habits = JSON.parse(JSON.stringify(getHabits()));
   habits.push({ id: 'h_' + Date.now(), name, icon });
@@ -5378,7 +5386,7 @@ function deleteHabit(idx) {
   renderHabits();
 }
 
-// â”€â”€ WEEKLY TARGETS â”€â”€
+// ── WEEKLY TARGETS ──
 function renderTargets() {
   const grid = document.getElementById('targetsGrid');
   const targets = getTargets();
@@ -5400,7 +5408,7 @@ function renderTargets() {
         <div class="target-steppers">
           <button class="btn-step" onclick="stepTarget('${t.id}', -1)">-</button>
           <button class="btn-step" onclick="stepTarget('${t.id}', 1)">+</button>
-          <button class="btn-step" onclick="openEditTargetModal('${t.id}')">âœï¸</button>
+          <button class="btn-step" onclick="openEditTargetModal('${t.id}')">✏️</button>
         </div>
       </div>
     `;
@@ -5418,7 +5426,7 @@ function stepTarget(id, delta) {
 }
 
 function openAddTargetModal() {
-  document.getElementById('targetModalTitle').textContent = 'âž• Add Weekly Target';
+  document.getElementById('targetModalTitle').textContent = '➕ Add Weekly Target';
   document.getElementById('editTargetId').value = '';
   document.getElementById('targetNameInput').value = '';
   document.getElementById('targetGoalInput').value = '5';
@@ -5430,7 +5438,7 @@ function openEditTargetModal(id) {
   const targets = getTargets();
   const t = targets.find(x => x.id === id);
   if (!t) return;
-  document.getElementById('targetModalTitle').textContent = 'âœï¸ Edit Weekly Target';
+  document.getElementById('targetModalTitle').textContent = '✏️ Edit Weekly Target';
   document.getElementById('editTargetId').value = t.id;
   document.getElementById('targetNameInput').value = t.title;
   document.getElementById('targetGoalInput').value = t.goal;
@@ -5466,9 +5474,9 @@ function deleteActiveTarget() {
   renderTargets();
 }
 
-// â”€â”€ TIMEBLOCK DYNAMIC CRUD â”€â”€
+// ── TIMEBLOCK DYNAMIC CRUD ──
 function openAddBlockModal() {
-  document.getElementById('blockModalTitle').textContent = 'âž• Add New Timeblock';
+  document.getElementById('blockModalTitle').textContent = '➕ Add New Timeblock';
   document.getElementById('editBlockId').value = '';
   document.getElementById('editBlockTitle').value = '';
   document.getElementById('editBlockStart').value = '10:00';
@@ -5495,7 +5503,7 @@ function openEditBlockModal(blockId) {
   }
   if (!found) return;
 
-  document.getElementById('blockModalTitle').textContent = 'âœï¸ Edit Timeblock';
+  document.getElementById('blockModalTitle').textContent = '✏️ Edit Timeblock';
   document.getElementById('editBlockId').value = found.id;
   document.getElementById('editBlockTitle').value = found.title;
   document.getElementById('editBlockStart').value = found.s;
@@ -5540,7 +5548,7 @@ function saveBlockForm() {
   renderTimeline();
   updateNowNext();
   updateMathematicalPace();
-  showToast('Timeblock saved âœ“');
+  showToast('Timeblock saved ✓');
 }
 
 function deleteActiveBlock() {
@@ -5569,7 +5577,7 @@ function resetScheduleDefaults() {
   showToast('Schedule reset to defaults');
 }
 
-// â”€â”€ âš¡ QUICK BEAM (CLIPBOARD SYNC) â”€â”€
+// ── ⚡ QUICK BEAM (CLIPBOARD SYNC) ──
 function initBeam() {
   fetchBeams();
   setInterval(fetchBeams, 4000);
@@ -5589,8 +5597,8 @@ function fetchBeams() {
       <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surf);padding:8px 12px;border-radius:8px;border:1px solid var(--line)">
         <div style="font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:10px">${escapeHtml(b.text)}</div>
         <div style="display:flex;gap:6px;flex-shrink:0">
-          <button class="icon-btn" style="height:26px;padding:0 8px;font-size:0.75rem" onclick="copyBeam('${escapeHtml(b.text)}')">ðŸ“‹</button>
-          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteBeam('${b.id}')">âœ•</button>
+          <button class="icon-btn" style="height:26px;padding:0 8px;font-size:0.75rem" onclick="copyBeam('${escapeHtml(b.text)}')">📋</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteBeam('${b.id}')">✕</button>
         </div>
       </div>
     `).join('');
@@ -5609,14 +5617,14 @@ function sendBeam() {
     input.value = '';
     Sound.chime();
     fetchBeams();
-    showToast('âš¡ Beamed to all devices!');
+    showToast('⚡ Beamed to all devices!');
   });
 }
 
 function copyBeam(text) {
   navigator.clipboard.writeText(text);
   Sound.click();
-  showToast('Copied to clipboard âœ“');
+  showToast('Copied to clipboard ✓');
 }
 
 function deleteBeam(id) {
@@ -5627,7 +5635,7 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// â”€â”€ SETTINGS & PIN MODAL â”€â”€
+// ── SETTINGS & PIN MODAL ──
 function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; }
 function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
 
@@ -5638,12 +5646,12 @@ function saveCustomPin() {
   const st = document.getElementById('pinChangeStatus');
 
   if (!/^\d{6}$/.test(n1)) {
-    st.textContent = 'âŒ New PIN must be exactly 6 digits.';
+    st.textContent = '❌ New PIN must be exactly 6 digits.';
     st.style.color = 'var(--danger)';
     return;
   }
   if (n1 !== n2) {
-    st.textContent = 'âŒ New PIN and confirmation do not match.';
+    st.textContent = '❌ New PIN and confirmation do not match.';
     st.style.color = 'var(--danger)';
     return;
   }
@@ -5657,18 +5665,18 @@ function saveCustomPin() {
     .then(({ status, data }) => {
       if (status === 200 && data.ok) {
         localStorage.setItem('commander_custom_pin', n1);
-        st.textContent = 'âœ… PIN updated permanently on VPS! It will never reset.';
+        st.textContent = '✅ PIN updated permanently on VPS! It will never reset.';
         st.style.color = 'var(--ok)';
         Sound.chime();
         Confetti.burst();
         setTimeout(closeSettingsModal, 2000);
       } else {
-        st.textContent = 'âŒ ' + (data.error || 'Failed to update PIN.');
+        st.textContent = '❌ ' + (data.error || 'Failed to update PIN.');
         st.style.color = 'var(--danger)';
       }
     })
     .catch(() => {
-      st.textContent = 'âŒ Network error connecting to VPS.';
+      st.textContent = '❌ Network error connecting to VPS.';
       st.style.color = 'var(--danger)';
     });
 }

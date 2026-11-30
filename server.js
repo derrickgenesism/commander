@@ -199,7 +199,20 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/sync') {
       if (req.method === 'POST') {
         const body = await parseJSON(req);
-        if (body.mem) { db.mem = body.mem; saveDB(); }
+        if (body.mem) {
+          db.mem = body.mem;
+          if (body.mem.tasks) db.tasks = Object.assign({}, db.tasks || {}, body.mem.tasks);
+          if (body.mem.targets) db.targets = Object.assign({}, db.targets || {}, body.mem.targets);
+          if (body.mem.money) db.money = body.mem.money;
+          if (body.mem.top3) db.top3 = Object.assign({}, db.top3 || {}, body.mem.top3);
+          if (body.mem.goals) db.goals = body.mem.goals;
+          if (body.mem.health) db.health = Object.assign({}, db.health || {}, body.mem.health);
+          if (body.mem.ideasVault) db.ideasVault = body.mem.ideasVault;
+          if (body.mem.videos) db.videos = body.mem.videos;
+          if (body.mem.series) db.series = body.mem.series;
+          if (body.mem.liveStreams) db.liveStreams = body.mem.liveStreams;
+          saveDB();
+        }
         return sendJSON(res, 200, { ok: true });
       }
       return sendJSON(res, 200, {
@@ -212,8 +225,14 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/tasks' && req.method === 'POST') {
       const { day_key, block_id, done } = await parseJSON(req);
       const key = `${day_key}:${block_id}`;
+      if (!db.tasks) db.tasks = {};
       if (done) db.tasks[key] = 1;
       else delete db.tasks[key];
+      if (db.mem) {
+        if (!db.mem.tasks) db.mem.tasks = {};
+        if (done) db.mem.tasks[key] = 1;
+        else delete db.mem.tasks[key];
+      }
       saveDB();
       return sendJSON(res, 200, { ok: true });
     }
