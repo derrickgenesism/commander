@@ -8,7 +8,7 @@ on:
 
 jobs:
   deploy:
-    name: 🚀 Deploy to VPS (cmd.flixon.net)
+    name: Deploy to VPS (cmd.flixon.net)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,28 +37,15 @@ jobs:
           port: 22
           script: |
             set -e
-
             echo "========================================================"
-            echo "⚡ Deploying Commander Update to VPS"
+            echo "Deploying Commander Update to VPS"
             echo "========================================================"
-
             cd /var/www/commander
-
-<<<<<<< HEAD
-            echo "🔄 Pulling latest code from GitHub..."
-            git fetch https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/derrickgenesism/commander.git main
-            git reset --hard FETCH_HEAD
-
-=======
->>>>>>> 93b3edbc9b7d2795b09fac0a6de50e4cbde3c898
-            echo "📦 Updating dependencies..."
+            echo "Updating dependencies..."
             npm install --production
-
-            echo "🔁 Reloading PM2 background service..."
+            echo "Reloading PM2..."
             pm2 describe commander > /dev/null 2>&1 \
               && pm2 reload commander \
               || pm2 start server.js --name "commander" --cwd /var/www/commander --time
-
             pm2 save
-            echo ""
-            echo "✅ Commander deployed successfully at https://cmd.flixon.net!"
+            echo "Done! https://cmd.flixon.net"
