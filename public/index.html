@@ -295,6 +295,29 @@ html, body {
 }
 .day-btn.active.is-today .day-name::after { color: #fff; }
 
+
+/* ── TIME BANK ADVANCE EXECUTION CARD ── */
+.time-bank-card {
+  background: linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(99,102,241,0.12) 100%);
+  border: 1px solid rgba(16,185,129,0.45); border-radius: var(--r);
+  padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(16,185,129,0.12);
+  position: relative; overflow: hidden;
+}
+.time-bank-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--ok), var(--acc));
+}
+.tb-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.tb-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: rgba(16,185,129,0.22);
+  border: 1px solid var(--ok); display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+}
+.tb-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.tb-stat-pill {
+  background: var(--surf); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+}
+
 /* ── TIMEBLOCK TIMELINE (100% RELIABLE CARD CLICKING) ── */
 .timeline-card-wrapper {
   background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
@@ -723,6 +746,40 @@ html, body {
 
     <!-- 7-DAY SELECTOR BAR -->
     <div class="day-selector-bar" id="daySelector"></div>
+
+    
+    <!-- TIME BANK / ADVANCE WORK BANNER (Appears when viewing tomorrow or future day) -->
+    <div id="timeBankBanner" style="display:none" class="time-bank-card">
+      <div class="tb-top">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="tb-icon">🏦</div>
+          <div>
+            <div style="font-size:0.75rem;font-weight:800;color:var(--ok);text-transform:uppercase;letter-spacing:0.5px">Time Bank & Advance Execution</div>
+            <h3 style="margin:2px 0 0;font-size:1.15rem;font-weight:800;color:var(--ink)" id="tbTitle">Working in Advance</h3>
+          </div>
+        </div>
+        <span class="pace-badge on-track" id="tbHoursBadge">+0.0 Hrs Banked</span>
+      </div>
+      <p style="margin:10px 0 12px;font-size:0.86rem;color:var(--mut);line-height:1.4" id="tbDesc">
+        Working late tonight? Check off any of tomorrow's sprints below to bank free time. When tomorrow arrives, your schedule stays 100% green while you sleep in or chill guilt-free!
+      </p>
+      <div class="tb-stats-row">
+        <div class="tb-stat-pill">
+          <span style="font-size:1.2rem">🛌</span>
+          <div>
+            <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Earned Sleep-In Wakeup</div>
+            <div style="font-weight:800;font-size:0.95rem;color:var(--ink)" id="tbSleepInVal">05:30 AM (Standard)</div>
+          </div>
+        </div>
+        <div class="tb-stat-pill">
+          <span style="font-size:1.2rem">🎮</span>
+          <div>
+            <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Guilt-Free Leisure Earned</div>
+            <div style="font-weight:800;font-size:0.95rem;color:var(--ok)" id="tbLeisureVal">+0.0 Hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- TIMELINE LIST (WITH 100% RELIABLE CARD CLICKING) -->
     <section class="timeline-card-wrapper">
@@ -1454,6 +1511,7 @@ const DEFAULT_GOALS = [
 
 // ── STATE ──
 let activeDay = new Date().getDay(); // 0-6 (Sun-Sat)
+let selectedScheduleDate = ymd();   // Date key for Live Schedule (default Today)
 let historyDate = ymd();
 let currentView = 'live';
 let goalFilter = 'all';
@@ -1481,11 +1539,7 @@ function ymd(d) {
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 function getActiveDateKey() {
-  const now = new Date();
-  const currentDow = now.getDay();
-  const diff = activeDay - currentDow;
-  const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
-  return ymd(targetDate);
+  return selectedScheduleDate || ymd();
 }
 
 function getSchedules() { return mem.customSchedules || DEFAULT_SCHEDULES; }
@@ -1571,30 +1625,48 @@ function switchView(v) {
 // ── 7-DAY SELECTOR BAR ──
 function renderDaySelector() {
   const container = document.getElementById('daySelector');
-  const todayDow = new Date().getDay();
+  const now = new Date();
+  const todayKey = ymd(now);
   let html = '';
 
-  for (let d = 1; d <= 7; d++) {
-    const dow = d === 7 ? 0 : d;
-    const isToday = dow === todayDow;
-    const isActive = dow === activeDay;
+  for (let i = 0; i < 7; i++) {
+    const curD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const curKey = ymd(curD);
+    const curDow = curD.getDay();
+    const isToday = i === 0;
+    const isTomorrow = i === 1;
+    const isSelected = curKey === selectedScheduleDate;
+
+    let tag = `${curD.getDate()} ${curD.toLocaleDateString('en-US', {month:'short'})}`;
+    if (isToday) tag = 'TODAY';
+    else if (isTomorrow) tag = '🚀 ADVANCE';
 
     html += `
-      <button class="day-btn ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''}" onclick="selectDay(${dow})">
-        <span class="day-name">${DAY_NAMES[dow]}</span>
-        <span>${dow === 0 ? '🛌' : '⚡'}</span>
+      <button class="day-btn ${isSelected ? 'active' : ''} ${isToday ? 'is-today' : ''}" onclick="selectScheduleDateKey('${curKey}', ${curDow})">
+        <span class="day-name">${DAY_NAMES[curDow]}</span>
+        <span style="font-size:0.68rem;opacity:0.9;font-weight:800;letter-spacing:0.3px">${tag}</span>
       </button>
     `;
   }
   container.innerHTML = html;
 }
 
-function selectDay(dow) {
+function selectScheduleDateKey(dateKey, dow) {
   Sound.click();
+  selectedScheduleDate = dateKey;
   activeDay = dow;
   renderDaySelector();
   renderTimeline();
   updateMathematicalPace();
+}
+
+function selectDay(dow) {
+  const now = new Date();
+  const curDow = now.getDay();
+  let diff = dow - curDow;
+  if (diff < 0) diff += 7; // look ahead to upcoming day of week
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  selectScheduleDateKey(ymd(d), dow);
 }
 
 // ── TIMELINE RENDER (100% RELIABLE CARD CLICKING) ──
@@ -1604,10 +1676,53 @@ function renderTimeline() {
   const blocks = scheds[activeDay] || scheds[1] || [];
   const activeDate = getActiveDateKey();
   const now = new Date();
+  const todayKey = ymd(now);
   const currentMin = now.getHours() * 60 + now.getMinutes();
-  const isViewingToday = activeDay === now.getDay();
+  const isViewingToday = activeDate === todayKey;
+  const isFutureDay = activeDate > todayKey;
 
-  document.getElementById('timelineDayTitle').textContent = `${DAY_NAMES[activeDay]}'s Schedule (${activeDate})`;
+  // 1. Time Bank Banner & Sleep-in Calculation
+  const banner = document.getElementById('timeBankBanner');
+  if (isFutureDay) {
+    banner.style.display = 'block';
+    const dObj = new Date(activeDate + 'T00:00:00');
+    const isTomorrow = (dObj.getTime() - new Date(todayKey + 'T00:00:00').getTime()) <= 86400000;
+    document.getElementById('tbTitle').textContent = isTomorrow 
+      ? '🚀 Working in Advance for Tomorrow (' + DAY_NAMES[activeDay] + ')'
+      : '🚀 Working in Advance for ' + DAY_NAMES[activeDay] + ', ' + activeDate;
+
+    // Calculate Banked Hours & Sleep-in Wake-up
+    let bankedMins = 0;
+    let sleepInEnd = '05:30';
+    let unbrokenMorning = true;
+
+    blocks.forEach((b, idx) => {
+      const isDone = !!mem.tasks[`${activeDate}:${b.id}`];
+      const [sh, sm] = b.s.split(':').map(Number);
+      const [eh, em] = b.e.split(':').map(Number);
+      const dur = (eh * 60 + em) - (sh * 60 + sm);
+
+      if (isDone) {
+        bankedMins += dur;
+        if (unbrokenMorning) sleepInEnd = b.e;
+      } else {
+        if (idx === 0 || unbrokenMorning) unbrokenMorning = false;
+      }
+    });
+
+    const bHrs = Math.round((bankedMins / 60) * 10) / 10;
+    document.getElementById('tbHoursBadge').textContent = `+${bHrs} Hrs Banked`;
+    document.getElementById('tbLeisureVal').textContent = `+${bHrs} Hours Free`;
+    document.getElementById('tbSleepInVal').textContent = (sleepInEnd !== '05:30') 
+      ? `${sleepInEnd} (Sleep-In Active! 🛌)` 
+      : '05:30 AM (Standard)';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  document.getElementById('timelineDayTitle').textContent = isViewingToday 
+    ? "Today's Schedule (" + activeDate + ")" 
+    : (isFutureDay ? "🚀 Advance Schedule: " + DAY_NAMES[activeDay] + " (" + activeDate + ")" : DAY_NAMES[activeDay] + "'s Schedule (" + activeDate + ")");
 
   let doneCount = 0;
   let html = '';
@@ -1877,10 +1992,19 @@ function updateNowNext() {
     const todayKey = ymd();
     const isDone = !!mem.tasks[`${todayKey}:${activeBlock.id}`];
     const btn = document.getElementById('heroCompleteBtn');
+    
+    // 🌴 TIME BANK LEISURE STATE
     if (isDone) {
-      btn.style.background = 'var(--line)';
-      btn.innerHTML = '<span>✓</span> Completed';
+      document.getElementById('heroCatTag').textContent = '🌴 TIME BANK LEISURE ACTIVE';
+      document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.25)';
+      document.getElementById('heroCatTag').style.color = 'var(--ok)';
+      document.getElementById('heroTitle').textContent = '🎉 ' + activeBlock.title + ' Done in Advance!';
+      document.getElementById('heroSub').textContent = 'You crushed this task ahead of schedule! You have earned ' + activeBlock.s + ' – ' + activeBlock.e + ' as completely guilt-free free time. Sleep in late, play games, or chill with zero pressure!';
+      btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+      btn.innerHTML = '<span>🛌</span> Enjoy Earned Leisure / Sleep-In';
     } else {
+      document.getElementById('heroCatTag').style.background = 'rgba(16,185,129,0.15)';
+      document.getElementById('heroCatTag').style.color = 'var(--ok)';
       btn.style.background = 'linear-gradient(135deg,var(--ok),#059669)';
       btn.innerHTML = '<span>✓</span> Complete Sprint';
     }
