@@ -12,7 +12,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy via SSH
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Copy files to VPS via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
+          username: ${{ secrets.VPS_USER || 'root' }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: 22
+          source: "public/**,server.js,db.js,package.json"
+          target: /var/www/commander
+          overwrite: true
+
+      - name: Reload PM2 on VPS
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST || '161.129.65.113' }}
@@ -22,9 +36,6 @@ jobs:
           script: |
             set -e
             cd /var/www/commander
-            git fetch origin main
-            git reset --hard origin/main
-            npm install --production 2>/dev/null || true
-            pm2 reload commander 2>/dev/null || pm2 start server.js --name commander --cwd /var/www/commander --time
+            pm2 reload commander || PORT=3001 pm2 start server.js --name "commander" --cwd /var/www/commander --time
             pm2 save
-            echo "Live at https://cmd.flixon.net"
+            echo "Commander updated and running at https://cmd.flixon.net"
