@@ -198,7 +198,7 @@
   // ── Render: Timeline ─────────────────────────────────────────────────────
   function renderTL(now) {
     const dow = now.getDay(), P = plan(dow), key = ymd(now), nm = now.getHours() * 60 + now.getMinutes();
-    $('#dayName').textContent = DAYS[dow] + ''s plan';
+    $('#dayName').textContent = DAYS[dow] + "'s plan";
     let html = '', tot = 0, dn = 0;
     P.forEach(b => {
       const done = !!state.done[key + ':' + b.id];
@@ -238,7 +238,7 @@
       $('#hBar').style.width = (100 * (sec - cur.s * 60) / ((cur.e - cur.s) * 60)) + '%';
       $('#hNext').textContent = nxt ? 'Next, ' + hm(nxt.s) + ': ' + nxt.t : 'Next: rest and a fresh start tomorrow';
     } else {
-      const first = P[0], target, tag;
+      const first = P[0];
       let target2, tag2;
       if (sec < first.s * 60) { target2 = first.s * 60 - sec; tag2 = first; }
       else { const tp = plan((dow + 1) % 7)[0]; target2 = 86400 - sec + tp.s * 60; tag2 = tp; }
@@ -565,6 +565,23 @@
 
   // Lock button
   $('#lockBtn').addEventListener('click', logout);
+
+  // Change PIN button
+  $('#chPinBtn').addEventListener('click', async () => {
+    const cur = prompt('Enter your current 6-digit PIN:');
+    if (!cur) return;
+    const np1 = prompt('Enter your NEW 6-digit PIN:');
+    if (!np1 || !/^\d{6}$/.test(np1)) { alert('New PIN must be exactly 6 digits.'); return; }
+    const np2 = prompt('Confirm your NEW 6-digit PIN:');
+    if (np1 !== np2) { alert('PINs did not match.'); return; }
+
+    const res = await api('POST', '/api/auth/change-pin', { currentPin: cur, newPin: np1 });
+    if (res && res.ok) {
+      toast('✅ PIN updated successfully!');
+    } else {
+      alert(res && res.error ? res.error : 'Failed to update PIN. Current PIN may be incorrect.');
+    }
+  });
 
   // Notifications toggle
   $('#ntf').addEventListener('click', async () => {
