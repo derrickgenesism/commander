@@ -1153,6 +1153,100 @@ html, body {
 .deck-mode-btn:hover { background: var(--surf-hover); color: var(--ink); }
 .deck-mode-btn.active { background: var(--acc); color: #fff; font-weight: 800; }
 
+
+/* ── CATEGORY PILLS & TIER BAR ────────────────────────────────────── */
+.category-pills-bar {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; margin-bottom: 8px;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.category-pills-bar::-webkit-scrollbar { display: none; }
+.cat-pill {
+  padding: 6px 14px; border-radius: 20px; font-size: 0.76rem; font-weight: 700;
+  border: 1px solid var(--line); background: var(--surf-2); color: var(--ink-2);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.cat-pill:hover { border-color: var(--acc); color: var(--ink); background: var(--surf-hover); }
+.cat-pill.active {
+  background: var(--acc); border-color: var(--acc); color: #fff;
+  box-shadow: 0 2px 10px var(--acc-glow); font-weight: 800;
+}
+
+.tier-pills-bar {
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 12px; margin-bottom: 16px;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.tier-pills-bar::-webkit-scrollbar { display: none; }
+.tier-pill {
+  padding: 5px 12px; border-radius: 16px; font-size: 0.72rem; font-weight: 700;
+  border: 1px solid var(--line); background: var(--surf); color: var(--ink-2);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.tier-pill:hover { border-color: var(--line-2); color: var(--ink); }
+.tier-pill.active {
+  background: var(--surf-3); border-color: var(--line-3); color: var(--ink);
+  box-shadow: var(--shadow-sm); font-weight: 800;
+}
+.tier-pill.active.tier-pill-s { border-color: #ef4444; background: rgba(239,68,68,0.18); color: #fca5a5; box-shadow: 0 0 12px rgba(239,68,68,0.3); }
+.tier-pill.active.tier-pill-a { border-color: #818cf8; background: rgba(99,102,241,0.18); color: #c7d2fe; }
+.tier-pill.active.tier-pill-b { border-color: #06b6d4; background: rgba(6,182,212,0.15); color: #a5f3fc; }
+
+.browse-tier-badge {
+  font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0;
+}
+.browse-tier-badge.tier-s-tier {
+  background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.2));
+  color: #fca5a5; border: 1px solid rgba(239,68,68,0.4);
+  box-shadow: 0 0 10px rgba(239,68,68,0.25);
+}
+.browse-tier-badge.tier-a-tier {
+  background: rgba(99,102,241,0.18); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.35);
+}
+.browse-tier-badge.tier-b-tier {
+  background: rgba(6,182,212,0.15); color: #67e8f9; border: 1px solid rgba(6,182,212,0.3);
+}
+.browse-tier-badge.tier-c-tier {
+  background: rgba(255,255,255,0.06); color: var(--ink-2); border: 1px solid var(--line);
+}
+
+/* ── RESPONSIVE PAGINATION BAR ────────────────────────────────────── */
+.pagination-wrapper {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex-wrap: wrap; width: 100%; max-width: 100%; box-sizing: border-box; padding: 18px 0;
+}
+.pag-nav-btn {
+  padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid var(--line-2);
+  background: var(--surf-2); color: var(--ink); font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 4px;
+}
+.pag-nav-btn:hover:not(:disabled) {
+  background: var(--surf-hover); border-color: var(--acc); color: var(--acc-2);
+}
+.pag-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pag-numbers { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.pag-btn {
+  min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: var(--surf-2); color: var(--ink-2);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; transition: all 0.12s ease; display: inline-flex; align-items: center; justify-content: center;
+}
+.pag-btn:hover { background: var(--surf-hover); color: var(--ink); border-color: var(--line-3); }
+.pag-btn.active {
+  background: var(--acc); border-color: var(--acc); color: #fff;
+  box-shadow: 0 2px 10px var(--acc-glow);
+}
+.pag-ellipsis { color: var(--ink-3); padding: 0 4px; font-weight: bold; font-size: 0.8rem; }
+.pag-jump {
+  display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ink-2);
+  margin-left: 8px;
+}
+.pag-select {
+  padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line-2);
+  background: var(--surf-2); color: var(--ink); font-size: 0.78rem; font-weight: 600;
+}
+
 </style>
 </head>
 <body>
@@ -1531,13 +1625,13 @@ html, body {
       <div class="deck-filter-bar">
         <div class="deck-status-tabs">
           <button class="fast-chip active" id="btnDeckFilterInbox" onclick="setDeckFilter('inbox')">
-            📥 Unreviewed Queue (<span id="cntDeckInbox">0</span>)
+            📥 Unreviewed (<span id="cntDeckInbox">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterAmazing" onclick="setDeckFilter('amazing')">
             🔥 Must Create (<span id="cntDeckAmazing">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterMaybe" onclick="setDeckFilter('maybe')">
-            🤔 Maybe / Test (<span id="cntDeckMaybe">0</span>)
+            🤔 Maybe (<span id="cntDeckMaybe">0</span>)
           </button>
           <button class="fast-chip" id="btnDeckFilterRejected" onclick="setDeckFilter('rejected')">
             ❌ Discarded (<span id="cntDeckRejected">0</span>)
@@ -1545,23 +1639,36 @@ html, body {
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <select id="deckCategorySelect" class="form-select" style="min-width:140px;padding:6px 10px;font-size:0.8rem" onchange="onDeckCategoryChange()">
-            <option value="all">All Categories</option>
-            <option value="Samsung Secrets">Samsung Secrets</option>
-            <option value="Android Secrets">Android Secrets</option>
-            <option value="Secret Websites">Secret Websites</option>
-            <option value="Rare Apps">Rare Apps</option>
-            <option value="AI & Creator Tools">AI & Creator Tools</option>
-            <option value="WhatsApp & Privacy">WhatsApp & Privacy</option>
-            <option value="Hidden Tech">Hidden Tech</option>
-          </select>
-          <input type="text" id="deckSearchInput" class="form-input" style="min-width:140px;padding:6px 10px;font-size:0.8rem" placeholder="🔍 Search ideas..." oninput="onDeckSearchChange()">
+          <input type="text" id="deckSearchInput" class="form-input" style="min-width:160px;padding:6px 12px;font-size:0.82rem" placeholder="🔍 Search ideas & hooks..." oninput="onDeckSearchChange()">
           <div class="deck-mode-group">
             <button class="deck-mode-btn active" id="btnModeSwipe" onclick="setDeckMode('swipe')" title="One card at a time">🎴 Swipe</button>
             <button class="deck-mode-btn" id="btnModeBrowse" onclick="setDeckMode('browse')" title="Fast scrollable list">📃 Browse</button>
             <button class="deck-mode-btn" id="btnModeGrid" onclick="setDeckMode('grid')" title="Grid scan view">📋 Grid</button>
           </div>
         </div>
+      </div>
+
+      <!-- 🌟 INTERACTIVE CONTENT CATEGORY PILLS (8 HIGH-IMPACT PILLARS) -->
+      <div class="category-pills-bar" id="catPillsBar">
+        <button class="cat-pill active" onclick="setDeckCategory('all')">🌟 All Categories</button>
+        <button class="cat-pill" onclick="setDeckCategory('📱 Hidden Android Settings')">📱 Hidden Android</button>
+        <button class="cat-pill" onclick="setDeckCategory('📸 Camera & Photo Tricks')">📸 Camera & Photo</button>
+        <button class="cat-pill" onclick="setDeckCategory('🌐 Secret Websites')">🌐 Secret Websites</button>
+        <button class="cat-pill" onclick="setDeckCategory('🔒 Privacy & WhatsApp')">🔒 Privacy & WhatsApp</button>
+        <button class="cat-pill" onclick="setDeckCategory('🤖 AI & Automation')">🤖 AI & Automation</button>
+        <button class="cat-pill" onclick="setDeckCategory('⚡ Speed, Storage & Battery')">⚡ Speed & Battery</button>
+        <button class="cat-pill" onclick="setDeckCategory('🎮 Gaming & Audio')">🎮 Gaming & Audio</button>
+        <button class="cat-pill" onclick="setDeckCategory('🛠️ Rare & Must-Have Apps')">🛠️ Rare Apps</button>
+      </div>
+
+      <!-- 🎯 VIRAL TIER PILLS (EASY VIRAL FILTERING) -->
+      <div class="tier-pills-bar" id="tierPillsBar">
+        <span style="font-size:0.72rem;font-weight:700;color:var(--ink-3);display:flex;align-items:center;margin-right:4px">TIER:</span>
+        <button class="tier-pill active" onclick="setDeckTier('all')">🏆 All Tiers</button>
+        <button class="tier-pill tier-pill-s" onclick="setDeckTier('S-Tier')">💎 S-Tier Viral Gold (90+)</button>
+        <button class="tier-pill tier-pill-a" onclick="setDeckTier('A-Tier')">⭐ A-Tier High Value (80-89)</button>
+        <button class="tier-pill tier-pill-b" onclick="setDeckTier('B-Tier')">⚡ B-Tier Quick Tricks (70-79)</button>
+        <button class="tier-pill" onclick="setDeckTier('C-Tier')">🧪 C-Tier Niche (60-69)</button>
       </div>
 
       <!-- SINGLE SWIPE CARD CONTAINER (FOCUS MODE) -->
@@ -2332,7 +2439,7 @@ html, body {
     </div>
     <div class="form-group">
       <label class="form-label">Idea / Video Title</label>
-      <input type="text" id="vaultTitleInput" class="form-input" placeholder="e.g. Good Lock: Voice Changer Setup">
+      <input type="text" id="vaultTitleInput" class="form-input" placeholder="e.g. 5 Secret Android Settings You Must Turn Off">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="form-group">
@@ -3386,7 +3493,10 @@ let activeStudioPlatform = 'tiktok'; // 'tiktok' | 'youtube'
 let activeStudioTab = 'deck';        // 'deck' | 'vault' | 'pipeline' | 'series'
 let deckFilter = 'inbox';            // 'inbox' | 'amazing' | 'maybe' | 'rejected'
 let deckCategory = 'all';
+let deckTier = 'all';
 let deckSearch = '';
+let gridPage = 0;
+const GRID_PAGE_SIZE = 24;
 let deckMode = 'swipe';              // 'swipe' | 'grid'
 let deckIndex = 0;
 let deckItems = [];
@@ -3548,6 +3658,73 @@ function getBrowseItems() {
   );
 }
 
+// ── RESPONSIVE PAGINATION BUILDER ──
+function renderPaginationBar(container, curPage, totalPages, pageChangeFnName) {
+  if (!container) return;
+  if (totalPages <= 1) {
+    container.innerHTML = '';
+    return;
+  }
+
+  const prevDisabled = curPage === 0 ? 'disabled' : '';
+  const nextDisabled = curPage >= totalPages - 1 ? 'disabled' : '';
+
+  let buttons = [];
+  const delta = 2;
+  const left = Math.max(0, curPage - delta);
+  const right = Math.min(totalPages - 1, curPage + delta);
+
+  if (left > 0) {
+    buttons.push(`<button class="pag-btn" onclick="${pageChangeFnName}(0)">1</button>`);
+    if (left > 1) buttons.push(`<span class="pag-ellipsis">…</span>`);
+  }
+
+  for (let p = left; p <= right; p++) {
+    const active = p === curPage ? 'active' : '';
+    buttons.push(`<button class="pag-btn ${active}" onclick="${pageChangeFnName}(${p})">${p + 1}</button>`);
+  }
+
+  if (right < totalPages - 1) {
+    if (right < totalPages - 2) buttons.push(`<span class="pag-ellipsis">…</span>`);
+    buttons.push(`<button class="pag-btn" onclick="${pageChangeFnName}(${totalPages - 1})">${totalPages}</button>`);
+  }
+
+  container.innerHTML = `
+    <div class="pagination-wrapper">
+      <button class="pag-nav-btn" ${prevDisabled} onclick="${pageChangeFnName}(${Math.max(0, curPage - 1)})">
+        ◀ Prev
+      </button>
+      <div class="pag-numbers">
+        ${buttons.join('')}
+      </div>
+      <button class="pag-nav-btn" ${nextDisabled} onclick="${pageChangeFnName}(${Math.min(totalPages - 1, curPage + 1)})">
+        Next ▶
+      </button>
+      <div class="pag-jump">
+        <span>Jump:</span>
+        <select class="pag-select" onchange="${pageChangeFnName}(parseInt(this.value))">
+          ${Array.from({length: totalPages}, (_, i) => `<option value="${i}" ${i === curPage ? 'selected' : ''}>Page ${i + 1} of ${totalPages}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function setBrowsePage(p) {
+  browsePage = p;
+  renderBrowseList();
+  const el = document.getElementById('browseListEl');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setGridPage(p) {
+  gridPage = p;
+  renderDeckGrid();
+  const el = document.getElementById('deckCardsGrid');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
 function renderBrowseList() {
   const container = document.getElementById('browseListEl');
   const pagination = document.getElementById('browsePaginationEl');
@@ -3575,15 +3752,17 @@ function renderBrowseList() {
     const statusClass = status === 'amazing' ? 'amazing' : status === 'maybe' ? 'maybe' : status === 'rejected' ? 'rejected' : '';
     const voteLabels = { amazing: '🔥 Must Create', maybe: '🤔 Maybe', rejected: '✕ Pass' };
 
+    const tierClass = 'tier-' + (item.tier || 'B-Tier').toLowerCase();
     return `<div class="browse-row${isOpen ? ' is-expanded' : ''}${browseFocusIdx === globalIdx ? ' browse-focused' : ''}"
         data-id="${item.id}" data-idx="${globalIdx}"
         onclick="onBrowseRowClick(event, '${item.id}', ${globalIdx})">
       <div class="browse-row-header">
         <span class="browse-row-index">${(browsePage * BROWSE_PAGE + i + 1).toString().padStart(4,'0')}</span>
         <span class="browse-row-status ${statusClass}" title="${status}"></span>
+        <span class="browse-tier-badge ${tierClass}">${item.tier || 'B-Tier'}</span>
         <span class="browse-row-title">${item.title || '(no title)'}</span>
         <span class="browse-row-category">${item.category || ''}</span>
-        <span class="browse-row-viral" title="Viral score">${item.viralScore || ''}</span>
+        <span class="browse-row-viral" title="Viral Score">${item.viralScore || ''}/100</span>
         <span class="browse-chevron">▶</span>
       </div>
       ${isOpen ? `
@@ -3607,19 +3786,8 @@ function renderBrowseList() {
     </div>`;
   }).join('');
 
-  // Pagination
-  if (pagination) {
-    if (totalPages <= 1) {
-      pagination.innerHTML = '';
-    } else {
-      let pages = '';
-      for (let p = 0; p < totalPages; p++) {
-        pages += `<button class="deck-mode-btn ${p === browsePage ? 'active' : ''}"
-          onclick="browsePage=${p};renderBrowseList()" style="border-radius:8px;border:1px solid var(--line-2)">${p+1}</button>`;
-      }
-      pagination.innerHTML = `<span style="font-size:0.8rem;color:var(--ink-2)">Page:</span> ${pages}`;
-    }
-  }
+  // Clean Responsive Pagination
+  renderPaginationBar(pagination, browsePage, totalPages, 'setBrowsePage');
 }
 
 function onBrowseRowClick(e, id, idx) {
@@ -3701,16 +3869,47 @@ window.addEventListener('keydown', (ev) => {
 });
 
 
+function setDeckCategory(cat) {
+  deckCategory = cat;
+  const pills = document.querySelectorAll('#catPillsBar .cat-pill');
+  pills.forEach(p => {
+    const isAct = (cat === 'all' && p.textContent.includes('All Categories')) || p.textContent.includes(cat.slice(2).trim());
+    p.classList.toggle('active', isAct);
+  });
+  deckIndex = 0;
+  browsePage = 0;
+  gridPage = 0;
+  if (deckMode === 'browse') renderBrowseList();
+  else if (deckMode === 'grid') renderDeckGrid();
+  else renderDiscoveryDeck();
+}
+
+function setDeckTier(tier) {
+  deckTier = tier;
+  const pills = document.querySelectorAll('#tierPillsBar .tier-pill');
+  pills.forEach(p => {
+    const isAct = (tier === 'all' && p.textContent.includes('All Tiers')) || p.textContent.includes(tier);
+    p.classList.toggle('active', isAct);
+  });
+  deckIndex = 0;
+  browsePage = 0;
+  gridPage = 0;
+  if (deckMode === 'browse') renderBrowseList();
+  else if (deckMode === 'grid') renderDeckGrid();
+  else renderDiscoveryDeck();
+}
+
 function getFilteredDeck() {
   return deckItems.filter(item => {
     const itemStatus = item.status || 'inbox';
     const mStatus = (deckFilter === 'inbox') ? (itemStatus === 'inbox') : (itemStatus === deckFilter);
     const mCat = (deckCategory === 'all') || (item.category === deckCategory);
+    const mTier = (deckTier === 'all') || (item.tier === deckTier);
     const mSearch = !deckSearch || 
       item.title.toLowerCase().includes(deckSearch) || 
       (item.hook && item.hook.toLowerCase().includes(deckSearch)) ||
       (item.value && item.value.toLowerCase().includes(deckSearch));
-    return mStatus && mCat && mSearch;
+    return mStatus && mCat && mTier && mSearch;
   });
 }
 
@@ -3756,8 +3955,8 @@ function renderDiscoveryDeck() {
             </span>
             <span style="font-size:0.75rem;font-weight:700;color:var(--mut)">${card.category}</span>
           </div>
-          <div class="viral-badge-glow">
-            🔥 ${card.viralScore || 90}/100 VIRAL INDEX
+          <div class="viral-badge-glow" style="border-color:${card.tier==='S-Tier'?'#ef4444':card.tier==='A-Tier'?'#818cf8':'#06b6d4'}">
+            ${card.tierLabel || '🔥 VIRAL INDEX'} · ${card.viralScore || 85}/100
           </div>
         </div>
 
@@ -3787,28 +3986,51 @@ function renderDiscoveryDeck() {
     const el = document.getElementById('activeSwipeCard');
     if (el) attachSwipePhysics(el);
   } else {
-    // Grid Mode
-    if (!grid) return;
-    grid.innerHTML = filtered.slice(0, 30).map(c => `
+    renderDeckGrid();
+  }
+}}
+
+function renderDeckGrid() {
+  const filtered = getFilteredDeck();
+  const grid = document.getElementById('deckCardsGrid');
+  const pagination = document.getElementById('deckGridPagination');
+  if (!grid) return;
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / GRID_PAGE_SIZE));
+  if (gridPage >= totalPages) gridPage = 0;
+
+  const slice = filtered.slice(gridPage * GRID_PAGE_SIZE, (gridPage + 1) * GRID_PAGE_SIZE);
+
+  if (slice.length === 0) {
+    grid.innerHTML = '<div style="color:var(--mut);text-align:center;grid-column:1/-1;padding:48px 24px">No ideas match your filter criteria.</div>';
+    if (pagination) pagination.innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = slice.map(c => {
+    const tierClass = 'tier-' + (c.tier || 'B-Tier').toLowerCase();
+    return `
       <div class="vault-spacious-card">
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <span class="video-platform-tag ${c.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${c.category}</span>
-          <span style="font-size:0.75rem;font-weight:800;color:var(--danger)">🔥 ${c.viralScore || 90}/100</span>
+          <span class="browse-tier-badge ${tierClass}">${c.tierLabel || c.tier || '⭐ Viral'} · ${c.viralScore || 85}/100</span>
         </div>
-        <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)">${c.title}</h4>
-        <div class="vault-spacious-hook">"${c.hook}"</div>
-        <div style="font-size:0.8rem;color:var(--mut)">${c.value}</div>
+        <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.35">${c.title}</h4>
+        <div class="vault-spacious-hook">"${c.hook || 'High retention walkthrough'}"</div>
+        ${c.value ? `<div style="font-size:0.8rem;color:var(--mut);line-height:1.45">${c.value}</div>` : ''}
         <div class="vault-spacious-actions">
-          <div style="display:flex;gap:4px">
-            <button class="fast-chip" style="font-size:0.7rem;padding:2px 8px" onclick="voteCardById('${c.id}', 'rejected')">✕ Pass</button>
-            <button class="fast-chip" style="font-size:0.7rem;padding:2px 8px" onclick="voteCardById('${c.id}', 'maybe')">🤔 Maybe</button>
-            <button class="fast-chip" style="font-size:0.7rem;padding:2px 8px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">🔥 Must Create</button>
+          <div style="display:flex;gap:5px">
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'rejected')">✕ Pass</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'maybe')">🤔 Maybe</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">🔥 Must Create</button>
           </div>
-          <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.7rem" onclick="addCardByIdToVault('${c.id}')">⭐ Vault</button>
+          <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem" onclick="addCardByIdToVault('${c.id}')">⭐ Vault</button>
         </div>
       </div>
-    `).join('') || '<div style="color:var(--mut);text-align:center;grid-column:1/-1;padding:32px">No matching ideas found.</div>';
-  }
+    `;
+  }).join('');
+
+  renderPaginationBar(pagination, gridPage, totalPages, 'setGridPage');
 }
 
 // ── SWIPE PHYSICS (DRAG, ROTATE, STAMP OPACITY, THRESHOLD) ──
