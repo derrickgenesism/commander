@@ -33,6 +33,7 @@ let db = {
   targets: {},                // 'YYYY-MM-DD:target_id' -> number
   money: [],                  // [{ id, day_key, source, amount, created_at }]
   top3: {},                   // 'YYYY-MM-DD' -> { task_a, task_b, task_c }
+  beams: [],                  // [{ id, text, sender, created_at }] Cross-device sync
 };
 
 if (fs.existsSync(DB_FILE)) {
@@ -225,6 +226,40 @@ const server = http.createServer(async (req, res) => {
       const { day_key, task_a, task_b, task_c } = await parseJSON(req);
       db.top3[day_key] = { task_a: task_a || '', task_b: task_b || '', task_c: task_c || '' };
       saveDB();
+      return sendJSON(res, 200, { ok: true });
+    }
+
+    // 11. Cross-Device Beam (Instant sync of text/links between PC and phone)
+    if (pathname === '/api/beam') {
+      if (req.method === 'POST') {
+        const { text, sender } = await parseJSON(req);
+        if (typeof text === 'string') {
+          const item = {
+            id: Date.now(),
+            text: text.trim(),
+            sender: sender || 'device',
+            created_at: Date.now(),
+          };
+          if (!db.beams) db.beams = [];
+          db.beams.unshift(item);
+          if (db.beams.length > 50) db.beams = db.beams.slice(0, 50);
+          saveDB();
+          return sendJSON(res, 200, { ok: true, beam: item });
+        }
+      }
+      return sendJSON(res, 200, {
+        beams: db.beams || [],
+        latest: (db.beams && db.beams[0]) ? db.beams[0] : null,
+      });
+    }
+
+    // 12. Delete Beam Item
+    if (pathname.startsWith('/api/beam/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/beam/', '');
+      if (db.beams) {
+        db.beams = db.beams.filter(b => String(b.id) !== id);
+        saveDB();
+      }
       return sendJSON(res, 200, { ok: true });
     }
 
