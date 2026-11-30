@@ -534,6 +534,9 @@ const server = http.createServer(async (req, res) => {
           created_at: Date.now()
         };
         db.ideasVault.unshift(vaultItem);
+        if (!db.mem) db.mem = {};
+        if (!db.mem.ideasVault) db.mem.ideasVault = [];
+        db.mem.ideasVault.unshift(vaultItem);
       }
       saveDB();
       return sendJSON(res, 200, { ok: true, inVault: true, vaultItem });
@@ -556,6 +559,9 @@ const server = http.createServer(async (req, res) => {
         created_at: Date.now()
       };
       db.videos.unshift(newVideo);
+      if (!db.mem) db.mem = {};
+      if (!db.mem.videos) db.mem.videos = [];
+      db.mem.videos.unshift(newVideo);
       item.inPipeline = true;
       saveDB();
       return sendJSON(res, 200, { ok: true, video: newVideo });

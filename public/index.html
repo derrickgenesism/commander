@@ -1636,6 +1636,9 @@ html, body {
           <button class="fast-chip" id="btnDeckFilterRejected" onclick="setDeckFilter('rejected')">
             ❌ Discarded (<span id="cntDeckRejected">0</span>)
           </button>
+          <button class="fast-chip" id="btnDeckFilterAll" onclick="setDeckFilter('all')">
+            🌟 All Ideas (<span id="cntDeckTotal">0</span>)
+          </button>
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -3491,16 +3494,21 @@ function start5MinuteIgnition() {
 // ── 🎬 CREATOR STUDIO ENGINE (DUAL TIKTOK & YOUTUBE, SWIPE DECK & VAULT) ──
 let activeStudioPlatform = 'tiktok'; // 'tiktok' | 'youtube'
 let activeStudioTab = 'deck';        // 'deck' | 'vault' | 'pipeline' | 'series'
-let deckFilter = 'inbox';            // 'inbox' | 'amazing' | 'maybe' | 'rejected'
+let deckFilter = 'inbox';            // 'inbox' | 'amazing' | 'maybe' | 'rejected' | 'all'
 let deckCategory = 'all';
 let deckTier = 'all';
 let deckSearch = '';
-let gridPage = 0;
-const GRID_PAGE_SIZE = 24;
-let deckMode = 'swipe';              // 'swipe' | 'grid'
+let deckMode = 'browse';             // 'swipe' | 'browse' | 'grid' (default to browse for easy browsing)
 let deckIndex = 0;
 let deckItems = [];
 let lastDeckVote = null;
+let gridPage = 0;
+const GRID_PAGE_SIZE = 24;
+
+let browseOpenId = null;
+let browseFocusIdx = 0;
+const BROWSE_PAGE = 50;
+let browsePage = 0;
 
 const DEFAULT_VIDEOS = [
   { id: 'v_1', title: 'Why Streaming Buffers in Uganda & How Flixon Solves It', platform: 'youtube', stage: 'ideas', hook: 'You pay for 100GB of data, but movies still buffer...' },
@@ -3543,6 +3551,8 @@ function switchStudioPlatform(plat) {
   }
 
   deckIndex = 0;
+  browsePage = 0;
+  gridPage = 0;
   fetchDiscoveryDeck();
   renderVault();
   renderPipelineColumns();
@@ -3557,13 +3567,13 @@ function switchStudioTab(tab) {
     if (pane) pane.style.display = (t === tab ? 'block' : 'none');
   });
 
-  if (tab === 'deck') renderDiscoveryDeck();
+  if (tab === 'deck') renderCurrentDeckView();
   if (tab === 'vault') renderVault();
   if (tab === 'pipeline') renderPipelineColumns();
-  if (tab === 'series') { renderSeries(); renderLives(); }
+  if (tab === 'series') renderSeries();
 }
 
-// ── 🎴 DISCOVERY DECK ENGINE ──
+// ── DISCOVERY DECK ENGINE ──
 async function fetchDiscoveryDeck() {
   try {
     const res = await fetch(`/api/discovery-deck?platform=${activeStudioPlatform}`);
@@ -3571,11 +3581,21 @@ async function fetchDiscoveryDeck() {
       const data = await res.json();
       deckItems = data.deck || [];
       updateDeckCounts(data.counts || {});
-      renderDiscoveryDeck();
+      renderCurrentDeckView();
     }
   } catch (e) {
     console.warn('[Deck] Fetch error:', e);
   }
+}
+
+async function fetchDiscoveryDeckCountsOnly() {
+  try {
+    const res = await fetch(`/api/discovery-deck?platform=${activeStudioPlatform}`);
+    if (res.ok) {
+      const data = await res.json();
+      updateDeckCounts(data.counts || {});
+    }
+  } catch (e) {}
 }
 
 function updateDeckCounts(counts) {
@@ -3583,15 +3603,23 @@ function updateDeckCounts(counts) {
   const elAm = document.getElementById('cntDeckAmazing');
   const elMay = document.getElementById('cntDeckMaybe');
   const elRej = document.getElementById('cntDeckRejected');
+  const elTot = document.getElementById('cntDeckTotal');
   const badgeD = document.getElementById('subBadgeDeck');
   const badgeV = document.getElementById('subBadgeVault');
   const badgePipe = document.getElementById('subBadgePipeline');
 
-  if (elIn) elIn.textContent = counts.inbox || 0;
-  if (elAm) elAm.textContent = counts.amazing || 0;
-  if (elMay) elMay.textContent = counts.maybe || 0;
-  if (elRej) elRej.textContent = counts.rejected || 0;
-  if (badgeD) badgeD.textContent = `${counts.inbox || 0} Left`;
+  const cIn = counts.inbox != null ? counts.inbox : deckItems.filter(x => !x.status || x.status === 'inbox').length;
+  const cAm = counts.amazing != null ? counts.amazing : deckItems.filter(x => x.status === 'amazing').length;
+  const cMay = counts.maybe != null ? counts.maybe : deckItems.filter(x => x.status === 'maybe').length;
+  const cRej = counts.rejected != null ? counts.rejected : deckItems.filter(x => x.status === 'rejected').length;
+  const cTot = counts.total != null ? counts.total : deckItems.length;
+
+  if (elIn) elIn.textContent = cIn;
+  if (elAm) elAm.textContent = cAm;
+  if (elMay) elMay.textContent = cMay;
+  if (elRej) elRej.textContent = cRej;
+  if (elTot) elTot.textContent = cTot;
+  if (badgeD) badgeD.textContent = `${cIn} Left`;
 
   const vault = getVault().filter(v => v.platform === activeStudioPlatform);
   if (badgeV) badgeV.textContent = vault.length;
@@ -3600,26 +3628,57 @@ function updateDeckCounts(counts) {
   if (badgePipe) badgePipe.textContent = pipe.length;
 }
 
+// Universal view renderer that dispatches to whatever mode is active
+function renderCurrentDeckView() {
+  if (deckMode === 'browse') renderBrowseList();
+  else if (deckMode === 'grid') renderDeckGrid();
+  else renderDiscoveryDeck();
+}
+
 function setDeckFilter(filter) {
   deckFilter = filter;
-  ['inbox', 'amazing', 'maybe', 'rejected'].forEach(f => {
+  ['inbox', 'amazing', 'maybe', 'rejected', 'all'].forEach(f => {
     const btn = document.getElementById('btnDeckFilter' + f.charAt(0).toUpperCase() + f.slice(1));
     if (btn) btn.className = 'fast-chip' + (f === filter ? ' active' : '');
   });
   deckIndex = 0;
-  renderDiscoveryDeck();
+  browsePage = 0;
+  gridPage = 0;
+  renderCurrentDeckView();
 }
 
-function onDeckCategoryChange() {
-  deckCategory = document.getElementById('deckCategorySelect').value;
+function setDeckCategory(cat) {
+  deckCategory = cat;
+  const pills = document.querySelectorAll('#catPillsBar .cat-pill');
+  pills.forEach(p => {
+    const isAct = (cat === 'all' && p.textContent.includes('All Categories')) || p.textContent.includes(cat.slice(2).trim());
+    p.classList.toggle('active', isAct);
+  });
   deckIndex = 0;
-  renderDiscoveryDeck();
+  browsePage = 0;
+  gridPage = 0;
+  renderCurrentDeckView();
+}
+
+function setDeckTier(tier) {
+  deckTier = tier;
+  const pills = document.querySelectorAll('#tierPillsBar .tier-pill');
+  pills.forEach(p => {
+    const isAct = (tier === 'all' && p.textContent.includes('All Tiers')) || p.textContent.includes(tier);
+    p.classList.toggle('active', isAct);
+  });
+  deckIndex = 0;
+  browsePage = 0;
+  gridPage = 0;
+  renderCurrentDeckView();
 }
 
 function onDeckSearchChange() {
   deckSearch = (document.getElementById('deckSearchInput').value || '').toLowerCase().trim();
   deckIndex = 0;
-  renderDiscoveryDeck();
+  browsePage = 0;
+  gridPage = 0;
+  renderCurrentDeckView();
 }
 
 function setDeckMode(mode) {
@@ -3633,29 +3692,29 @@ function setDeckMode(mode) {
     if (b) b.classList.toggle('active', m.toLowerCase() === mode);
   });
 
-  if (mode === 'swipe')  renderDiscoveryDeck();
-  if (mode === 'grid')   renderDeckGrid();
-  if (mode === 'browse') renderBrowseList();
+  renderCurrentDeckView();
 }
 
-// Legacy alias kept for any existing calls
-function toggleDeckMode() { setDeckMode(deckMode === 'swipe' ? 'grid' : 'swipe'); }
+function toggleDeckMode() { setDeckMode(deckMode === 'swipe' ? 'browse' : (deckMode === 'browse' ? 'grid' : 'swipe')); }
 
-/* ── BROWSE MODE ENGINE ─────────────────────────────────────────── */
-let browseOpenId   = null;   // which row is expanded
-let browseFocusIdx = 0;      // keyboard focus index
-const BROWSE_PAGE  = 80;     // rows per page in browse mode
-let browsePage     = 0;
+function getFilteredDeck() {
+  return deckItems.filter(item => {
+    const itemStatus = item.status || 'inbox';
+    let mStatus = true;
+    if (deckFilter === 'inbox') mStatus = (itemStatus === 'inbox');
+    else if (deckFilter === 'amazing') mStatus = (itemStatus === 'amazing');
+    else if (deckFilter === 'maybe') mStatus = (itemStatus === 'maybe');
+    else if (deckFilter === 'rejected') mStatus = (itemStatus === 'rejected');
+    // if 'all', mStatus remains true!
 
-function getBrowseItems() {
-  const search = (document.getElementById('browseSearchInput') || {}).value || '';
-  const q = search.toLowerCase().trim();
-  return getFilteredDeck().filter(item =>
-    !q ||
-    (item.title  || '').toLowerCase().includes(q) ||
-    (item.hook   || '').toLowerCase().includes(q) ||
-    (item.value  || '').toLowerCase().includes(q)
-  );
+    const mCat = (deckCategory === 'all') || (item.category === deckCategory);
+    const mTier = (deckTier === 'all') || (item.tier === deckTier);
+    const mSearch = !deckSearch || 
+      (item.title && item.title.toLowerCase().includes(deckSearch)) || 
+      (item.hook && item.hook.toLowerCase().includes(deckSearch)) ||
+      (item.value && item.value.toLowerCase().includes(deckSearch));
+    return mStatus && mCat && mTier && mSearch;
+  });
 }
 
 // ── RESPONSIVE PAGINATION BUILDER ──
@@ -3724,6 +3783,17 @@ function setGridPage(p) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* ── BROWSE MODE ENGINE ─────────────────────────────────────────── */
+function getBrowseItems() {
+  const search = (document.getElementById('browseSearchInput') || {}).value || '';
+  const q = search.toLowerCase().trim();
+  return getFilteredDeck().filter(item =>
+    !q ||
+    (item.title  || '').toLowerCase().includes(q) ||
+    (item.hook   || '').toLowerCase().includes(q) ||
+    (item.value  || '').toLowerCase().includes(q)
+  );
+}
 
 function renderBrowseList() {
   const container = document.getElementById('browseListEl');
@@ -3737,22 +3807,29 @@ function renderBrowseList() {
 
   const slice = all.slice(browsePage * BROWSE_PAGE, (browsePage + 1) * BROWSE_PAGE);
 
-  if (countLabel) countLabel.textContent = `${all.length.toLocaleString()} ideas`;
+  if (countLabel) countLabel.textContent = `${all.length.toLocaleString()} ideas (${deckFilter.toUpperCase()})`;
 
   if (slice.length === 0) {
-    container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--ink-2)">No ideas match your filter.</div>`;
+    container.innerHTML = `
+      <div style="background:var(--surf);border:1px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center">
+        <div style="font-size:2.2rem;margin-bottom:8px">🔍</div>
+        <h4 style="margin:0 0 4px;color:var(--ink);font-size:1.1rem">No ideas in this section</h4>
+        <p style="font-size:0.85rem;color:var(--mut);max-width:360px;margin:0 auto 14px">
+          ${deckFilter === 'inbox' ? 'All caught up! Check your "Must Create" tab above.' : 'Switch filters or categories above to view other ideas.'}
+        </p>
+        <button class="fast-chip active" onclick="setDeckFilter('inbox'); setDeckCategory('all'); setDeckTier('all');">Show Unreviewed Queue</button>
+      </div>`;
     if (pagination) pagination.innerHTML = '';
     return;
   }
 
   container.innerHTML = slice.map((item, i) => {
     const globalIdx = browsePage * BROWSE_PAGE + i;
-    const isOpen    = String(item.id) === String(browseOpenId);
-    const status    = item.status || 'inbox';
+    const isOpen = String(item.id) === String(browseOpenId);
+    const status = item.status || 'inbox';
     const statusClass = status === 'amazing' ? 'amazing' : status === 'maybe' ? 'maybe' : status === 'rejected' ? 'rejected' : '';
-    const voteLabels = { amazing: '🔥 Must Create', maybe: '🤔 Maybe', rejected: '✕ Pass' };
-
     const tierClass = 'tier-' + (item.tier || 'B-Tier').toLowerCase();
+
     return `<div class="browse-row${isOpen ? ' is-expanded' : ''}${browseFocusIdx === globalIdx ? ' browse-focused' : ''}"
         data-id="${item.id}" data-idx="${globalIdx}"
         onclick="onBrowseRowClick(event, '${item.id}', ${globalIdx})">
@@ -3761,41 +3838,63 @@ function renderBrowseList() {
         <span class="browse-row-status ${statusClass}" title="${status}"></span>
         <span class="browse-tier-badge ${tierClass}">${item.tier || 'B-Tier'}</span>
         <span class="browse-row-title">${item.title || '(no title)'}</span>
+        ${item.status === 'amazing' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--ok);background:rgba(16,185,129,0.15);padding:2px 6px;border-radius:4px">🔥 MUST CREATE</span>' : ''}
+        ${item.status === 'maybe' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn);background:rgba(245,158,11,0.15);padding:2px 6px;border-radius:4px">🤔 MAYBE</span>' : ''}
+        ${item.status === 'rejected' ? '<span style="font-size:0.65rem;font-weight:800;color:var(--danger);background:rgba(244,63,94,0.15);padding:2px 6px;border-radius:4px">✕ PASS</span>' : ''}
+        ${item.inVault ? '<span style="font-size:0.65rem;font-weight:800;color:var(--warn)">⭐ IN VAULT</span>' : ''}
+        ${item.inPipeline ? '<span style="font-size:0.65rem;font-weight:800;color:var(--acc-2)">🎬 IN PIPELINE</span>' : ''}
         <span class="browse-row-category">${item.category || ''}</span>
         <span class="browse-row-viral" title="Viral Score">${item.viralScore || ''}/100</span>
         <span class="browse-chevron">▶</span>
       </div>
       ${isOpen ? `
       <div class="browse-row-detail">
-        <div class="browse-hook">
-          <div class="browse-hook-label">3-Second Hook</div>
-          <div class="browse-hook-text">${item.hook || item.title}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span style="font-size:0.75rem;font-weight:800;color:var(--mut)">${item.category} · ${item.tierLabel || item.tier}</span>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--danger)">🔥 VIRAL INDEX: ${item.viralScore || 85}/100</span>
         </div>
-        ${item.value ? `<div class="browse-value">${item.value}</div>` : ''}
-        <div class="browse-actions">
+
+        <div class="browse-hook">
+          <div class="browse-hook-label">⚡ 3-Second Viral Hook (Stop The Scroll)</div>
+          <div class="browse-hook-text">"${item.hook || item.title}"</div>
+        </div>
+
+        ${item.value ? `
+        <div class="swipe-value-box" style="margin:0">
+          <div style="font-size:0.72rem;font-weight:800;color:var(--acc);text-transform:uppercase;margin-bottom:4px">🛠️ Step-by-Step Value Path & Walkthrough</div>
+          <div>${item.value}</div>
+          ${item.thumbnailConcept ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--warn)"><b>🎨 Thumbnail Sketch:</b> ${item.thumbnailConcept}</div>` : ''}
+          ${item.runtime ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--ok)"><b>⏱️ Target Duration:</b> ${item.runtime}</div>` : ''}
+        </div>` : ''}
+
+        <div class="browse-actions" style="margin-top:8px">
           <button class="btn-browse-vote fire ${status==='amazing'?'active-vote fire':''}"
             onclick="browseVote(event,'${item.id}','amazing')">🔥 Must Create</button>
           <button class="btn-browse-vote maybe ${status==='maybe'?'active-vote maybe':''}"
             onclick="browseVote(event,'${item.id}','maybe')">🤔 Maybe</button>
           <button class="btn-browse-vote pass ${status==='rejected'?'active-vote pass':''}"
             onclick="browseVote(event,'${item.id}','rejected')">✕ Pass</button>
-          <button class="btn-browse-vote vault"
-            onclick="browseAddToVault(event,'${item.id}')">⭐ Vault</button>
+          <button class="btn-browse-vote vault" style="${item.inVault?'border-color:var(--warn);color:var(--warn)':''}"
+            onclick="browseAddToVault(event,'${item.id}')">${item.inVault?'✓ In Vault':'⭐ Save to Vault'}</button>
+          <button class="btn-browse-vote" style="background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(192,132,252,0.15));border-color:var(--acc);color:#fff"
+            onclick="browseAddToPipeline(event,'${item.id}')">${item.inPipeline?'✓ In Pipeline':'🎬 Send to Pipeline'}</button>
+          ${status !== 'inbox' ? `
+            <button class="icon-btn" style="height:32px;font-size:0.75rem;padding:0 10px"
+              onclick="browseVote(event,'${item.id}','inbox')">↺ Reset</button>
+          ` : ''}
         </div>
       </div>` : ''}
     </div>`;
   }).join('');
 
-  // Clean Responsive Pagination
   renderPaginationBar(pagination, browsePage, totalPages, 'setBrowsePage');
 }
 
 function onBrowseRowClick(e, id, idx) {
-  if (e.target.closest('.browse-actions')) return; // clicks on action buttons handled separately
-  browseOpenId   = String(browseOpenId) === String(id) ? null : id;
+  if (e.target.closest('.browse-actions')) return;
+  browseOpenId = String(browseOpenId) === String(id) ? null : id;
   browseFocusIdx = idx;
   renderBrowseList();
-  // scroll into view
   setTimeout(() => {
     const el = document.querySelector('.browse-row.is-expanded');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3805,112 +3904,426 @@ function onBrowseRowClick(e, id, idx) {
 async function browseVote(e, id, vote) {
   e.stopPropagation();
   await voteCardById(id, vote);
-  renderBrowseList();
 }
 
 async function browseAddToVault(e, id) {
   e.stopPropagation();
   await addCardByIdToVault(id);
-  renderBrowseList();
 }
 
-// Keyboard navigation in browse mode
-window.addEventListener('keydown', (ev) => {
-  if (deckMode !== 'browse') return;
+async function browseAddToPipeline(e, id) {
+  e.stopPropagation();
+  await addCardByIdToPipeline(id);
+}
+
+// ── VOTING & ACTION HANDLERS ──
+async function voteCurrentCard(vote) {
+  const filtered = getFilteredDeck();
+  if (deckIndex >= filtered.length) return;
+  const card = filtered[deckIndex];
+  await voteCardById(card.id, vote);
+}
+
+async function voteCardById(id, vote) {
+  const item = deckItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  lastDeckVote = { id, prevStatus: item.status || 'inbox' };
+  item.status = vote;
+  item.voted_at = Date.now();
+
+  // Instant local counter update so UI numbers reflect vote right away!
+  updateDeckCounts({});
+
+  if (vote === 'amazing') {
+    Sound.chime();
+    Confetti.burst();
+    showToast(`🔥 Saved to "Must Create": ${item.title}`);
+  } else if (vote === 'maybe') {
+    Sound.click();
+    showToast(`🤔 Saved to Maybe: ${item.title}`);
+  } else if (vote === 'rejected') {
+    Sound.click();
+    showToast(`✕ Discarded: ${item.title}`);
+  } else {
+    Sound.click();
+    showToast(`Reset vote: ${item.title}`);
+  }
+
+  // Render whichever mode the user is currently looking at!
+  renderCurrentDeckView();
+
+  try {
+    const res = await fetch('/api/discovery-deck/vote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, vote })
+    });
+    if (res.ok) {
+      fetchDiscoveryDeckCountsOnly();
+    }
+  } catch (e) {
+    console.error('[Deck] Vote error:', e);
+  }
+}
+
+async function addCurrentCardToVault() {
+  const filtered = getFilteredDeck();
+  if (deckIndex >= filtered.length) return;
+  await addCardByIdToVault(filtered[deckIndex].id);
+}
+
+async function addCardByIdToVault(id) {
+  const item = deckItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  item.inVault = true;
+  const v = getVault();
+  const exists = v.some(x => x.title.toLowerCase() === item.title.toLowerCase());
+  if (!exists) {
+    v.unshift({
+      id: 'v_' + Date.now(),
+      title: item.title,
+      platform: item.platform || activeStudioPlatform,
+      format: activeStudioPlatform === 'youtube' ? 'Long-form Masterclass' : 'Short-form (30-60s)',
+      hook: item.hook || '',
+      notes: item.value || '',
+      category: item.category || 'General Tech',
+      priority: 'high',
+      created_at: Date.now()
+    });
+  }
+  saveData(true);
+  Sound.chime();
+  Confetti.burst();
+  showToast(`⭐ Added '${item.title}' directly to Ideas Vault!`);
+  updateDeckCounts({});
+  renderVault();
+  renderCurrentDeckView();
+
+  try {
+    await fetch('/api/discovery-deck/add-to-vault', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, platform: activeStudioPlatform })
+    });
+  } catch (e) {
+    console.error('[Deck] Add to vault error:', e);
+  }
+}
+
+async function addCurrentCardToPipeline() {
+  const filtered = getFilteredDeck();
+  if (deckIndex >= filtered.length) return;
+  const item = filtered[deckIndex];
+  await addCardByIdToPipeline(item.id);
+}
+
+async function addCardByIdToPipeline(id) {
+  const item = deckItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  item.inPipeline = true;
+  const v = getVideos();
+  const exists = v.some(x => x.title.toLowerCase() === item.title.toLowerCase());
+  if (!exists) {
+    v.unshift({
+      id: 'v_' + Date.now(),
+      title: item.title,
+      platform: item.platform || activeStudioPlatform,
+      stage: 'scripting',
+      hook: item.hook || '',
+      notes: item.value || '',
+      created_at: Date.now()
+    });
+  }
+  saveData(true);
+  Sound.chime();
+  Confetti.burst();
+  showToast(`🎬 '${item.title}' sent straight to Scripting Pipeline!`);
+  updateDeckCounts({});
+  renderPipelineColumns();
+  renderCurrentDeckView();
+
+  try {
+    await fetch('/api/discovery-deck/add-to-pipeline', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: item.id, stage: 'scripting' })
+    });
+  } catch (e) {
+    console.error('[Deck] Add to pipeline error:', e);
+  }
+}
+
+async function undoLastCardVote() {
+  if (!lastDeckVote) {
+    showToast('Nothing to undo');
+    return;
+  }
+  const { id, prevStatus } = lastDeckVote;
+  lastDeckVote = null;
+  await voteCardById(id, prevStatus);
+  showToast('Restored previous card ✓');
+}
+
+// ── KEYBOARD NAVIGATION FOR SWIPE DECK ──
+window.addEventListener('keydown', (e) => {
   const viewStudio = document.getElementById('viewStudio');
   if (!viewStudio || viewStudio.style.display === 'none') return;
-  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  if (activeStudioTab !== 'deck') return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
 
-  const items = getBrowseItems();
-  if (!items.length) return;
-
-  if (ev.key === 'ArrowDown' || ev.key === 'j') {
-    ev.preventDefault();
-    browseFocusIdx = Math.min(browseFocusIdx + 1, items.length - 1);
-    const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
-    if (newPage !== browsePage) { browsePage = newPage; }
-    browseOpenId = String(items[browseFocusIdx].id);
-    renderBrowseList();
-    setTimeout(() => {
-      const el = document.querySelector('.browse-row.browse-focused');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 50);
-  } else if (ev.key === 'ArrowUp' || ev.key === 'k') {
-    ev.preventDefault();
-    browseFocusIdx = Math.max(browseFocusIdx - 1, 0);
-    const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
-    if (newPage !== browsePage) { browsePage = newPage; }
-    browseOpenId = String(items[browseFocusIdx].id);
-    renderBrowseList();
-    setTimeout(() => {
-      const el = document.querySelector('.browse-row.browse-focused');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 50);
-  } else if (ev.key === 'Enter' || ev.key === ' ') {
-    ev.preventDefault();
-    const focused = items[browseFocusIdx];
-    if (focused) {
-      browseOpenId = String(browseOpenId) === String(focused.id) ? null : String(focused.id);
-      renderBrowseList();
+  if (deckMode === 'swipe') {
+    if (e.key === '1' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      voteCurrentCard('rejected');
+    } else if (e.key === '2' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      voteCurrentCard('maybe');
+    } else if (e.key === '3' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      voteCurrentCard('amazing');
     }
-  } else if (ev.key === '1') {
-    ev.preventDefault();
-    const focused = items[browseFocusIdx];
-    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'rejected');
-  } else if (ev.key === '2') {
-    ev.preventDefault();
-    const focused = items[browseFocusIdx];
-    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'maybe');
-  } else if (ev.key === '3') {
-    ev.preventDefault();
-    const focused = items[browseFocusIdx];
-    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'amazing');
+  } else if (deckMode === 'browse') {
+    const items = getBrowseItems();
+    if (!items.length) return;
+
+    if (e.key === 'ArrowDown' || e.key === 'j') {
+      e.preventDefault();
+      browseFocusIdx = Math.min(browseFocusIdx + 1, items.length - 1);
+      const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
+      if (newPage !== browsePage) { browsePage = newPage; }
+      browseOpenId = String(items[browseFocusIdx].id);
+      renderBrowseList();
+      setTimeout(() => {
+        const el = document.querySelector('.browse-row.browse-focused');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 50);
+    } else if (e.key === 'ArrowUp' || e.key === 'k') {
+      e.preventDefault();
+      browseFocusIdx = Math.max(browseFocusIdx - 1, 0);
+      const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
+      if (newPage !== browsePage) { browsePage = newPage; }
+      browseOpenId = String(items[browseFocusIdx].id);
+      renderBrowseList();
+      setTimeout(() => {
+        const el = document.querySelector('.browse-row.browse-focused');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 50);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const focused = items[browseFocusIdx];
+      if (focused) {
+        browseOpenId = String(browseOpenId) === String(focused.id) ? null : String(focused.id);
+        renderBrowseList();
+      }
+    } else if (e.key === '1') {
+      e.preventDefault();
+      const focused = items[browseFocusIdx];
+      if (focused) voteCardById(focused.id, 'rejected');
+    } else if (e.key === '2') {
+      e.preventDefault();
+      const focused = items[browseFocusIdx];
+      if (focused) voteCardById(focused.id, 'maybe');
+    } else if (e.key === '3') {
+      e.preventDefault();
+      const focused = items[browseFocusIdx];
+      if (focused) voteCardById(focused.id, 'amazing');
+    }
   }
 });
 
+// ── 💡 SPACIOUS IDEAS VAULT ENGINE ──
+function renderVault() {
+  const container = document.getElementById('vaultListContainer');
+  if (!container) return;
+  const vault = getVault();
+  const search = (document.getElementById('vaultSearchInput') ? document.getElementById('vaultSearchInput').value : '').toLowerCase().trim();
+  const platFilter = document.getElementById('vaultPlatformFilter') ? document.getElementById('vaultPlatformFilter').value : 'all';
+  const fmtFilter = document.getElementById('vaultFormatFilter') ? document.getElementById('vaultFormatFilter').value : 'all';
 
-function setDeckCategory(cat) {
-  deckCategory = cat;
-  const pills = document.querySelectorAll('#catPillsBar .cat-pill');
-  pills.forEach(p => {
-    const isAct = (cat === 'all' && p.textContent.includes('All Categories')) || p.textContent.includes(cat.slice(2).trim());
-    p.classList.toggle('active', isAct);
+  const filtered = vault.filter(v => {
+    const itemPlat = v.platform || 'tiktok';
+    const mPlat = (platFilter === 'all') ? (itemPlat === activeStudioPlatform) : (itemPlat === platFilter);
+    const mFmt = (fmtFilter === 'all') || (v.format === fmtFilter);
+    const mSearch = !search || 
+      (v.title && v.title.toLowerCase().includes(search)) || 
+      (v.hook && v.hook.toLowerCase().includes(search)) ||
+      (v.notes && v.notes.toLowerCase().includes(search));
+    return mPlat && mFmt && mSearch;
   });
-  deckIndex = 0;
-  browsePage = 0;
-  gridPage = 0;
-  if (deckMode === 'browse') renderBrowseList();
-  else if (deckMode === 'grid') renderDeckGrid();
-  else renderDiscoveryDeck();
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div style="background:var(--surf);border:1px dashed var(--line);border-radius:16px;padding:36px 20px;text-align:center;grid-column:1/-1">
+        <div style="font-size:2.5rem;margin-bottom:10px">💡</div>
+        <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;margin:0 0 4px;color:var(--ink)">
+          No ideas stored in this vault yet
+        </h4>
+        <p style="font-size:0.85rem;color:var(--mut);max-width:360px;margin:0 auto 16px">
+          Browse the AI Discovery Deck and click "⭐ Save to Vault" to add top-ranking ideas, or click "+ Log New Idea" above!
+        </p>
+        <button class="fast-chip active" onclick="switchStudioTab('deck')">🎴 Open Discovery Deck</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => `
+    <div class="vault-spacious-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="video-platform-tag ${item.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">
+            ${item.platform === 'youtube' ? 'YouTube' : 'TikTok'}
+          </span>
+          <span style="font-size:0.72rem;color:var(--mut);font-weight:700">${item.category || item.format || 'Idea'}</span>
+        </div>
+        <span style="font-size:0.72rem;font-weight:800;color:${item.priority==='high'?'var(--danger)':'var(--ok)'}">
+          ${item.priority === 'high' ? '🔥 HIGH VIRAL' : '⚡ FAST SHOOT'}
+        </span>
+      </div>
+
+      <h4 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:800;color:var(--ink);line-height:1.35">
+        ${item.title}
+      </h4>
+
+      ${item.hook ? `
+        <div class="vault-spacious-hook">
+          "${item.hook}"
+        </div>
+      ` : ''}
+
+      ${item.notes ? `
+        <div style="font-size:0.82rem;color:var(--mut);line-height:1.4">
+          ${item.notes}
+        </div>
+      ` : ''}
+
+      <div class="vault-spacious-actions">
+        <button class="fast-chip" style="font-size:0.75rem;padding:4px 10px;background:rgba(99,102,241,0.18);color:var(--acc)" onclick="promoteVaultIdeaToPipeline('${item.id}')">
+          🎬 Move to Scripting Pipeline
+        </button>
+        <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.85rem" onclick="deleteVaultIdea('${item.id}')" title="Delete from Vault">
+          ✕
+        </button>
+      </div>
+    </div>
+  `).join('');
 }
 
-function setDeckTier(tier) {
-  deckTier = tier;
-  const pills = document.querySelectorAll('#tierPillsBar .tier-pill');
-  pills.forEach(p => {
-    const isAct = (tier === 'all' && p.textContent.includes('All Tiers')) || p.textContent.includes(tier);
-    p.classList.toggle('active', isAct);
-  });
-  deckIndex = 0;
-  browsePage = 0;
-  gridPage = 0;
-  if (deckMode === 'browse') renderBrowseList();
-  else if (deckMode === 'grid') renderDeckGrid();
-  else renderDiscoveryDeck();
+function openAddVaultIdeaModal() {
+  document.getElementById('vaultTitleInput').value = '';
+  document.getElementById('vaultHookInput').value = '';
+  document.getElementById('vaultNotesInput').value = '';
+  document.getElementById('vaultPlatformInput').value = activeStudioPlatform;
+  document.getElementById('vaultModal').style.display = 'flex';
 }
 
-function getFilteredDeck() {
-  return deckItems.filter(item => {
-    const itemStatus = item.status || 'inbox';
-    const mStatus = (deckFilter === 'inbox') ? (itemStatus === 'inbox') : (itemStatus === deckFilter);
-    const mCat = (deckCategory === 'all') || (item.category === deckCategory);
-    const mTier = (deckTier === 'all') || (item.tier === deckTier);
-    const mSearch = !deckSearch || 
-      item.title.toLowerCase().includes(deckSearch) || 
-      (item.hook && item.hook.toLowerCase().includes(deckSearch)) ||
-      (item.value && item.value.toLowerCase().includes(deckSearch));
-    return mStatus && mCat && mTier && mSearch;
+function closeVaultModal() { document.getElementById('vaultModal').style.display = 'none'; }
+
+function saveNewVaultIdea() {
+  const title = document.getElementById('vaultTitleInput').value.trim();
+  const platform = document.getElementById('vaultPlatformInput').value;
+  const category = document.getElementById('vaultCategoryInput').value;
+  const format = document.getElementById('vaultFormatInput').value;
+  const priority = document.getElementById('vaultPriorityInput').value;
+  const hook = document.getElementById('vaultHookInput').value.trim();
+  const notes = document.getElementById('vaultNotesInput').value.trim();
+
+  if (!title) { alert('Please enter a video or idea title'); return; }
+
+  getVault().unshift({
+    id: 'v_' + Date.now(),
+    title, platform, category, format, priority, hook, notes,
+    created_at: Date.now()
   });
+
+  saveData(true);
+  Sound.chime();
+  closeVaultModal();
+  renderVault();
+  updateDeckCounts({});
+  showToast('Idea stored in digital vault ✓');
+}
+
+function deleteVaultIdea(id) {
+  mem.ideasVault = getVault().filter(x => x.id !== id);
+  saveData(true);
+  renderVault();
+  updateDeckCounts({});
+  showToast('Removed from vault');
+}
+
+function promoteVaultIdeaToPipeline(id) {
+  const item = getVault().find(x => x.id === id);
+  if (!item) return;
+
+  getVideos().unshift({
+    id: 'v_' + Date.now(),
+    title: item.title,
+    platform: item.platform || activeStudioPlatform,
+    stage: 'scripting',
+    hook: item.hook || '',
+    notes: item.notes || '',
+    created_at: Date.now()
+  });
+
+  saveData(true);
+  Sound.chime();
+  Confetti.burst();
+  showToast(`🎬 '${item.title}' moved to Scripting Pipeline!`);
+  renderPipelineColumns();
+  switchStudioTab('pipeline');
+}
+
+// ── OVERALL STUDIO RENDER ──
+function renderStudio() {
+  switchStudioPlatform(activeStudioPlatform);
+}
+
+function renderDeckGrid() {
+  const filtered = getFilteredDeck();
+  const grid = document.getElementById('deckCardsGrid');
+  const pagination = document.getElementById('deckGridPagination');
+  if (!grid) return;
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / GRID_PAGE_SIZE));
+  if (gridPage >= totalPages) gridPage = 0;
+
+  const slice = filtered.slice(gridPage * GRID_PAGE_SIZE, (gridPage + 1) * GRID_PAGE_SIZE);
+
+  if (slice.length === 0) {
+    grid.innerHTML = '<div style="color:var(--mut);text-align:center;grid-column:1/-1;padding:48px 24px">No ideas match your filter criteria.</div>';
+    if (pagination) pagination.innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = slice.map(c => {
+    const tierClass = 'tier-' + (c.tier || 'B-Tier').toLowerCase();
+    return `
+      <div class="vault-spacious-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span class="video-platform-tag ${c.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${c.category}</span>
+          <span class="browse-tier-badge ${tierClass}">${c.tierLabel || c.tier || '⭐ Viral'} · ${c.viralScore || 85}/100</span>
+        </div>
+        <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.35">${c.title}</h4>
+        <div class="vault-spacious-hook">"${c.hook || 'High retention walkthrough'}"</div>
+        ${c.value ? `<div style="font-size:0.8rem;color:var(--mut);line-height:1.45">${c.value}</div>` : ''}
+        <div class="vault-spacious-actions">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'rejected')">✕ Pass</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'maybe')">🤔 Maybe</button>
+            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">🔥 Must Create</button>
+            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem" onclick="addCardByIdToVault('${c.id}')">${c.inVault?'✓ Vault':'⭐ Vault'}</button>
+            <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem;color:var(--acc)" onclick="addCardByIdToPipeline('${c.id}')">${c.inPipeline?'✓ Pipe':'🎬 Pipe'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderPaginationBar(pagination, gridPage, totalPages, 'setGridPage');
 }
 
 function renderDiscoveryDeck() {
@@ -3929,9 +4342,9 @@ function renderDiscoveryDeck() {
             ${deckFilter === 'inbox' ? 'All Caught Up!' : 'No ideas in this bucket yet.'}
           </h3>
           <p style="font-size:0.88rem;color:var(--mut);max-width:380px;margin:0 auto 18px">
-            ${deckFilter === 'inbox' ? 'You have reviewed every idea in this queue. Check your "Must Create" or Ideas Vault!' : 'Switch filters or categories above to view other ideas.'}
+            ${deckFilter === 'inbox' ? 'You have reviewed every idea in this queue. Check your "Must Create" tab above!' : 'Switch filters or categories above to view other ideas.'}
           </p>
-          <button class="fast-chip active" onclick="setDeckFilter('inbox'); onDeckCategoryChange();">Reset Filters</button>
+          <button class="fast-chip active" onclick="setDeckFilter('inbox'); setDeckCategory('all'); setDeckTier('all');">Reset Filters</button>
         </div>
       `;
       if (actBar) actBar.style.display = 'none';
@@ -3985,53 +4398,13 @@ function renderDiscoveryDeck() {
 
     const el = document.getElementById('activeSwipeCard');
     if (el) attachSwipePhysics(el);
-  } else {
+  } else if (deckMode === 'grid') {
     renderDeckGrid();
+  } else {
+    renderBrowseList();
   }
 }
 
-function renderDeckGrid() {
-  const filtered = getFilteredDeck();
-  const grid = document.getElementById('deckCardsGrid');
-  const pagination = document.getElementById('deckGridPagination');
-  if (!grid) return;
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / GRID_PAGE_SIZE));
-  if (gridPage >= totalPages) gridPage = 0;
-
-  const slice = filtered.slice(gridPage * GRID_PAGE_SIZE, (gridPage + 1) * GRID_PAGE_SIZE);
-
-  if (slice.length === 0) {
-    grid.innerHTML = '<div style="color:var(--mut);text-align:center;grid-column:1/-1;padding:48px 24px">No ideas match your filter criteria.</div>';
-    if (pagination) pagination.innerHTML = '';
-    return;
-  }
-
-  grid.innerHTML = slice.map(c => {
-    const tierClass = 'tier-' + (c.tier || 'B-Tier').toLowerCase();
-    return `
-      <div class="vault-spacious-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <span class="video-platform-tag ${c.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${c.category}</span>
-          <span class="browse-tier-badge ${tierClass}">${c.tierLabel || c.tier || '⭐ Viral'} · ${c.viralScore || 85}/100</span>
-        </div>
-        <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.35">${c.title}</h4>
-        <div class="vault-spacious-hook">"${c.hook || 'High retention walkthrough'}"</div>
-        ${c.value ? `<div style="font-size:0.8rem;color:var(--mut);line-height:1.45">${c.value}</div>` : ''}
-        <div class="vault-spacious-actions">
-          <div style="display:flex;gap:5px">
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'rejected')">✕ Pass</button>
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px" onclick="voteCardById('${c.id}', 'maybe')">🤔 Maybe</button>
-            <button class="fast-chip" style="font-size:0.72rem;padding:3px 9px;background:rgba(16,185,129,0.2);color:var(--ok)" onclick="voteCardById('${c.id}', 'amazing')">🔥 Must Create</button>
-          </div>
-          <button class="icon-btn" style="height:28px;padding:0 8px;font-size:0.72rem" onclick="addCardByIdToVault('${c.id}')">⭐ Vault</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  renderPaginationBar(pagination, gridPage, totalPages, 'setGridPage');
-}
 
 // ── SWIPE PHYSICS (DRAG, ROTATE, STAMP OPACITY, THRESHOLD) ──
 function attachSwipePhysics(cardEl) {
