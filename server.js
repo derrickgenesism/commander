@@ -44,7 +44,21 @@ let db = {
   series: [],                 // [{ id, title, platform, totalEps, currentEp, episodes: [], status }]
   liveStreams: [],            // [{ id, title, platform, scheduledTime, talkingPoints: [], status }]
   ideasVault: [],             // [{ id, title, platform, format, seriesId, notes, priority, weekKey, created_at }]
+  discoveryDeck: [],          // [{ id, title, hook, value, category, platform, viralScore, status, inVault }]
 };
+
+const DECK_FILE = path.join(DATA_DIR, 'discovery_deck.json');
+function getInitialDeck() {
+  if (fs.existsSync(DECK_FILE)) {
+    try {
+      const rawDeck = JSON.parse(fs.readFileSync(DECK_FILE, 'utf8'));
+      return [...(rawDeck.tiktok || []), ...(rawDeck.youtube || [])];
+    } catch (e) {
+      console.warn('[Deck] Could not parse discovery_deck.json:', e);
+    }
+  }
+  return [];
+}
 
 if (fs.existsSync(DB_FILE)) {
   try {
@@ -55,6 +69,10 @@ if (fs.existsSync(DB_FILE)) {
   }
 } else {
   saveDB();
+}
+
+if (!db.discoveryDeck || db.discoveryDeck.length === 0) {
+  db.discoveryDeck = getInitialDeck();
 }
 
 function saveDB() {
@@ -454,6 +472,93 @@ const server = http.createServer(async (req, res) => {
       const id = pathname.replace('/api/vault/', '');
       if (db.ideasVault) { db.ideasVault = db.ideasVault.filter(v => String(v.id) !== id); saveDB(); }
       return sendJSON(res, 200, { ok: true });
+    }
+
+    // 24. AI Idea Discovery & Swipe Deck (TikTok & YouTube)
+    if (pathname === '/api/discovery-deck') {
+      if (!db.discoveryDeck || db.discoveryDeck.length === 0) {
+        db.discoveryDeck = getInitialDeck();
+        saveDB();
+      }
+      const platform = url.searchParams.get('platform');
+      let items = db.discoveryDeck || [];
+      if (platform && platform !== 'all') {
+        items = items.filter(x => x.platform === platform);
+      }
+      const counts = {
+        total: items.length,
+        inbox: items.filter(x => !x.status || x.status === 'inbox').length,
+        amazing: items.filter(x => x.status === 'amazing').length,
+        maybe: items.filter(x => x.status === 'maybe').length,
+        rejected: items.filter(x => x.status === 'rejected').length,
+        inVault: items.filter(x => x.inVault).length
+      };
+      return sendJSON(res, 200, { deck: items, counts });
+    }
+
+    if (pathname === '/api/discovery-deck/vote' && req.method === 'POST') {
+      const { id, vote } = await parseJSON(req);
+      if (!db.discoveryDeck || db.discoveryDeck.length === 0) db.discoveryDeck = getInitialDeck();
+      const item = db.discoveryDeck.find(x => String(x.id) === String(id));
+      if (item) {
+        item.status = vote; // 'amazing', 'maybe', 'rejected', 'inbox'
+        item.voted_at = Date.now();
+        saveDB();
+        return sendJSON(res, 200, { ok: true, item });
+      }
+      return sendJSON(res, 404, { error: 'Item not found' });
+    }
+
+    if (pathname === '/api/discovery-deck/add-to-vault' && req.method === 'POST') {
+      const { id, platform } = await parseJSON(req);
+      if (!db.discoveryDeck || db.discoveryDeck.length === 0) db.discoveryDeck = getInitialDeck();
+      const item = db.discoveryDeck.find(x => String(x.id) === String(id));
+      if (!item) return sendJSON(res, 404, { error: 'Item not found' });
+      
+      item.inVault = true;
+      if (!db.ideasVault) db.ideasVault = [];
+      
+      const targetPlat = item.platform || platform || 'tiktok';
+      const exists = db.ideasVault.some(v => v.title.toLowerCase() === item.title.toLowerCase());
+      let vaultItem = null;
+      if (!exists) {
+        vaultItem = {
+          id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title: item.title,
+          platform: targetPlat,
+          format: targetPlat === 'youtube' ? 'Long-form Masterclass' : 'Short-form (30-60s)',
+          hook: item.hook || '',
+          notes: item.value || '',
+          category: item.category || 'General Tech',
+          priority: 'high',
+          created_at: Date.now()
+        };
+        db.ideasVault.unshift(vaultItem);
+      }
+      saveDB();
+      return sendJSON(res, 200, { ok: true, inVault: true, vaultItem });
+    }
+
+    if (pathname === '/api/discovery-deck/add-to-pipeline' && req.method === 'POST') {
+      const { id, stage } = await parseJSON(req);
+      if (!db.discoveryDeck || db.discoveryDeck.length === 0) db.discoveryDeck = getInitialDeck();
+      const item = db.discoveryDeck.find(x => String(x.id) === String(id));
+      if (!item) return sendJSON(res, 404, { error: 'Item not found' });
+
+      if (!db.videos) db.videos = [];
+      const newVideo = {
+        id: 'v_' + Date.now(),
+        title: item.title,
+        platform: item.platform || 'tiktok',
+        stage: stage || 'ideas',
+        hook: item.hook || '',
+        notes: item.value || '',
+        created_at: Date.now()
+      };
+      db.videos.unshift(newVideo);
+      item.inPipeline = true;
+      saveDB();
+      return sendJSON(res, 200, { ok: true, video: newVideo });
     }
 
     // VAPID & Push placeholder
