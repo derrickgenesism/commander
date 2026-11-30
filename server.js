@@ -41,6 +41,9 @@ let db = {
   goals: [],                  // [{ id, title, cat, current, target, unit, deadline, updated_at }]
   health: {},                 // 'YYYY-MM-DD' -> { water, sleepHrs, sleepQuality, workout, workoutMins, energy, notes }
   videos: [],                 // [{ id, title, platform, stage, hook, notes, created_at }] Creator Pipeline
+  series: [],                 // [{ id, title, platform, totalEps, currentEp, episodes: [], status }]
+  liveStreams: [],            // [{ id, title, platform, scheduledTime, talkingPoints: [], status }]
+  ideasVault: [],             // [{ id, title, platform, format, seriesId, notes, priority, weekKey, created_at }]
 };
 
 if (fs.existsSync(DB_FILE)) {
@@ -408,6 +411,48 @@ const server = http.createServer(async (req, res) => {
         db.videos = db.videos.filter(v => String(v.id) !== id);
         saveDB();
       }
+      return sendJSON(res, 200, { ok: true });
+    }
+
+    // 21. Multi-Part Series Tracker
+    if (pathname === '/api/series') {
+      if (req.method === 'POST') {
+        const { series } = await parseJSON(req);
+        if (series) { db.series = series; saveDB(); return sendJSON(res, 200, { ok: true, series: db.series }); }
+      }
+      return sendJSON(res, 200, { series: db.series || [] });
+    }
+    if (pathname.startsWith('/api/series/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/series/', '');
+      if (db.series) { db.series = db.series.filter(s => String(s.id) !== id); saveDB(); }
+      return sendJSON(res, 200, { ok: true });
+    }
+
+    // 22. Live Stream & Broadcast Command
+    if (pathname === '/api/lives') {
+      if (req.method === 'POST') {
+        const { lives } = await parseJSON(req);
+        if (lives) { db.liveStreams = lives; saveDB(); return sendJSON(res, 200, { ok: true, lives: db.liveStreams }); }
+      }
+      return sendJSON(res, 200, { lives: db.liveStreams || [] });
+    }
+    if (pathname.startsWith('/api/lives/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/lives/', '');
+      if (db.liveStreams) { db.liveStreams = db.liveStreams.filter(l => String(l.id) !== id); saveDB(); }
+      return sendJSON(res, 200, { ok: true });
+    }
+
+    // 23. Master Ideas Vault (Digital Notebook)
+    if (pathname === '/api/vault') {
+      if (req.method === 'POST') {
+        const { vault } = await parseJSON(req);
+        if (vault) { db.ideasVault = vault; saveDB(); return sendJSON(res, 200, { ok: true, vault: db.ideasVault }); }
+      }
+      return sendJSON(res, 200, { vault: db.ideasVault || [] });
+    }
+    if (pathname.startsWith('/api/vault/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/vault/', '');
+      if (db.ideasVault) { db.ideasVault = db.ideasVault.filter(v => String(v.id) !== id); saveDB(); }
       return sendJSON(res, 200, { ok: true });
     }
 

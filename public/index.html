@@ -614,6 +614,60 @@ html, body {
 }
 .script-phase-card.active { border-color: var(--cat-content); background: rgba(192,132,252,0.12); }
 
+
+/* ── 📚 MULTI-PART SERIES & LIVE BROADCAST STYLES ── */
+.series-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  margin-top: 12px;
+}
+.series-card {
+  background: var(--surf); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: all 0.15s;
+}
+.series-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.series-head { display: flex; align-items: center; justify-content: space-between; }
+.series-ep-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.series-ep-item {
+  display: flex; align-items: center; justify-content: space-between; padding: 6px 10px;
+  background: var(--surf-elevated); border-radius: 6px; font-size: 0.8rem;
+}
+
+/* Live Broadcast Card */
+.live-stream-card {
+  background: linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(185,28,28,0.08) 100%);
+  border: 1px solid rgba(239,68,68,0.4); border-radius: var(--r);
+  padding: 18px; margin-bottom: 20px; position: relative; overflow: hidden;
+}
+.live-stream-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+}
+.live-badge-pulsing {
+  display: inline-flex; align-items: center; gap: 6px; background: rgba(239,68,68,0.25);
+  color: #fca5a5; border: 1px solid #ef4444; border-radius: 20px; padding: 3px 10px;
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.live-badge-pulsing::before {
+  content: '●'; font-size: 10px; color: #ef4444; animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+/* Ideas Vault Table / List */
+.vault-item {
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; transition: all 0.15s;
+}
+.vault-item:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+
+/* Decider Banner */
+.decider-banner {
+  background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(192,132,252,0.15) 100%);
+  border: 1px solid var(--acc-glow); border-radius: var(--r);
+  padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+
 /* ── MODALS ── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 99999;
@@ -792,6 +846,7 @@ html, body {
       <button class="fast-chip" onclick="quickAddWater(500)">💧 +500ml Water</button>
       <button class="fast-chip" onclick="quickSetEnergy(5)">⚡ Energy: Peak (5/5)</button>
       <button class="fast-chip" onclick="quickSetEnergy(3)">⚡ Energy: Good (3/5)</button>
+      <button class="fast-chip" style="background:var(--acc);color:#fff;border-color:var(--acc)" onclick="openDecisionRadar()">🎯 What Should I Create Next?</button>
       <button class="fast-chip" onclick="switchView('goals')">🎯 Check Goals</button>
       <button class="fast-chip" onclick="switchView('history')">📊 View 30-Day Heatmap</button>
     </div>
@@ -810,6 +865,18 @@ html, body {
       </div>
       <div id="beamList" style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto"></div>
     </section>
+
+    
+    <!-- LIVE BROADCAST URGENT HERO ALERT (Appears when a live is scheduled today) -->
+    <div id="heroLiveAlert" style="display:none;background:rgba(239,68,68,0.18);border:1px solid #ef4444;border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="live-badge-pulsing">LIVE BROADCAST TODAY</span>
+        <span style="font-weight:700;font-size:0.88rem;color:var(--ink)" id="heroLiveAlertText">TikTok Live scheduled at 20:00!</span>
+      </div>
+      <button class="fast-chip" style="background:#ef4444;color:#fff;border-color:#ef4444;font-size:0.75rem;padding:4px 10px" onclick="switchView('studio');scrollToElement('secLiveBroadcasts')">
+        View Talking Points ➡️
+      </button>
+    </div>
 
     <!-- HERO COCKPIT CARD (NOW & NEXT SPRINT) -->
     <section class="hero-card" id="heroCockpit">
@@ -1103,6 +1170,83 @@ html, body {
       </div>
     </section>
 
+    <!-- 🎯 "WHAT SHOULD I CREATE NEXT?" DECIDER BANNER -->
+    <div class="decider-banner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:1.6rem">🧭</div>
+        <div>
+          <h4 style="margin:0 0 2px;font-size:1rem;color:var(--ink)">Feeling Lost? Not sure what to create today?</h4>
+          <div style="font-size:0.8rem;color:var(--mut)">Our decision engine analyzes your unfinished series, upcoming lives, and weekly quotas to pick your exact priority.</div>
+        </div>
+      </div>
+      <button class="btn-complete-hero" style="background:var(--acc);padding:8px 16px;font-size:0.85rem" onclick="openDecisionRadar()">
+        🎯 Tell Me What To Create Next
+      </button>
+    </div>
+
+    <!-- 📚 MULTI-PART SERIES & FRANCHISE TRACKER -->
+    <section class="deck-card" id="secSeriesTracker" style="margin-bottom:22px">
+      <div class="deck-card-head">
+        <div>
+          <h3 class="deck-card-title"><span>📚</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
+          <div style="font-size:0.78rem;color:var(--mut)">Group episodes into sequential franchises. Always know which part is next!</div>
+        </div>
+        <button class="icon-btn" onclick="openAddSeriesModal()">➕ Start New Series</button>
+      </div>
+
+      <div class="series-grid" id="seriesGrid"></div>
+    </section>
+
+    <!-- 🔴 LIVE BROADCAST & STREAM COMMAND CENTER -->
+    <section class="live-stream-card" id="secLiveBroadcasts" style="margin-bottom:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="live-badge-pulsing">BROADCAST RADAR</span>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:#fca5a5">
+            🔴 Live Stream Command Center
+          </h3>
+        </div>
+        <button class="icon-btn" style="background:rgba(239,68,68,0.25);border-color:#ef4444;color:#fff" onclick="openAddLiveModal()">
+          ➕ Schedule Live Broadcast
+        </button>
+      </div>
+      <p style="margin:0 0 12px;font-size:0.84rem;color:var(--mut)">
+        Never forget a scheduled live session again. Keep your bullet talking points, equipment checklist, and start reminders all in one place.
+      </p>
+
+      <div id="liveStreamsContainer" style="display:flex;flex-direction:column;gap:10px"></div>
+    </section>
+
+    <!-- 📓 MASTER IDEAS VAULT (DIGITAL NOTEBOOK) -->
+    <section class="deck-card" style="margin-bottom:22px">
+      <div class="deck-card-head" style="flex-wrap:wrap;gap:10px">
+        <div>
+          <h3 class="deck-card-title"><span>📓</span> Master Ideas Vault (Your Digital Notebook)</h3>
+          <div style="font-size:0.78rem;color:var(--mut)">Never lose an idea in paper notebooks. Instant search, filter, and 1-click push to pipeline.</div>
+        </div>
+        <button class="icon-btn" onclick="openAddVaultIdeaModal()">➕ Quick Log Idea</button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+        <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:140px;padding:8px 12px;font-size:0.85rem" placeholder="🔍 Search any idea by keyword..." oninput="renderVault()">
+        <select id="vaultPlatformFilter" class="form-select" style="flex:1;min-width:110px;padding:8px 10px;font-size:0.85rem" onchange="renderVault()">
+          <option value="all">All Platforms</option>
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+          <option value="resttv">Rest TV</option>
+        </select>
+        <select id="vaultFormatFilter" class="form-select" style="flex:1;min-width:110px;padding:8px 10px;font-size:0.85rem" onchange="renderVault()">
+          <option value="all">All Formats</option>
+          <option value="series">Series Part</option>
+          <option value="standalone">Standalone</option>
+          <option value="live">Live Talking Point</option>
+        </select>
+      </div>
+
+      <div id="vaultListContainer" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto"></div>
+    </section>
+
   </div>
 
   <!-- ══════════════════════════════════════════════════════════════════════ -->
@@ -1330,6 +1474,83 @@ html, body {
       </div>
     </section>
 
+    <!-- 🎯 "WHAT SHOULD I CREATE NEXT?" DECIDER BANNER -->
+    <div class="decider-banner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:1.6rem">🧭</div>
+        <div>
+          <h4 style="margin:0 0 2px;font-size:1rem;color:var(--ink)">Feeling Lost? Not sure what to create today?</h4>
+          <div style="font-size:0.8rem;color:var(--mut)">Our decision engine analyzes your unfinished series, upcoming lives, and weekly quotas to pick your exact priority.</div>
+        </div>
+      </div>
+      <button class="btn-complete-hero" style="background:var(--acc);padding:8px 16px;font-size:0.85rem" onclick="openDecisionRadar()">
+        🎯 Tell Me What To Create Next
+      </button>
+    </div>
+
+    <!-- 📚 MULTI-PART SERIES & FRANCHISE TRACKER -->
+    <section class="deck-card" id="secSeriesTracker" style="margin-bottom:22px">
+      <div class="deck-card-head">
+        <div>
+          <h3 class="deck-card-title"><span>📚</span> Multi-Part Series Tracker (Never Leave a Series Hanging)</h3>
+          <div style="font-size:0.78rem;color:var(--mut)">Group episodes into sequential franchises. Always know which part is next!</div>
+        </div>
+        <button class="icon-btn" onclick="openAddSeriesModal()">➕ Start New Series</button>
+      </div>
+
+      <div class="series-grid" id="seriesGrid"></div>
+    </section>
+
+    <!-- 🔴 LIVE BROADCAST & STREAM COMMAND CENTER -->
+    <section class="live-stream-card" id="secLiveBroadcasts" style="margin-bottom:22px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="live-badge-pulsing">BROADCAST RADAR</span>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:#fca5a5">
+            🔴 Live Stream Command Center
+          </h3>
+        </div>
+        <button class="icon-btn" style="background:rgba(239,68,68,0.25);border-color:#ef4444;color:#fff" onclick="openAddLiveModal()">
+          ➕ Schedule Live Broadcast
+        </button>
+      </div>
+      <p style="margin:0 0 12px;font-size:0.84rem;color:var(--mut)">
+        Never forget a scheduled live session again. Keep your bullet talking points, equipment checklist, and start reminders all in one place.
+      </p>
+
+      <div id="liveStreamsContainer" style="display:flex;flex-direction:column;gap:10px"></div>
+    </section>
+
+    <!-- 📓 MASTER IDEAS VAULT (DIGITAL NOTEBOOK) -->
+    <section class="deck-card" style="margin-bottom:22px">
+      <div class="deck-card-head" style="flex-wrap:wrap;gap:10px">
+        <div>
+          <h3 class="deck-card-title"><span>📓</span> Master Ideas Vault (Your Digital Notebook)</h3>
+          <div style="font-size:0.78rem;color:var(--mut)">Never lose an idea in paper notebooks. Instant search, filter, and 1-click push to pipeline.</div>
+        </div>
+        <button class="icon-btn" onclick="openAddVaultIdeaModal()">➕ Quick Log Idea</button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+        <input type="text" id="vaultSearchInput" class="form-input" style="flex:2;min-width:140px;padding:8px 12px;font-size:0.85rem" placeholder="🔍 Search any idea by keyword..." oninput="renderVault()">
+        <select id="vaultPlatformFilter" class="form-select" style="flex:1;min-width:110px;padding:8px 10px;font-size:0.85rem" onchange="renderVault()">
+          <option value="all">All Platforms</option>
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+          <option value="resttv">Rest TV</option>
+        </select>
+        <select id="vaultFormatFilter" class="form-select" style="flex:1;min-width:110px;padding:8px 10px;font-size:0.85rem" onchange="renderVault()">
+          <option value="all">All Formats</option>
+          <option value="series">Series Part</option>
+          <option value="standalone">Standalone</option>
+          <option value="live">Live Talking Point</option>
+        </select>
+      </div>
+
+      <div id="vaultListContainer" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto"></div>
+    </section>
+
   </div>
 
 </div>
@@ -1433,6 +1654,145 @@ html, body {
     </div>
     <div style="display:flex;justify-content:flex-end;margin-top:16px">
       <button class="btn-save-modal" onclick="saveNewVideo()">Add to Pipeline ✓</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL: 🎯 "WHAT SHOULD I CREATE NEXT?" DECISION RADAR -->
+<div class="modal-overlay" id="decisionModal">
+  <div class="modal-box" style="border-color:var(--acc-glow)">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.5rem">🧭</span>
+        <div>
+          <h3 class="modal-title">Creator Priority Radar</h3>
+          <div style="font-size:0.75rem;color:var(--mut)">Autonomous Priority Recommendation</div>
+        </div>
+      </div>
+      <button class="btn-close-modal" onclick="closeDecisionModal()">✕</button>
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(99,102,241,0.15) 0%,rgba(16,185,129,0.1) 100%);border:1px solid var(--acc);border-radius:12px;padding:16px;margin:12px 0 16px">
+      <div style="font-size:0.7rem;font-weight:800;color:var(--ok);text-transform:uppercase;margin-bottom:4px">🎯 TOP RECOMMENDED ACTION RIGHT NOW</div>
+      <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;color:var(--ink)" id="decisionTitle">Loading recommendation...</h3>
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--mut);line-height:1.4" id="decisionReason">Reasoning...</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn-complete-hero" style="font-size:0.82rem;padding:6px 14px" id="btnDecisionExecute" onclick="executeDecisionAction()">
+          🚀 Execute This Topic Now
+        </button>
+      </div>
+    </div>
+
+    <div style="font-size:0.78rem;color:var(--mut);line-height:1.4">
+      <b>Why this recommendation?</b> Commander inspects your in-progress series (to finish what you started), upcoming scheduled lives, and weekly quotas so you stop trying to do 10 things at once!
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD SERIES -->
+<div class="modal-overlay" id="seriesModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">➕ Start Multi-Part Video Series</h3>
+      <button class="btn-close-modal" onclick="closeSeriesModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Series Franchise Name</label>
+      <input type="text" id="seriesTitleInput" class="form-input" placeholder="e.g. 5 Android TV Hacks You Must Know">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Platform</label>
+        <select id="seriesPlatformInput" class="form-select">
+          <option value="tiktok">TikTok (Short-Form)</option>
+          <option value="youtube">YouTube (Long-Form)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Total Planned Episodes</label>
+        <input type="number" id="seriesTotalEpsInput" class="form-input" value="5">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">First Episode Topic / Hook</label>
+      <input type="text" id="seriesEp1Input" class="form-input" placeholder="e.g. Part 1: How to bypass buffering on Android TV">
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn-save-modal" onclick="saveNewSeries()">Create Series ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SCHEDULE LIVE BROADCAST -->
+<div class="modal-overlay" id="liveModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">🔴 Schedule Live Broadcast</h3>
+      <button class="btn-close-modal" onclick="closeLiveModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Live Broadcast Topic / Title</label>
+      <input type="text" id="liveTitleInput" class="form-input" placeholder="e.g. TikTok Live: Q&A + How Flixon Works in Uganda">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Platform</label>
+        <select id="livePlatformInput" class="form-select">
+          <option value="tiktok">TikTok Live</option>
+          <option value="youtube">YouTube Live</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Broadcast Date & Time</label>
+        <input type="datetime-local" id="liveTimeInput" class="form-input">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Talking Points / Prep Notes (1 per line)</label>
+      <textarea id="livePointsInput" class="form-input" rows="4" placeholder="1. Hook: Intro shocking movie stat&#10;2. Demo Flixon offline library&#10;3. Answer questions from chat&#10;4. Tell people to visit flixon.net"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn-save-modal" style="background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="saveNewLive()">Schedule Broadcast ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: QUICK LOG IDEA TO VAULT -->
+<div class="modal-overlay" id="vaultModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">📓 Quick Log Idea to Digital Vault</h3>
+      <button class="btn-close-modal" onclick="closeVaultModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Idea / Topic / Angle</label>
+      <input type="text" id="vaultTitleInput" class="form-input" placeholder="e.g. Why Marvel movies look so washed out lately">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Platform</label>
+        <select id="vaultPlatformInput" class="form-select">
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+          <option value="resttv">Rest TV</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Format Type</label>
+        <select id="vaultFormatInput" class="form-select">
+          <option value="standalone">Standalone Viral Video</option>
+          <option value="series">Part of a Series</option>
+          <option value="live">Live Stream Talking Point</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Quick Hook / Notes from your notebook</label>
+      <textarea id="vaultNotesInput" class="form-input" rows="3" placeholder="Key points, props needed, or specific lines..."></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn-save-modal" onclick="saveNewVaultIdea()">Save to Vault ✓</button>
     </div>
   </div>
 </div>
@@ -1889,6 +2249,7 @@ function initApp() {
   renderHeatmap();
   startClockAndNowNext();
   initBeam();
+  renderLives();
 }
 
 function loadData() {
@@ -2494,6 +2855,9 @@ function renderStudio() {
 
   // Load scratchpad
   document.getElementById('scriptScratchpad').value = mem.scriptScratchpad || '';
+  renderSeries();
+  renderLives();
+  renderVault();
 }
 
 function getNextStageBtn(v) {
@@ -2625,6 +2989,445 @@ function checkSprintAlarms() {
   });
 }
 setInterval(checkSprintAlarms, 15000);
+
+
+// ── 📚 MULTI-PART SERIES, LIVE BROADCASTS & IDEAS VAULT ENGINE ──
+
+const DEFAULT_SERIES = [
+  {
+    id: 's_android',
+    title: 'Top 5 Android TV Hacks You Must Know',
+    platform: 'tiktok',
+    totalEps: 5,
+    episodes: [
+      { num: 1, title: 'How to bypass buffering on Android TV', done: 1 },
+      { num: 2, title: 'Secret Developer Options you should turn ON', done: 1 },
+      { num: 3, title: 'How to play 4K movies with zero internet via Flixon', done: 0 },
+      { num: 4, title: 'Best free tools for Android TV', done: 0 },
+      { num: 5, title: 'How to speed up storage & cache cleanup', done: 0 }
+    ]
+  },
+  {
+    id: 's_recaps',
+    title: 'Hollywood Thrillers Explained (Uganda Edition)',
+    platform: 'youtube',
+    totalEps: 4,
+    episodes: [
+      { num: 1, title: 'Inception ending explained simply', done: 1 },
+      { num: 2, title: 'Shutter Island twist breakdown', done: 0 },
+      { num: 3, title: 'Interstellar black hole science simplified', done: 0 },
+      { num: 4, title: 'Tenet timeline made easy', done: 0 }
+    ]
+  }
+];
+
+const DEFAULT_LIVES = [
+  {
+    id: 'l_1',
+    title: 'TikTok Live: Q&A + How Flixon Works Without Data',
+    platform: 'tiktok',
+    scheduledTime: new Date(Date.now() + 3600000 * 4).toISOString(),
+    points: [
+      'Hook: Stop spending 20,000 UGX on data bundles every weekend',
+      'Live demo: Flixon offline library on Android TV / phone',
+      'Answer questions from chat in real-time',
+      'CTA: Tell people to visit flixon.net to install'
+    ]
+  }
+];
+
+const DEFAULT_VAULT = [
+  { id: 'v_idea1', title: 'Why Netflix is losing African cinema viewers', platform: 'youtube', format: 'standalone', notes: 'Contrast cost of data vs localized content', priority: 'high' },
+  { id: 'v_idea2', title: 'Top 3 movie sound settings on your phone', platform: 'tiktok', format: 'series', notes: 'Tips & Tricks series Ep 3', priority: 'medium' },
+  { id: 'v_idea3', title: 'Why subtitles are out of sync & quick fix', platform: 'tiktok', format: 'standalone', notes: 'Frame rate mismatch explanation', priority: 'high' }
+];
+
+function getSeries() {
+  if (!mem.series || !mem.series.length) mem.series = DEFAULT_SERIES;
+  return mem.series;
+}
+
+function getLives() {
+  if (!mem.liveStreams) mem.liveStreams = DEFAULT_LIVES;
+  return mem.liveStreams;
+}
+
+function getVault() {
+  if (!mem.ideasVault) mem.ideasVault = DEFAULT_VAULT;
+  return mem.ideasVault;
+}
+
+// ── RENDER SERIES ──
+function renderSeries() {
+  const container = document.getElementById('seriesGrid');
+  if (!container) return;
+  const seriesList = getSeries();
+
+  container.innerHTML = seriesList.map(s => {
+    const doneCount = s.episodes.filter(e => e.done).length;
+    const pct = Math.min(100, Math.round((doneCount / s.totalEps) * 100));
+    const nextEp = s.episodes.find(e => !e.done);
+
+    return `
+      <div class="series-card">
+        <div class="series-head">
+          <span class="video-platform-tag ${s.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${s.platform} SERIES</span>
+          <span style="font-size:0.75rem;font-weight:800;color:${pct>=100?'var(--ok)':'var(--acc)'}">${doneCount} / ${s.totalEps} Episodes</span>
+        </div>
+        <h4 style="margin:0;font-size:1rem;font-weight:800;color:var(--ink)">${s.title}</h4>
+        
+        <div class="goal-bar-wrap">
+          <div class="goal-bar-fill" style="width:${pct}%;background:${pct>=100?'var(--ok)':'var(--acc)'}"></div>
+        </div>
+
+        ${nextEp ? `
+          <div style="background:rgba(99,102,241,0.12);border:1px solid var(--acc-glow);border-radius:6px;padding:6px 10px;font-size:0.78rem">
+            <span style="font-weight:800;color:var(--acc)">NEXT UP:</span> Part ${nextEp.num}: ${nextEp.title}
+          </div>
+        ` : `<div style="font-size:0.78rem;font-weight:800;color:var(--ok)">🏆 SERIES COMPLETE!</div>`}
+
+        <div class="series-ep-list">
+          ${s.episodes.map((e, idx) => `
+            <div class="series-ep-item">
+              <span style="${e.done ? 'text-decoration:line-through;color:var(--mut)' : 'font-weight:700'}">
+                ${e.done ? '✓' : '●'} Ep ${e.num}: ${e.title}
+              </span>
+              <button class="fast-chip" style="font-size:0.68rem;padding:2px 6px" onclick="toggleSeriesEp('${s.id}', ${idx})">
+                ${e.done ? 'Undo' : 'Mark Done'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <button class="btn-step" style="width:auto;padding:2px 8px;font-size:0.72rem" onclick="addSeriesEpPrompt('${s.id}')">+ Add Episode</button>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.75rem" onclick="deleteSeries('${s.id}')">Delete Series</button>
+        </div>
+      </div>
+    `;
+  }).join('') || '<div style="color:var(--mut);padding:14px">No active series. Click "➕ Start New Series".</div>';
+}
+
+function toggleSeriesEp(seriesId, epIdx) {
+  const seriesList = getSeries();
+  const s = seriesList.find(x => x.id === seriesId);
+  if (!s || !s.episodes[epIdx]) return;
+  s.episodes[epIdx].done = s.episodes[epIdx].done ? 0 : 1;
+  if (s.episodes[epIdx].done) {
+    Sound.chime();
+    Confetti.burst();
+    showToast(`✓ Marked Ep ${s.episodes[epIdx].num} complete!`);
+  } else {
+    Sound.click();
+  }
+  saveData();
+  renderSeries();
+}
+
+function addSeriesEpPrompt(seriesId) {
+  const s = getSeries().find(x => x.id === seriesId);
+  if (!s) return;
+  const title = prompt(`Enter topic for Episode ${s.episodes.length + 1}:`);
+  if (!title) return;
+  s.episodes.push({ num: s.episodes.length + 1, title, done: 0 });
+  s.totalEps = Math.max(s.totalEps, s.episodes.length);
+  saveData();
+  renderSeries();
+  showToast('Episode added ✓');
+}
+
+function deleteSeries(id) {
+  if (!confirm('Delete this series?')) return;
+  mem.series = getSeries().filter(x => x.id !== id);
+  saveData();
+  renderSeries();
+}
+
+function openAddSeriesModal() {
+  document.getElementById('seriesTitleInput').value = '';
+  document.getElementById('seriesEp1Input').value = '';
+  document.getElementById('seriesModal').style.display = 'flex';
+}
+function closeSeriesModal() { document.getElementById('seriesModal').style.display = 'none'; }
+
+function saveNewSeries() {
+  const title = document.getElementById('seriesTitleInput').value.trim();
+  const platform = document.getElementById('seriesPlatformInput').value;
+  const totalEps = parseInt(document.getElementById('seriesTotalEpsInput').value, 10) || 5;
+  const ep1 = document.getElementById('seriesEp1Input').value.trim() || 'Part 1: The Foundation';
+  if (!title) { alert('Please enter series title'); return; }
+
+  const seriesList = getSeries();
+  seriesList.unshift({
+    id: 's_' + Date.now(),
+    title,
+    platform,
+    totalEps,
+    episodes: [{ num: 1, title: ep1, done: 0 }]
+  });
+  saveData();
+  Sound.chime();
+  closeSeriesModal();
+  renderSeries();
+  showToast('Series created ✓');
+}
+
+// ── RENDER LIVE BROADCASTS ──
+function renderLives() {
+  const container = document.getElementById('liveStreamsContainer');
+  if (!container) return;
+  const lives = getLives();
+  const now = new Date();
+
+  // Check if any live is today
+  let todayLive = null;
+  lives.forEach(l => {
+    const lDate = new Date(l.scheduledTime);
+    if (ymd(lDate) === ymd(now) && lDate.getTime() > (now.getTime() - 7200000)) {
+      todayLive = l;
+    }
+  });
+
+  const heroAlert = document.getElementById('heroLiveAlert');
+  if (heroAlert) {
+    if (todayLive) {
+      heroAlert.style.display = 'flex';
+      const lTime = new Date(todayLive.scheduledTime).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+      document.getElementById('heroLiveAlertText').textContent = `${todayLive.platform.toUpperCase()} LIVE at ${lTime}: "${todayLive.title}"`;
+    } else {
+      heroAlert.style.display = 'none';
+    }
+  }
+
+  container.innerHTML = lives.map(l => {
+    const dObj = new Date(l.scheduledTime);
+    const timeStr = dObj.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}) + ' at ' + dObj.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+    const diffHours = Math.round((dObj.getTime() - now.getTime()) / 3600000 * 10) / 10;
+    const diffStr = diffHours > 0 ? `Starts in ~${diffHours} hrs` : (diffHours >= -2 ? '🔴 HAPPENING NOW' : 'Concluded');
+
+    return `
+      <div style="background:var(--surf);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <div>
+            <span class="video-platform-tag ${l.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${l.platform.toUpperCase()} LIVE</span>
+            <span style="font-size:0.75rem;font-weight:800;color:#fca5a5;margin-left:6px">${timeStr} (${diffStr})</span>
+          </div>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.75rem" onclick="deleteLive('${l.id}')">✕ Delete</button>
+        </div>
+        <h4 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)">${l.title}</h4>
+        <div style="font-size:0.8rem;color:var(--mut)"><b>Talking Points Checklist:</b></div>
+        <ul style="margin:0;padding-left:18px;font-size:0.8rem;color:var(--ink);display:flex;flex-direction:column;gap:3px">
+          ${(l.points || []).map(p => `<li>${p}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }).join('') || '<div style="color:var(--mut);padding:10px">No upcoming broadcasts scheduled. Click "➕ Schedule Live Broadcast".</div>';
+}
+
+function openAddLiveModal() {
+  document.getElementById('liveTitleInput').value = '';
+  document.getElementById('livePointsInput').value = '';
+  const in3hrs = new Date(Date.now() + 10800000);
+  document.getElementById('liveTimeInput').value = in3hrs.toISOString().slice(0, 16);
+  document.getElementById('liveModal').style.display = 'flex';
+}
+function closeLiveModal() { document.getElementById('liveModal').style.display = 'none'; }
+
+function saveNewLive() {
+  const title = document.getElementById('liveTitleInput').value.trim();
+  const platform = document.getElementById('livePlatformInput').value;
+  const scheduledTime = document.getElementById('liveTimeInput').value;
+  const pointsRaw = document.getElementById('livePointsInput').value;
+  if (!title || !scheduledTime) { alert('Please enter topic and scheduled time'); return; }
+
+  const points = pointsRaw.split('\n').map(x => x.trim()).filter(Boolean);
+  const lives = getLives();
+  lives.unshift({ id: 'live_' + Date.now(), title, platform, scheduledTime, points });
+  saveData();
+  Sound.chime();
+  closeLiveModal();
+  renderLives();
+  showToast('Live broadcast scheduled ✓');
+}
+
+function deleteLive(id) {
+  mem.liveStreams = getLives().filter(x => x.id !== id);
+  saveData();
+  renderLives();
+}
+
+// ── RENDER IDEAS VAULT ──
+function renderVault() {
+  const container = document.getElementById('vaultListContainer');
+  if (!container) return;
+  const vault = getVault();
+  const search = (document.getElementById('vaultSearchInput').value || '').toLowerCase();
+  const plat = document.getElementById('vaultPlatformFilter').value;
+  const fmt = document.getElementById('vaultFormatFilter').value;
+
+  const filtered = vault.filter(v => {
+    const mSearch = !search || v.title.toLowerCase().includes(search) || (v.notes && v.notes.toLowerCase().includes(search));
+    const mPlat = plat === 'all' || v.platform === plat;
+    const mFmt = fmt === 'all' || v.format === fmt;
+    return mSearch && mPlat && mFmt;
+  });
+
+  container.innerHTML = filtered.map(item => `
+    <div class="vault-item">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+          <span class="video-platform-tag ${item.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${item.platform}</span>
+          <span style="font-size:0.68rem;color:var(--mut);text-transform:uppercase;font-weight:700">${item.format}</span>
+        </div>
+        <div style="font-weight:700;font-size:0.92rem;color:var(--ink)">${item.title}</div>
+        ${item.notes ? `<div style="font-size:0.75rem;color:var(--mut);margin-top:2px">${item.notes}</div>` : ''}
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="pushVaultToPipeline('${item.id}')">
+          Push to Pipe ➡️
+        </button>
+        <button style="border:none;background:transparent;color:var(--danger);cursor:pointer" onclick="deleteVaultItem('${item.id}')">✕</button>
+      </div>
+    </div>
+  `).join('') || '<div style="color:var(--mut);text-align:center;padding:16px">No matching ideas found in vault.</div>';
+}
+
+function pushVaultToPipeline(id) {
+  const item = getVault().find(x => x.id === id);
+  if (!item) return;
+  const videos = getVideos();
+  videos.unshift({
+    id: 'v_' + Date.now(),
+    title: item.title,
+    platform: item.platform,
+    stage: 'ideas',
+    hook: item.notes || '',
+    created_at: Date.now()
+  });
+  saveData();
+  Sound.chime();
+  Confetti.burst();
+  renderStudio();
+  showToast(`Pushed '${item.title}' to Creator Pipeline!`);
+}
+
+function deleteVaultItem(id) {
+  mem.ideasVault = getVault().filter(x => x.id !== id);
+  saveData();
+  renderVault();
+}
+
+function openAddVaultIdeaModal() {
+  document.getElementById('vaultTitleInput').value = '';
+  document.getElementById('vaultNotesInput').value = '';
+  document.getElementById('vaultModal').style.display = 'flex';
+}
+function closeVaultModal() { document.getElementById('vaultModal').style.display = 'none'; }
+
+function saveNewVaultIdea() {
+  const title = document.getElementById('vaultTitleInput').value.trim();
+  const platform = document.getElementById('vaultPlatformInput').value;
+  const format = document.getElementById('vaultFormatInput').value;
+  const notes = document.getElementById('vaultNotesInput').value.trim();
+  if (!title) { alert('Please enter an idea title'); return; }
+
+  const vault = getVault();
+  vault.unshift({ id: 'v_' + Date.now(), title, platform, format, notes, created_at: Date.now() });
+  saveData();
+  Sound.chime();
+  closeVaultModal();
+  renderVault();
+  showToast('Idea stored in digital vault ✓');
+}
+
+// ── 🎯 "WHAT SHOULD I CREATE NEXT?" DECISION RADAR ──
+let activeDecisionPayload = null;
+
+function openDecisionRadar() {
+  const seriesList = getSeries();
+  const lives = getLives();
+  const vault = getVault();
+  const now = new Date();
+
+  let rec = null;
+
+  // Rule 1: Check for Live Stream scheduled within next 24 hours
+  for (const l of lives) {
+    const lDate = new Date(l.scheduledTime);
+    const hrs = (lDate.getTime() - now.getTime()) / 3600000;
+    if (hrs > 0 && hrs <= 24) {
+      rec = {
+        title: `🔴 Prepare for Live: "${l.title}"`,
+        reason: `You have a scheduled live stream starting in ~${Math.round(hrs)} hours! Prep your talking points and test equipment now so you don't miss it.`,
+        action: 'openLive',
+        data: l
+      };
+      break;
+    }
+  }
+
+  // Rule 2: Check for Unfinished Episode in an Active Series
+  if (!rec) {
+    for (const s of seriesList) {
+      const nextEp = s.episodes.find(e => !e.done);
+      if (nextEp) {
+        rec = {
+          title: `🎬 ${s.title} — Part ${nextEp.num}: "${nextEp.title}"`,
+          reason: `You already published Part ${nextEp.num - 1}! Your audience is waiting for Part ${nextEp.num}. Finish this series before starting brand new random ideas!`,
+          action: 'scriptSeries',
+          data: { series: s, ep: nextEp }
+        };
+        break;
+      }
+    }
+  }
+
+  // Rule 3: Pick highest priority unscripted idea from vault
+  if (!rec) {
+    const candidate = vault.find(v => v.priority === 'high') || vault[0];
+    if (candidate) {
+      rec = {
+        title: `💡 ${candidate.title} (${candidate.platform.toUpperCase()})`,
+        reason: `This high-leverage idea from your digital notebook is ready to be scripted! Knock out the 60-minute blueprint now.`,
+        action: 'scriptVault',
+        data: candidate
+      };
+    }
+  }
+
+  if (!rec) {
+    rec = {
+      title: `⚡ Flixon Tutorial: How to Stream with Zero Internet`,
+      reason: `High conversion topic that drives direct app downloads to flixon.net!`,
+      action: 'default',
+      data: null
+    };
+  }
+
+  activeDecisionPayload = rec;
+  document.getElementById('decisionTitle').textContent = rec.title;
+  document.getElementById('decisionReason').textContent = rec.reason;
+  document.getElementById('decisionModal').style.display = 'flex';
+  Sound.chime();
+}
+
+function closeDecisionModal() { document.getElementById('decisionModal').style.display = 'none'; }
+
+function executeDecisionAction() {
+  if (!activeDecisionPayload) return;
+  closeDecisionModal();
+  switchView('studio');
+
+  if (activeDecisionPayload.action === 'scriptSeries') {
+    const ep = activeDecisionPayload.data.ep;
+    document.getElementById('scriptScratchpad').value = `HOOK: Part ${ep.num} of ${activeDecisionPayload.data.series.title}\n\nTOPIC: ${ep.title}\n\n1. Point A:\n2. Point B:\n3. Point C:\n\nCTA: Check out Flixon for more!`;
+    saveScriptScratchpad();
+    showToast(`Loaded Episode ${ep.num} into 60-Min Blueprint!`);
+  } else if (activeDecisionPayload.action === 'scriptVault') {
+    const v = activeDecisionPayload.data;
+    pushVaultToPipeline(v.id);
+  }
+}
 
 // ── 🎯 STRATEGIC GOALS ENGINE ──
 function renderGoals() {
