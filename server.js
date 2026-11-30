@@ -476,7 +476,7 @@ const server = http.createServer(async (req, res) => {
 
     // 24. AI Idea Discovery & Swipe Deck (TikTok & YouTube)
     if (pathname === '/api/discovery-deck') {
-      if (!db.discoveryDeck || db.discoveryDeck.length === 0 || db.discoveryDeck.some(x => (x.title + (x.hook||'')).toLowerCase().includes('good lock'))) {
+      if (!db.discoveryDeck || db.discoveryDeck.length === 0) {
         db.discoveryDeck = getInitialDeck();
         saveDB();
       }
