@@ -523,6 +523,97 @@ html, body {
 .hm-cell.mod { background: rgba(245,158,11,0.2); border-color: var(--warn); color: #fff; }
 .hm-cell.low { background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.3); color: var(--mut); }
 
+
+/* ── 🔥 BEAST MODE & IGNITION STYLES ── */
+.btn-beast-ignite {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff; border: 1px solid #f87171; border-radius: var(--r-sm);
+  padding: 6px 14px; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-transform: uppercase;
+  letter-spacing: 0.5px; box-shadow: 0 0 14px rgba(239,68,68,0.4);
+  animation: pulse-beast 2.5s infinite; transition: all 0.15s;
+}
+@keyframes pulse-beast {
+  0%, 100% { box-shadow: 0 0 10px rgba(239,68,68,0.4); transform: scale(1); }
+  50% { box-shadow: 0 0 20px rgba(239,68,68,0.7); transform: scale(1.02); }
+}
+.btn-beast-ignite:hover { transform: translateY(-1px) scale(1.04); box-shadow: 0 0 24px rgba(239,68,68,0.8); }
+
+.beast-modal-box {
+  background: radial-gradient(circle at 50% 10%, #2a080c 0%, var(--surf) 80%);
+  border: 1px solid rgba(239,68,68,0.5); border-radius: var(--r);
+  width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 24px;
+  box-shadow: 0 20px 60px rgba(239,68,68,0.3); color: var(--ink);
+}
+.beast-quote-box {
+  background: rgba(239,68,68,0.1); border-left: 4px solid var(--danger);
+  padding: 16px 18px; border-radius: 0 12px 12px 0; margin-bottom: 18px;
+}
+.beast-quote-text {
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; font-weight: 800;
+  line-height: 1.4; color: #fecaca; margin: 0 0 6px;
+}
+.beast-stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+}
+.beast-stat-card {
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px;
+}
+
+/* ── 🎬 CREATOR STUDIO PIPELINE STYLES ── */
+#viewStudio { display: none; }
+.studio-hero {
+  background: linear-gradient(135deg, rgba(192,132,252,0.14) 0%, rgba(99,102,241,0.1) 100%);
+  border: 1px solid var(--cat-content); border-radius: var(--r);
+  padding: 22px; margin-bottom: 22px; position: relative; overflow: hidden;
+}
+.studio-pipeline-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+  margin-bottom: 24px; overflow-x: auto; padding-bottom: 6px;
+}
+.pipeline-col {
+  background: var(--surf); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 190px;
+}
+.pipeline-col-head {
+  display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line);
+  padding-bottom: 8px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.wip-badge {
+  font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+}
+.wip-badge.locked { background: rgba(239,68,68,0.2); color: var(--danger); border: 1px solid var(--danger); }
+.wip-badge.open { background: rgba(16,185,129,0.2); color: var(--ok); }
+
+.video-card {
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; display: flex; flex-direction: column; gap: 8px; transition: all 0.15s;
+}
+.video-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.video-card-top { display: flex; align-items: center; justify-content: space-between; }
+.video-platform-tag {
+  font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+}
+.video-platform-yt { background: rgba(239,68,68,0.18); color: #f87171; }
+.video-platform-tiktok { background: rgba(56,189,248,0.18); color: #38bdf8; }
+.video-title { font-weight: 700; font-size: 0.88rem; margin: 0; line-height: 1.35; }
+.video-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+/* ── 60-MIN SCRIPTING BLUEPRINT WIDGET ── */
+.script-blueprint-box {
+  background: var(--surf); border: 1px solid var(--line-strong); border-radius: var(--r);
+  padding: 20px; margin-bottom: 22px;
+}
+.script-phases-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px;
+}
+.script-phase-card {
+  background: var(--surf-elevated); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; display: flex; flex-direction: column; gap: 4px;
+}
+.script-phase-card.active { border-color: var(--cat-content); background: rgba(192,132,252,0.12); }
+
 /* ── MODALS ── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 99999;
@@ -627,6 +718,7 @@ html, body {
     </div>
     
     <div class="head-actions">
+            <button class="btn-beast-ignite" onclick="openBeastModal()" title="Emergency Reality Check & Anti-Laziness Protocol">🔥 BEAST MODE</button>
       <div class="deck-clock" id="clockEl">00:00:00</div>
       <button class="icon-btn" onclick="toggleBeamBox()" title="Cross-Device Clipboard">⚡ Beam</button>
       <button class="icon-btn" onclick="openSettingsModal()" title="Settings & Security">⚙️</button>
@@ -637,6 +729,7 @@ html, body {
   <!-- 4-VIEW SWITCHER -->
   <nav class="view-nav">
     <button class="v-tab active" id="vTabLive" onclick="switchView('live')">⚡ Live Cockpit</button>
+    <button class="v-tab" id="vTabStudio" onclick="switchView('studio')">🎬 Creator Studio</button>
     <button class="v-tab" id="vTabGoals" onclick="switchView('goals')">🎯 Strategic Goals</button>
     <button class="v-tab" id="vTabHealth" onclick="switchView('health')">🌿 Health & Bio-Deck</button>
     <button class="v-tab" id="vTabHistory" onclick="switchView('history')">📊 Analytics & History</button>
@@ -734,6 +827,9 @@ html, body {
       <div class="hero-actions">
         <button class="btn-complete-hero" id="heroCompleteBtn" onclick="completeCurrentOrNearestBlock()">
           <span>✓</span> Complete Sprint
+        </button>
+        <button class="btn-beast-ignite" onclick="openBeastModal()" title="Anti-Laziness Ignition">
+          ⚡ Ignite Energy
         </button>
         <span style="font-size:0.82rem;color:var(--mut);font-weight:600" id="heroTimeRange">00:00 – 00:00</span>
       </div>
@@ -873,6 +969,139 @@ html, body {
         </div>
       </section>
     </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <!--  VIEW: 🎬 CREATOR STUDIO & CONTENT PIPELINE (WITH STRICT WIP CAPS)     -->
+  <!-- ══════════════════════════════════════════════════════════════════════ -->
+  <div id="viewStudio">
+    <section class="studio-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <h2 style="margin:0 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:1.4rem;font-weight:800;color:var(--ink)">
+            🎬 Creator Studio & Production Pipeline
+          </h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--mut)">
+            Eliminates over-planning and context-switching. <b>WIP Rule: Max 2 scripts allowed at once!</b> Film before you plan again.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-complete-hero" style="background:var(--cat-content);color:#0f172a" onclick="openAddVideoModal()">
+            ➕ New Video Idea
+          </button>
+          <button class="icon-btn" onclick="toggleSchedulePreset()" id="btnPresetToggle" title="Switch between Balanced Daily Split and Batch Days">
+            🎛️ Preset: Balanced Daily
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Pipeline Stats -->
+      <div style="display:flex;gap:12px;overflow-x:auto;padding-top:4px;font-size:0.82rem;font-weight:700">
+        <span style="color:var(--ink)">Total in Pipe: <b id="pipeTotalCount">0</b></span>
+        <span style="color:#f87171">YouTube: <b id="pipeYtCount">0</b></span>
+        <span style="color:#38bdf8">TikTok: <b id="pipeTiktokCount">0</b></span>
+        <span style="color:var(--ok)">Published This Month: <b id="pipePubCount">0</b></span>
+      </div>
+    </section>
+
+    <!-- 5-COLUMN KANBAN PIPELINE -->
+    <div class="studio-pipeline-grid">
+      <!-- Col 1: Ideas -->
+      <div class="pipeline-col">
+        <div class="pipeline-col-head">
+          <span>💡 1. Ideas</span>
+          <span class="wip-badge open" id="cntIdeas">0</span>
+        </div>
+        <div id="colIdeas" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
+      </div>
+
+      <!-- Col 2: Scripting (MAX 2 WIP) -->
+      <div class="pipeline-col" style="border-color:rgba(192,132,252,0.3)">
+        <div class="pipeline-col-head">
+          <span style="color:var(--cat-content)">📝 2. Scripting</span>
+          <span class="wip-badge open" id="cntScripting">0 / 2 Max</span>
+        </div>
+        <div id="wipWarnScript" style="display:none;background:rgba(239,68,68,0.15);color:var(--danger);font-size:0.75rem;padding:6px;border-radius:6px;font-weight:700">
+          🛑 PIPELINE FULL! Film 1 video before scripting more.
+        </div>
+        <div id="colScripting" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
+      </div>
+
+      <!-- Col 3: Filming (MAX 2 WIP) -->
+      <div class="pipeline-col" style="border-color:rgba(251,191,36,0.3)">
+        <div class="pipeline-col-head">
+          <span style="color:var(--cat-ops)">🎥 3. Filming</span>
+          <span class="wip-badge open" id="cntFilming">0 / 2 Max</span>
+        </div>
+        <div id="colFilming" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
+      </div>
+
+      <!-- Col 4: Editing (MAX 2 WIP) -->
+      <div class="pipeline-col" style="border-color:rgba(99,102,241,0.3)">
+        <div class="pipeline-col-head">
+          <span style="color:var(--acc)">✂️ 4. Editing</span>
+          <span class="wip-badge open" id="cntEditing">0 / 2 Max</span>
+        </div>
+        <div id="colEditing" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
+      </div>
+
+      <!-- Col 5: Published -->
+      <div class="pipeline-col" style="border-color:rgba(16,185,129,0.3)">
+        <div class="pipeline-col-head">
+          <span style="color:var(--ok)">🚀 5. Live</span>
+          <span class="wip-badge open" id="cntLive">0</span>
+        </div>
+        <div id="colLive" style="display:flex;flex-direction:column;gap:8px;min-height:100px"></div>
+      </div>
+    </div>
+
+    <!-- 60-MINUTE SCRIPTING BLUEPRINT TOOL -->
+    <section class="script-blueprint-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:var(--ink)">
+            ⏱️ 60-Minute Script Blueprint (Anti-Perfectionism Engine)
+          </h3>
+          <div style="font-size:0.8rem;color:var(--mut)">
+            Stop writing essays! A YouTube/TikTok video only needs 3 bullet points, an aggressive hook, and a Flixon CTA.
+          </div>
+        </div>
+        <button class="btn-step" style="width:auto;padding:6px 14px;height:auto;font-size:0.8rem" onclick="toggleBlueprintDrawer()">
+          Toggle Blueprint
+        </button>
+      </div>
+
+      <div id="blueprintDrawer" style="margin-top:14px">
+        <div class="script-phases-grid">
+          <div class="script-phase-card">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--danger)">PHASE 1 (00:00 – 10:00)</div>
+            <div style="font-weight:700;font-size:0.88rem">🔥 The Curiosity Hook</div>
+            <div style="font-size:0.75rem;color:var(--mut)">First 5 seconds must open a knowledge loop or tease the payoff.</div>
+          </div>
+          <div class="script-phase-card">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--cat-ops)">PHASE 2 (10:00 – 40:00)</div>
+            <div style="font-weight:700;font-size:0.88rem">💎 3 Core Pillars</div>
+            <div style="font-size:0.75rem;color:var(--mut)">Only bullet points! Speak naturally to camera; don't read words.</div>
+          </div>
+          <div class="script-phase-card">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--ok)">PHASE 3 (40:00 – 50:00)</div>
+            <div style="font-weight:700;font-size:0.88rem">🚀 Flixon CTA</div>
+            <div style="font-size:0.75rem;color:var(--mut)">Direct viewers to flixon.net to watch the full collection.</div>
+          </div>
+          <div class="script-phase-card">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--acc)">PHASE 4 (50:00 – 60:00)</div>
+            <div style="font-weight:700;font-size:0.88rem">🎬 Camera Checklist</div>
+            <div style="font-size:0.75rem;color:var(--mut)">Thumbnail sketch, camera battery, mic check. Done is done!</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <label class="form-label">Active Script Scratchpad</label>
+          <textarea id="scriptScratchpad" class="form-input" rows="4" placeholder="Draft your hook, 3 bullet points, and CTA here..." onchange="saveScriptScratchpad()"></textarea>
+        </div>
+      </div>
+    </section>
 
   </div>
 
@@ -1108,6 +1337,105 @@ html, body {
 <!-- ════════════════════════════════════════════════════════════════════════ -->
 <!--  MODALS (DYNAMIC EDITORS & CREATORS)                                   -->
 <!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: 🔥 BEAST MODE / BRUTAL REALITY CHECK & ANTI-LAZINESS PROTOCOL  -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="beastModal">
+  <div class="beast-modal-box">
+    <div class="modal-head" style="border-bottom:1px solid rgba(239,68,68,0.3);padding-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.6rem">🔥</span>
+        <div>
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;font-weight:800;color:#fca5a5">
+            BEAST MODE IGNITION
+          </h3>
+          <div style="font-size:0.75rem;color:var(--mut);text-transform:uppercase;font-weight:700">Anti-Laziness Emergency Reality Protocol</div>
+        </div>
+      </div>
+      <button class="btn-close-modal" onclick="closeBeastModal()">✕</button>
+    </div>
+
+    <!-- Brutal Truth Box -->
+    <div class="beast-quote-box" style="margin-top:16px">
+      <p class="beast-quote-text" id="beastQuoteText">
+        "Nobody is coming to save you. Either build Flixon and YouTube into a self-sustaining empire right now, or stay trapped in mediocrity for the next 10 years."
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:0.75rem;color:var(--danger);font-weight:800">REALITY STAKES CHECK</span>
+        <button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="nextBeastQuote()">Next Truth ↻</button>
+      </div>
+    </div>
+
+    <!-- Mathematical Leverage Stats -->
+    <div class="beast-stat-grid">
+      <div class="beast-stat-card">
+        <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Daily Execution Jump</div>
+        <div style="font-size:1.25rem;font-weight:800;color:var(--ok)" id="beastJumpStat">40% ➔ 60% Today</div>
+        <div style="font-size:0.72rem;color:var(--mut)">Finishing this sprint crosses the winning threshold!</div>
+      </div>
+      <div class="beast-stat-card">
+        <div style="font-size:0.7rem;color:var(--mut);text-transform:uppercase;font-weight:700">Financial Impact Potential</div>
+        <div style="font-size:1.25rem;font-weight:800;color:#f87171">~4,500,000 UGX</div>
+        <div style="font-size:0.72rem;color:var(--mut)">15k video views ➔ ~120 paying Flixon subscribers.</div>
+      </div>
+    </div>
+
+    <!-- 5-Minute Micro-Commitment Launch Rule -->
+    <div style="background:var(--surf-elevated);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center">
+      <h4 style="margin:0 0 6px;font-size:1rem;color:var(--ink)">🔥 The 5-Minute Zero-Friction Rule</h4>
+      <p style="margin:0 0 14px;font-size:0.82rem;color:var(--mut);line-height:1.4">
+        Feeling lazy asf? <b>Do not commit to 2 hours.</b> Commit to literally <b>5 minutes</b>. Sit in the chair. Open the document. If you still want to quit after 5 minutes, you can. (95% of the time, inertia breaks and you finish!)
+      </p>
+
+      <div id="beastCountdownEl" style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:800;color:var(--danger);margin-bottom:12px;display:none">
+        05:00
+      </div>
+
+      <button class="btn-complete-hero" id="btnStart5Min" style="width:100%;background:linear-gradient(135deg,#ef4444,#dc2626);font-size:1.05rem;padding:14px" onclick="start5MinuteIgnition()">
+        ⚡ START 5-MINUTE IGNITION TIMER (ZERO EXCUSES)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD VIDEO TO PIPELINE -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title">➕ Add Video to Production Pipeline</h3>
+      <button class="btn-close-modal" onclick="closeVideoModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Video Title / Core Concept</label>
+      <input type="text" id="newVideoTitle" class="form-input" placeholder="e.g. How Flixon Delivers Offline Hollywood Movies in Uganda">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group">
+        <label class="form-label">Platform</label>
+        <select id="newVideoPlatform" class="form-select">
+          <option value="youtube">YouTube (Long-Form)</option>
+          <option value="tiktok">TikTok / Shorts (Vertical)</option>
+          <option value="resttv">Rest TV Clip</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Initial Stage</label>
+        <select id="newVideoStage" class="form-select">
+          <option value="ideas">💡 Idea / Angle</option>
+          <option value="scripting">📝 Scripting & Planning</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">The Hook / Curiosity Angle</label>
+      <input type="text" id="newVideoHook" class="form-input" placeholder="e.g. What 99% of people don't know about...">
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn-save-modal" onclick="saveNewVideo()">Add to Pipeline ✓</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL: TIMEBLOCK EDITOR -->
 <div class="modal-overlay" id="blockEditorModal">
@@ -1610,12 +1938,14 @@ function switchView(v) {
   document.getElementById('viewHealth').style.display = v === 'health' ? 'block' : 'none';
   document.getElementById('viewHistory').style.display = v === 'history' ? 'block' : 'none';
 
-  ['Live', 'Goals', 'Health', 'History'].forEach(name => {
+  ['Live', 'Studio', 'Goals', 'Health', 'History'].forEach(name => {
     const btn = document.getElementById('vTab' + name);
     if (btn) btn.className = 'v-tab' + (v === name.toLowerCase() ? ' active' : '');
   });
+  document.getElementById('viewStudio').style.display = v === 'studio' ? 'block' : 'none';
 
   Sound.click();
+  if (v === 'studio') renderStudio();
   if (v === 'goals') renderGoals();
   if (v === 'health') renderHealth();
   if (v === 'history') { renderHeatmap(); renderHistoryDetails(); }
@@ -2025,6 +2355,276 @@ function updateNowNext() {
     document.getElementById('nextTitle').textContent = nextBlock ? `${nextBlock.title} (${nextBlock.s})` : '5:30 AM Ignition';
   }
 }
+
+
+// ── 🔥 BEAST MODE & MOTIVATIONAL REALITY CHECK ENGINE ──
+const BEAST_QUOTES = [
+  "Nobody is coming to save you. Either build Flixon and YouTube into a self-sustaining empire right now, or stay trapped in mediocrity for the next 10 years.",
+  "Someone with 10% of your talent is outworking you right now, uploading every single day, and signing the users that belong to Flixon.",
+  "The pain of discipline weighs ounces. The pain of regret weighs tons. Get in the chair.",
+  "Your future freedom, your family's security, and your financial autonomy depend on you executing this exact block. Stop bargaining with your future.",
+  "You don't need motivation. You need 5 minutes of courage. Sit down and write one sentence.",
+  "Consistency is the difference between an amateur hobbyist and a media mogul. Turn the camera on.",
+  "Every hour you waste in distraction, your competitor is taking your views, your subscribers, and your revenue.",
+  "When you feel like quitting, remember why you started. Flixon is bigger than your temporary tiredness.",
+  "You are literally 3 focused sprints away from breaking through. Do not stop right before the miracle.",
+  "Beast mode is not a mood. It is a decision to outwork your excuses."
+];
+let currentBeastIdx = 0;
+let beastTimerInterval = null;
+
+function openBeastModal() {
+  document.getElementById('beastModal').style.display = 'flex';
+  nextBeastQuote();
+  updateBeastStats();
+  Sound.chime();
+}
+function closeBeastModal() {
+  document.getElementById('beastModal').style.display = 'none';
+  if (beastTimerInterval) { clearInterval(beastTimerInterval); beastTimerInterval = null; }
+  document.getElementById('beastCountdownEl').style.display = 'none';
+}
+
+function nextBeastQuote() {
+  currentBeastIdx = (currentBeastIdx + 1) % BEAST_QUOTES.length;
+  document.getElementById('beastQuoteText').textContent = '"' + BEAST_QUOTES[currentBeastIdx] + '"';
+}
+
+function updateBeastStats() {
+  const scheds = getSchedules();
+  const now = new Date();
+  const dow = now.getDay();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const todayKey = ymd(now);
+
+  let done = 0;
+  blocks.forEach(b => { if (mem.tasks[`${todayKey}:${b.id}`]) done++; });
+  const curPct = blocks.length ? Math.round((done / blocks.length) * 100) : 0;
+  const nextPct = blocks.length ? Math.round(((done + 1) / blocks.length) * 100) : 100;
+
+  document.getElementById('beastJumpStat').textContent = `${curPct}% ➔ ${nextPct}% Today`;
+}
+
+function start5MinuteIgnition() {
+  let remSec = 300; // 5 minutes
+  const el = document.getElementById('beastCountdownEl');
+  el.style.display = 'block';
+  document.getElementById('btnStart5Min').style.display = 'none';
+  Sound.chime();
+
+  if (beastTimerInterval) clearInterval(beastTimerInterval);
+  beastTimerInterval = setInterval(() => {
+    remSec--;
+    if (remSec <= 0) {
+      clearInterval(beastTimerInterval);
+      el.textContent = "00:00 - IGNITION COMPLETE! KEEP GOING!";
+      Sound.chime();
+      Confetti.burst();
+      showToast("🔥 5-Minute Inertia broken! Momentum is yours!");
+      return;
+    }
+    const m = Math.floor(remSec / 60);
+    const s = remSec % 60;
+    el.textContent = `0${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+}
+
+// ── 🎬 CREATOR STUDIO ENGINE & PIPELINE ──
+const DEFAULT_VIDEOS = [
+  { id: 'v_1', title: 'Why Streaming Buffers in Uganda & How Flixon Solves It', platform: 'youtube', stage: 'ideas', hook: 'You pay for 100GB of data, but movies still buffer...' },
+  { id: 'v_2', title: 'Top 5 Action Movies Available on Flixon This Week', platform: 'tiktok', stage: 'scripting', hook: 'Stop scrolling, here are 5 movies you can watch right now...' },
+  { id: 'v_3', title: 'Behind the Scenes of Building Flixon Ingestion Engine', platform: 'youtube', stage: 'filming', hook: 'Here is what it takes to encode 4K movies...' }
+];
+
+function getVideos() {
+  if (!mem.videos) mem.videos = DEFAULT_VIDEOS;
+  return mem.videos;
+}
+
+function renderStudio() {
+  const videos = getVideos();
+  const stages = { ideas: [], scripting: [], filming: [], editing: [], live: [] };
+  videos.forEach(v => {
+    if (stages[v.stage]) stages[v.stage].push(v);
+    else stages.ideas.push(v);
+  });
+
+  // Render columns
+  ['ideas', 'scripting', 'filming', 'editing', 'live'].forEach(stg => {
+    const colEl = document.getElementById('col' + stg.charAt(0).toUpperCase() + stg.slice(1));
+    const arr = stages[stg];
+    
+    // WIP Badge
+    const cntEl = document.getElementById('cnt' + stg.charAt(0).toUpperCase() + stg.slice(1));
+    if (cntEl) {
+      if (stg === 'scripting' || stg === 'filming' || stg === 'editing') {
+        cntEl.textContent = `${arr.length} / 2 Max`;
+        cntEl.className = 'wip-badge ' + (arr.length >= 2 ? 'locked' : 'open');
+      } else {
+        cntEl.textContent = arr.length;
+      }
+    }
+
+    // WIP Warning
+    if (stg === 'scripting') {
+      const warn = document.getElementById('wipWarnScript');
+      if (warn) warn.style.display = arr.length >= 2 ? 'block' : 'none';
+    }
+
+    colEl.innerHTML = arr.map(v => `
+      <div class="video-card">
+        <div class="video-card-top">
+          <span class="video-platform-tag ${v.platform === 'youtube' ? 'video-platform-yt' : 'video-platform-tiktok'}">${v.platform}</span>
+          <button style="border:none;background:transparent;color:var(--danger);cursor:pointer;font-size:0.8rem" onclick="deleteVideo('${v.id}')">✕</button>
+        </div>
+        <h4 class="video-title">${v.title}</h4>
+        ${v.hook ? `<div style="font-size:0.75rem;color:var(--mut);font-style:italic">"${v.hook}"</div>` : ''}
+        <div class="video-actions-row">
+          ${getNextStageBtn(v)}
+        </div>
+      </div>
+    `).join('') || '<div style="font-size:0.75rem;color:var(--mut);text-align:center;padding:12px;border:1px dashed var(--line);border-radius:8px">Empty</div>';
+  });
+
+  // Update Stats
+  document.getElementById('pipeTotalCount').textContent = videos.length;
+  document.getElementById('pipeYtCount').textContent = videos.filter(v => v.platform === 'youtube').length;
+  document.getElementById('pipeTiktokCount').textContent = videos.filter(v => v.platform === 'tiktok').length;
+  document.getElementById('pipePubCount').textContent = stages.live.length;
+
+  // Load scratchpad
+  document.getElementById('scriptScratchpad').value = mem.scriptScratchpad || '';
+}
+
+function getNextStageBtn(v) {
+  if (v.stage === 'ideas') {
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'scripting')">Start Scripting ➡️</button>`;
+  }
+  if (v.stage === 'scripting') {
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'filming')">Script Done ➔ Film 🎥</button>`;
+  }
+  if (v.stage === 'filming') {
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px" onclick="moveVideoStage('${v.id}', 'editing')">Footage Shot ➔ Edit ✂️</button>`;
+  }
+  if (v.stage === 'editing') {
+    return `<button class="fast-chip" style="font-size:0.72rem;padding:3px 8px;background:var(--ok);color:#fff;border-color:var(--ok)" onclick="moveVideoStage('${v.id}', 'live')">Publish Live! 🚀</button>`;
+  }
+  return `<span style="font-size:0.75rem;font-weight:800;color:var(--ok)">✓ PUBLISHED</span>`;
+}
+
+function moveVideoStage(id, nextStage) {
+  const videos = getVideos();
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+
+  // Enforce WIP cap of 2 for scripting, filming, and editing!
+  if (nextStage === 'scripting' || nextStage === 'filming' || nextStage === 'editing') {
+    const inNextStage = videos.filter(x => x.stage === nextStage).length;
+    if (inNextStage >= 2) {
+      alert(`🛑 WIP LIMIT REACHED! You already have 2 videos in ${nextStage.toUpperCase()}. Finish one before moving another!`);
+      return;
+    }
+  }
+
+  v.stage = nextStage;
+  if (nextStage === 'live') {
+    Sound.chime();
+    Confetti.burst();
+    showToast(`🎉 Published '${v.title}'! Weekly targets updated!`);
+    // Increment weekly target automatically!
+    if (v.platform === 'youtube' && mem.targets) mem.targets.youtube = (mem.targets.youtube || 0) + 1;
+    if (v.platform === 'tiktok' && mem.targets) mem.targets.tiktok = (mem.targets.tiktok || 0) + 1;
+    renderTargets();
+  } else {
+    Sound.click();
+    showToast(`Moved to ${nextStage.toUpperCase()} ➡️`);
+  }
+
+  saveData();
+  renderStudio();
+}
+
+function openAddVideoModal() {
+  document.getElementById('newVideoTitle').value = '';
+  document.getElementById('newVideoHook').value = '';
+  document.getElementById('videoModal').style.display = 'flex';
+}
+function closeVideoModal() { document.getElementById('videoModal').style.display = 'none'; }
+
+function saveNewVideo() {
+  const title = document.getElementById('newVideoTitle').value.trim();
+  const platform = document.getElementById('newVideoPlatform').value;
+  const stage = document.getElementById('newVideoStage').value;
+  const hook = document.getElementById('newVideoHook').value.trim();
+  if (!title) { alert('Please enter a video title'); return; }
+
+  const videos = getVideos();
+  if (stage === 'scripting') {
+    const inScript = videos.filter(x => x.stage === 'scripting').length;
+    if (inScript >= 2) {
+      alert('🛑 Scripting WIP limit reached (Max 2)! Added to Ideas column instead.');
+      videos.unshift({ id: 'v_' + Date.now(), title, platform, stage: 'ideas', hook, created_at: Date.now() });
+      saveData();
+      closeVideoModal();
+      renderStudio();
+      return;
+    }
+  }
+
+  videos.unshift({ id: 'v_' + Date.now(), title, platform, stage, hook, created_at: Date.now() });
+  saveData();
+  Sound.chime();
+  closeVideoModal();
+  renderStudio();
+  showToast('Video added to pipeline ✓');
+}
+
+function deleteVideo(id) {
+  mem.videos = getVideos().filter(x => x.id !== id);
+  saveData();
+  renderStudio();
+}
+
+function toggleBlueprintDrawer() {
+  const d = document.getElementById('blueprintDrawer');
+  d.style.display = d.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveScriptScratchpad() {
+  mem.scriptScratchpad = document.getElementById('scriptScratchpad').value;
+  saveData();
+  showToast('Script notes saved ✓');
+}
+
+// ── SPRINT BOUNDARY ALARMS (5-MIN WARNING & 0-MIN TAKEOVER) ──
+let lastAlarmMinute = null;
+function checkSprintAlarms() {
+  const now = new Date();
+  const scheds = getSchedules();
+  const dow = now.getDay();
+  const blocks = scheds[dow] || scheds[1] || [];
+  const currentMin = now.getHours() * 60 + now.getMinutes();
+
+  blocks.forEach(b => {
+    const [eh, em] = b.e.split(':').map(Number);
+    const endMin = eh * 60 + em;
+
+    // 5-minute warning
+    if (currentMin === (endMin - 5) && lastAlarmMinute !== currentMin) {
+      lastAlarmMinute = currentMin;
+      Sound.chime();
+      showToast(`⏱️ 5 MINUTES REMAINING in '${b.title}'! Wrap up current section.`);
+    }
+
+    // 0-minute hard stop
+    if (currentMin === endMin && lastAlarmMinute !== currentMin) {
+      lastAlarmMinute = currentMin;
+      Sound.chime();
+      showToast(`🛑 SPRINT TIME IS UP: '${b.title}' finished! Done is better than perfect.`);
+    }
+  });
+}
+setInterval(checkSprintAlarms, 15000);
 
 // ── 🎯 STRATEGIC GOALS ENGINE ──
 function renderGoals() {

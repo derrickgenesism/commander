@@ -40,6 +40,7 @@ let db = {
   customHabits: null,         // custom daily habits
   goals: [],                  // [{ id, title, cat, current, target, unit, deadline, updated_at }]
   health: {},                 // 'YYYY-MM-DD' -> { water, sleepHrs, sleepQuality, workout, workoutMins, energy, notes }
+  videos: [],                 // [{ id, title, platform, stage, hook, notes, created_at }] Creator Pipeline
 };
 
 if (fs.existsSync(DB_FILE)) {
@@ -386,6 +387,28 @@ const server = http.createServer(async (req, res) => {
         entry: (db.health && date) ? (db.health[date] || null) : null,
         all: db.health || {}
       });
+    }
+
+    // 20. Creator Studio Pipeline
+    if (pathname === '/api/studio') {
+      if (req.method === 'POST') {
+        const { videos } = await parseJSON(req);
+        if (videos) {
+          db.videos = videos;
+          saveDB();
+          return sendJSON(res, 200, { ok: true, videos: db.videos });
+        }
+      }
+      return sendJSON(res, 200, { videos: db.videos || [] });
+    }
+
+    if (pathname.startsWith('/api/studio/') && req.method === 'DELETE') {
+      const id = pathname.replace('/api/studio/', '');
+      if (db.videos) {
+        db.videos = db.videos.filter(v => String(v.id) !== id);
+        saveDB();
+      }
+      return sendJSON(res, 200, { ok: true });
     }
 
     // VAPID & Push placeholder
