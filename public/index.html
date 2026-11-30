@@ -1041,6 +1041,118 @@ html, body {
 .font-mono    { font-family: 'JetBrains Mono', monospace; }
 .font-display { font-family: 'Bricolage Grotesque', sans-serif; }
 
+
+/* ── BROWSE MODE ──────────────────────────────────────────────────── */
+#deckBrowseContainer {
+  display: none;
+}
+.browse-list {
+  display: flex; flex-direction: column; gap: 0;
+  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+}
+.browse-row {
+  display: flex; flex-direction: column;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.12s;
+  cursor: pointer;
+}
+.browse-row:last-child { border-bottom: none; }
+.browse-row:hover > .browse-row-header { background: var(--surf-hover); }
+.browse-row.is-expanded > .browse-row-header { background: var(--surf-3); border-bottom: 1px solid var(--line); }
+.browse-row.browse-focused > .browse-row-header { background: var(--surf-3); box-shadow: inset 3px 0 0 var(--acc); }
+.browse-row-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px; background: var(--surf-2);
+  transition: background 0.1s;
+}
+.browse-row-index {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700;
+  color: var(--ink-3); min-width: 36px; text-align: right; flex-shrink: 0;
+}
+.browse-row-status {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--line-2); border: 1px solid var(--line-3);
+}
+.browse-row-status.amazing { background: var(--ok); box-shadow: 0 0 6px var(--ok-glow); }
+.browse-row-status.maybe   { background: var(--warn); }
+.browse-row-status.rejected { background: var(--danger); }
+.browse-row-title {
+  flex: 1; font-size: 0.88rem; font-weight: 600; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.browse-row.is-expanded .browse-row-title { color: var(--acc-2); font-weight: 700; white-space: normal; }
+.browse-row-viral {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 800;
+  color: var(--danger); min-width: 24px; text-align: right; flex-shrink: 0; opacity: 0.8;
+}
+.browse-row-category {
+  font-size: 0.62rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+  background: var(--acc-dim); color: var(--acc-2); white-space: nowrap; flex-shrink: 0;
+  display: none;
+}
+@media (min-width: 600px) { .browse-row-category { display: inline-block; } }
+.browse-chevron {
+  font-size: 0.7rem; color: var(--ink-3); flex-shrink: 0;
+  transition: transform 0.18s; margin-left: 4px;
+}
+.browse-row.is-expanded .browse-chevron { transform: rotate(90deg); color: var(--acc-2); }
+
+.browse-row-detail {
+  display: none; padding: 16px 20px 20px 66px; background: var(--surf);
+  flex-direction: column; gap: 12px;
+}
+.browse-row.is-expanded .browse-row-detail { display: flex; }
+.browse-hook {
+  background: rgba(6,182,212,0.07); border-left: 3px solid #06b6d4;
+  border-radius: 0 10px 10px 0; padding: 11px 16px;
+}
+.browse-hook-label {
+  font-size: 0.6rem; font-weight: 800; color: #38bdf8;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;
+}
+.browse-hook-text { font-size: 0.9rem; font-weight: 700; color: var(--ink); line-height: 1.5; font-style: italic; }
+.browse-value { font-size: 0.82rem; color: var(--ink-2); line-height: 1.6; }
+.browse-actions {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 4px;
+}
+.btn-browse-vote {
+  padding: 7px 16px; border-radius: 30px; border: 1px solid var(--line-2);
+  background: var(--surf-2); color: var(--ink); font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  transition: all 0.14s; white-space: nowrap;
+}
+.btn-browse-vote.pass:hover  { border-color: var(--danger); color: var(--danger); background: var(--danger-dim); }
+.btn-browse-vote.maybe:hover { border-color: var(--warn);   color: var(--warn);   background: rgba(245,158,11,0.1); }
+.btn-browse-vote.fire:hover  { border-color: var(--ok);     color: var(--ok);     background: var(--ok-dim); box-shadow: 0 0 14px var(--ok-glow); }
+.btn-browse-vote.vault:hover { border-color: var(--warn);   color: var(--warn);   background: rgba(245,158,11,0.1); }
+.btn-browse-vote.active-vote.fire   { border-color: var(--ok);     background: var(--ok-dim);     color: var(--ok); }
+.btn-browse-vote.active-vote.maybe  { border-color: var(--warn);   background: rgba(245,158,11,0.1); color: var(--warn); }
+.btn-browse-vote.active-vote.pass   { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); }
+
+.browse-search-bar {
+  display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;
+}
+.browse-count-label {
+  font-size: 0.75rem; color: var(--ink-2); font-weight: 600;
+  padding: 5px 10px; border-radius: 20px; background: var(--surf-2);
+  border: 1px solid var(--line); white-space: nowrap;
+}
+
+/* Mode toggle button group */
+.deck-mode-group {
+  display: inline-flex; border: 1px solid var(--line-2);
+  border-radius: var(--r-sm); overflow: hidden;
+}
+.deck-mode-btn {
+  padding: 7px 13px; font-size: 0.75rem; font-weight: 700;
+  background: var(--surf-2); color: var(--ink-2); border: none;
+  cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  border-right: 1px solid var(--line-2);
+}
+.deck-mode-btn:last-child { border-right: none; }
+.deck-mode-btn:hover { background: var(--surf-hover); color: var(--ink); }
+.deck-mode-btn.active { background: var(--acc); color: #fff; font-weight: 800; }
+
 </style>
 </head>
 <body>
@@ -1444,9 +1556,11 @@ html, body {
             <option value="Hidden Tech">Hidden Tech</option>
           </select>
           <input type="text" id="deckSearchInput" class="form-input" style="min-width:140px;padding:6px 10px;font-size:0.8rem" placeholder="🔍 Search ideas..." oninput="onDeckSearchChange()">
-          <button class="icon-btn" id="btnDeckModeToggle" onclick="toggleDeckMode()" title="Toggle between Single Swipe Card and Grid View">
-            📋 Grid Mode
-          </button>
+          <div class="deck-mode-group">
+            <button class="deck-mode-btn active" id="btnModeSwipe" onclick="setDeckMode('swipe')" title="One card at a time">🎴 Swipe</button>
+            <button class="deck-mode-btn" id="btnModeBrowse" onclick="setDeckMode('browse')" title="Fast scrollable list">📃 Browse</button>
+            <button class="deck-mode-btn" id="btnModeGrid" onclick="setDeckMode('grid')" title="Grid scan view">📋 Grid</button>
+          </div>
         </div>
       </div>
 
@@ -1491,6 +1605,20 @@ html, body {
       <div id="deckGridContainer" style="display:none">
         <div id="deckCardsGrid" class="vault-spacious-grid"></div>
         <div id="deckGridPagination" style="display:flex;justify-content:center;gap:10px;margin-top:20px;align-items:center"></div>
+      </div>
+
+      <!-- BROWSE MODE CONTAINER (FAST LIST VIEW) -->
+      <div id="deckBrowseContainer">
+        <div class="browse-search-bar">
+          <input type="text" id="browseSearchInput" class="form-input"
+            style="flex:1;min-width:200px;padding:8px 14px;font-size:0.85rem"
+            placeholder="🔍 Filter by title or hook..."
+            oninput="renderBrowseList()">
+          <span class="browse-count-label" id="browseCountLabel">0 ideas</span>
+          <span style="font-size:0.72rem;color:var(--ink-3)">↑↓ navigate · 1 Pass · 2 Maybe · 3 🔥</span>
+        </div>
+        <div class="browse-list" id="browseListEl"></div>
+        <div id="browsePaginationEl" style="display:flex;justify-content:center;gap:10px;margin-top:16px;align-items:center"></div>
       </div>
     </div>
 
@@ -3384,16 +3512,194 @@ function onDeckSearchChange() {
   renderDiscoveryDeck();
 }
 
-function toggleDeckMode() {
-  deckMode = deckMode === 'swipe' ? 'grid' : 'swipe';
-  const btn = document.getElementById('btnDeckModeToggle');
-  const swCont = document.getElementById('deckSwipeContainer');
-  const grCont = document.getElementById('deckGridContainer');
-  if (btn) btn.textContent = deckMode === 'swipe' ? '📋 Grid Mode' : '🎴 Swipe Mode';
-  if (swCont) swCont.style.display = deckMode === 'swipe' ? 'block' : 'none';
-  if (grCont) grCont.style.display = deckMode === 'grid' ? 'block' : 'none';
-  renderDiscoveryDeck();
+function setDeckMode(mode) {
+  deckMode = mode;
+  document.getElementById('deckSwipeContainer').style.display = mode === 'swipe' ? 'block' : 'none';
+  document.getElementById('deckGridContainer').style.display  = mode === 'grid'  ? 'block' : 'none';
+  document.getElementById('deckBrowseContainer').style.display= mode === 'browse'? 'block' : 'none';
+
+  ['Swipe','Browse','Grid'].forEach(m => {
+    const b = document.getElementById('btnMode' + m);
+    if (b) b.classList.toggle('active', m.toLowerCase() === mode);
+  });
+
+  if (mode === 'swipe')  renderDiscoveryDeck();
+  if (mode === 'grid')   renderDeckGrid();
+  if (mode === 'browse') renderBrowseList();
 }
+
+// Legacy alias kept for any existing calls
+function toggleDeckMode() { setDeckMode(deckMode === 'swipe' ? 'grid' : 'swipe'); }
+
+/* ── BROWSE MODE ENGINE ─────────────────────────────────────────── */
+let browseOpenId   = null;   // which row is expanded
+let browseFocusIdx = 0;      // keyboard focus index
+const BROWSE_PAGE  = 80;     // rows per page in browse mode
+let browsePage     = 0;
+
+function getBrowseItems() {
+  const search = (document.getElementById('browseSearchInput') || {}).value || '';
+  const q = search.toLowerCase().trim();
+  return getFilteredDeck().filter(item =>
+    !q ||
+    (item.title  || '').toLowerCase().includes(q) ||
+    (item.hook   || '').toLowerCase().includes(q) ||
+    (item.value  || '').toLowerCase().includes(q)
+  );
+}
+
+function renderBrowseList() {
+  const container = document.getElementById('browseListEl');
+  const pagination = document.getElementById('browsePaginationEl');
+  const countLabel = document.getElementById('browseCountLabel');
+  if (!container) return;
+
+  const all = getBrowseItems();
+  const totalPages = Math.max(1, Math.ceil(all.length / BROWSE_PAGE));
+  if (browsePage >= totalPages) browsePage = 0;
+
+  const slice = all.slice(browsePage * BROWSE_PAGE, (browsePage + 1) * BROWSE_PAGE);
+
+  if (countLabel) countLabel.textContent = `${all.length.toLocaleString()} ideas`;
+
+  if (slice.length === 0) {
+    container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--ink-2)">No ideas match your filter.</div>`;
+    if (pagination) pagination.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = slice.map((item, i) => {
+    const globalIdx = browsePage * BROWSE_PAGE + i;
+    const isOpen    = String(item.id) === String(browseOpenId);
+    const status    = item.status || 'inbox';
+    const statusClass = status === 'amazing' ? 'amazing' : status === 'maybe' ? 'maybe' : status === 'rejected' ? 'rejected' : '';
+    const voteLabels = { amazing: '🔥 Must Create', maybe: '🤔 Maybe', rejected: '✕ Pass' };
+
+    return `<div class="browse-row${isOpen ? ' is-expanded' : ''}${browseFocusIdx === globalIdx ? ' browse-focused' : ''}"
+        data-id="${item.id}" data-idx="${globalIdx}"
+        onclick="onBrowseRowClick(event, '${item.id}', ${globalIdx})">
+      <div class="browse-row-header">
+        <span class="browse-row-index">${(browsePage * BROWSE_PAGE + i + 1).toString().padStart(4,'0')}</span>
+        <span class="browse-row-status ${statusClass}" title="${status}"></span>
+        <span class="browse-row-title">${item.title || '(no title)'}</span>
+        <span class="browse-row-category">${item.category || ''}</span>
+        <span class="browse-row-viral" title="Viral score">${item.viralScore || ''}</span>
+        <span class="browse-chevron">▶</span>
+      </div>
+      ${isOpen ? `
+      <div class="browse-row-detail">
+        <div class="browse-hook">
+          <div class="browse-hook-label">3-Second Hook</div>
+          <div class="browse-hook-text">${item.hook || item.title}</div>
+        </div>
+        ${item.value ? `<div class="browse-value">${item.value}</div>` : ''}
+        <div class="browse-actions">
+          <button class="btn-browse-vote fire ${status==='amazing'?'active-vote fire':''}"
+            onclick="browseVote(event,'${item.id}','amazing')">🔥 Must Create</button>
+          <button class="btn-browse-vote maybe ${status==='maybe'?'active-vote maybe':''}"
+            onclick="browseVote(event,'${item.id}','maybe')">🤔 Maybe</button>
+          <button class="btn-browse-vote pass ${status==='rejected'?'active-vote pass':''}"
+            onclick="browseVote(event,'${item.id}','rejected')">✕ Pass</button>
+          <button class="btn-browse-vote vault"
+            onclick="browseAddToVault(event,'${item.id}')">⭐ Vault</button>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+
+  // Pagination
+  if (pagination) {
+    if (totalPages <= 1) {
+      pagination.innerHTML = '';
+    } else {
+      let pages = '';
+      for (let p = 0; p < totalPages; p++) {
+        pages += `<button class="deck-mode-btn ${p === browsePage ? 'active' : ''}"
+          onclick="browsePage=${p};renderBrowseList()" style="border-radius:8px;border:1px solid var(--line-2)">${p+1}</button>`;
+      }
+      pagination.innerHTML = `<span style="font-size:0.8rem;color:var(--ink-2)">Page:</span> ${pages}`;
+    }
+  }
+}
+
+function onBrowseRowClick(e, id, idx) {
+  if (e.target.closest('.browse-actions')) return; // clicks on action buttons handled separately
+  browseOpenId   = String(browseOpenId) === String(id) ? null : id;
+  browseFocusIdx = idx;
+  renderBrowseList();
+  // scroll into view
+  setTimeout(() => {
+    const el = document.querySelector('.browse-row.is-expanded');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 60);
+}
+
+async function browseVote(e, id, vote) {
+  e.stopPropagation();
+  await voteCardById(id, vote);
+  renderBrowseList();
+}
+
+async function browseAddToVault(e, id) {
+  e.stopPropagation();
+  await addCardByIdToVault(id);
+  renderBrowseList();
+}
+
+// Keyboard navigation in browse mode
+window.addEventListener('keydown', (ev) => {
+  if (deckMode !== 'browse') return;
+  const viewStudio = document.getElementById('viewStudio');
+  if (!viewStudio || viewStudio.style.display === 'none') return;
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+
+  const items = getBrowseItems();
+  if (!items.length) return;
+
+  if (ev.key === 'ArrowDown' || ev.key === 'j') {
+    ev.preventDefault();
+    browseFocusIdx = Math.min(browseFocusIdx + 1, items.length - 1);
+    const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
+    if (newPage !== browsePage) { browsePage = newPage; }
+    browseOpenId = String(items[browseFocusIdx].id);
+    renderBrowseList();
+    setTimeout(() => {
+      const el = document.querySelector('.browse-row.browse-focused');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  } else if (ev.key === 'ArrowUp' || ev.key === 'k') {
+    ev.preventDefault();
+    browseFocusIdx = Math.max(browseFocusIdx - 1, 0);
+    const newPage = Math.floor(browseFocusIdx / BROWSE_PAGE);
+    if (newPage !== browsePage) { browsePage = newPage; }
+    browseOpenId = String(items[browseFocusIdx].id);
+    renderBrowseList();
+    setTimeout(() => {
+      const el = document.querySelector('.browse-row.browse-focused');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  } else if (ev.key === 'Enter' || ev.key === ' ') {
+    ev.preventDefault();
+    const focused = items[browseFocusIdx];
+    if (focused) {
+      browseOpenId = String(browseOpenId) === String(focused.id) ? null : String(focused.id);
+      renderBrowseList();
+    }
+  } else if (ev.key === '1') {
+    ev.preventDefault();
+    const focused = items[browseFocusIdx];
+    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'rejected');
+  } else if (ev.key === '2') {
+    ev.preventDefault();
+    const focused = items[browseFocusIdx];
+    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'maybe');
+  } else if (ev.key === '3') {
+    ev.preventDefault();
+    const focused = items[browseFocusIdx];
+    if (focused) browseVote({ stopPropagation: ()=>{} }, focused.id, 'amazing');
+  }
+});
+
 
 function getFilteredDeck() {
   return deckItems.filter(item => {
