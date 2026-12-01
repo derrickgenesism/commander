@@ -2991,6 +2991,8 @@ function initApp() {
   startClockAndNowNext();
   initBeam();
   renderLives();
+  fetchDiscoveryDeck();
+  setDeckMode(deckMode);
 }
 
 function loadData() {
@@ -3546,7 +3548,7 @@ let deckFilter = 'inbox';            // 'inbox' | 'amazing' | 'maybe' | 'rejecte
 let deckCategory = 'all';
 let deckTier = 'all';
 let deckSearch = '';
-let deckMode = 'browse';             // 'swipe' | 'browse' | 'grid' (default to browse for easy browsing)
+let deckMode = 'swipe';             // 'swipe' | 'browse' | 'grid' (default to browse for easy browsing)
 let deckIndex = 0;
 let deckItems = [];
 let lastDeckVote = null;
@@ -3572,6 +3574,16 @@ function getVideos() {
 function getVault() {
   if (!mem.ideasVault) mem.ideasVault = [];
   return mem.ideasVault;
+}
+
+function getSeries() {
+  if (!mem.series) mem.series = [];
+  return mem.series;
+}
+
+function getLives() {
+  if (!mem.liveStreams) mem.liveStreams = [];
+  return mem.liveStreams;
 }
 
 // ── PLATFORM & TAB SWITCHING ──
@@ -3731,9 +3743,12 @@ function onDeckSearchChange() {
 
 function setDeckMode(mode) {
   deckMode = mode;
-  document.getElementById('deckSwipeContainer').style.display = mode === 'swipe' ? 'block' : 'none';
-  document.getElementById('deckGridContainer').style.display  = mode === 'grid'  ? 'block' : 'none';
-  document.getElementById('deckBrowseContainer').style.display= mode === 'browse'? 'block' : 'none';
+  const swipeEl = document.getElementById('deckSwipeContainer');
+  const gridEl = document.getElementById('deckGridContainer');
+  const browseEl = document.getElementById('deckBrowseContainer');
+  if (swipeEl) swipeEl.style.display = mode === 'swipe' ? 'block' : 'none';
+  if (gridEl) gridEl.style.display = mode === 'grid' ? 'block' : 'none';
+  if (browseEl) browseEl.style.display = mode === 'browse' ? 'block' : 'none';
 
   ['Swipe','Browse','Grid'].forEach(m => {
     const b = document.getElementById('btnMode' + m);
@@ -4607,6 +4622,11 @@ function deleteVideo(id) {
   saveData();
   renderPipelineColumns();
   showToast('Removed video');
+}
+
+function closeVideoModal() {
+  const el = document.getElementById('videoModal');
+  if (el) el.style.display = 'none';
 }
 
 function openAddVideoModal() {
